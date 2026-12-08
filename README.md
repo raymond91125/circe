@@ -14,7 +14,7 @@ converts the source connectivity data into a **LinkML-modeled knowledge graph**,
 with every cell grounded in the **_C. elegans_ Gross Anatomy Ontology (WBBT)** and
 every connection traceable to its source evidence. The LinkML schema is the single
 source of truth; RDF/OWL (for SPARQL + research) and a neuron-graph-shaped JSON
-projection (consumed by the [CIRCE visualization](https://github.com/raymond91125/circe-viz))
+projection (consumed by the [CIRCE visualization](https://github.com/raymond91125/circe-vis))
 are generated from it.
 
 See [`docs/PLANNING.md`](docs/PLANNING.md) for the full design and roadmap.
@@ -148,7 +148,7 @@ into testable molecular hypotheses — entirely in SPARQL.
 ## Related repositories
 
 - [CIRCE](https://github.com/raymond91125/circe) (knowledge-graph core + project home — this repo)
-- [CIRCE visualization](https://github.com/raymond91125/circe-viz) (interactive browser)
+- [CIRCE visualization](https://github.com/raymond91125/circe-vis) (interactive browser)
 - [NemaNode](https://github.com/zhenlab-ltri/NemaNode) (upstream connectome viz, via FunCoNN)
 
 ## Data sources & credits
