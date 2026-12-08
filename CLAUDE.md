@@ -2,7 +2,7 @@
 
 A LinkML-modeled, WBBT-grounded knowledge-graph pipeline that converts neuron-graph
 connectivity data into RDF/OWL plus neuron-graph JSON projections (consumed by the
-`circe-vis` viz). The LinkML schema is the source of truth:
+`circe-viz` viz). The LinkML schema is the source of truth:
 `src/celegans_connectome_kg/schema/connectome.yaml`.
 
 ## Dev

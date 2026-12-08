@@ -661,7 +661,7 @@ def dauer_dataset(dataset_id: str = "yim_2024_dauer") -> dict:
 # than three datasets crammed onto the "complete" timeline where their bookmarks and tooltips
 # overlapped and were hard to read/select. Each database then holds a single dataset (one clean
 # tick at the adult end), selected via the database dropdown — consistent with the male/pharynx/
-# dauer databases. The circe-vis side renders the single tick as a distinct amber circle marker.
+# dauer databases. The circe-viz side renders the single tick as a distinct amber circle marker.
 # Entries: (KG dataset id, viz dataset id, viz collection, viz name, one-line description).
 _NEUROPEPTIDE_DATASETS = [
     (
