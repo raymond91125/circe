@@ -33,9 +33,9 @@ des-2,WB:WBGene00000955,des-2,ionotropic_receptor,acetylcholine,cation,,,Fenyves
 eat-2,WB:WBGene00001133,eat-2,ionotropic_receptor,acetylcholine,cation,,wormbase.org; uniprot.org,Fenyves 2020 S1 Table,WormBase WS298
 exp-1,WB:WBGene00001373,exp-1,ionotropic_receptor,GABA,cation,,[15],Fenyves 2020 S1 Table,WormBase WS298
 gab-1,WB:WBGene00001512,gab-1,ionotropic_receptor,GABA,anion,,"[16]; [2,4], wormbase.org",Fenyves 2020 S1 Table,WormBase WS298
-ggr-1,WB:WBGene00001586,lgc-57,ionotropic_receptor,GABA,anion,,,Fenyves 2020 S1 Table,WormBase WS298
-ggr-2,WB:WBGene00001587,lgc-58,ionotropic_receptor,GABA,anion,,,Fenyves 2020 S1 Table,WormBase WS298
-ggr-3,WB:WBGene00001588,lgc-56,ionotropic_receptor,GABA,anion,,,Fenyves 2020 S1 Table,WormBase WS298
+ggr-1,WB:WBGene00001586,lgc-57,ionotropic_receptor,acetylcholine,anion,,"choline/ACh-gated anion channel, not GABA (lgc-57); corrects Fenyves 2020 S1","Hardege et al. 2023 (10.1523/JNEUROSCI.1516-22.2022)",WormBase WS298
+ggr-2,WB:WBGene00001587,lgc-58,ionotropic_receptor,acetylcholine,anion,,"choline/ACh-gated anion channel, not GABA (lgc-58); corrects Fenyves 2020 S1","Hardege et al. 2023 (10.1523/JNEUROSCI.1516-22.2022)",WormBase WS298
+ggr-3,WB:WBGene00001588,lgc-56,ionotropic_receptor,monoamine,anion,reassigned,"monoamine (tyramine/dopamine/octopamine) receptor, not GABA (lgc-56); handled in cengen-monoamine-ionotropic; corrects Fenyves 2020 S1","Morud et al. 2021 (10.1016/j.cub.2021.07.036)",WormBase WS298
 glc-1,WB:WBGene00001591,glc-1,ionotropic_receptor,glutamate,anion,,[13],Fenyves 2020 S1 Table,WormBase WS298
 glc-2,WB:WBGene00001592,glc-2,ionotropic_receptor,glutamate,anion,,[17],Fenyves 2020 S1 Table,WormBase WS298
 glc-3,WB:WBGene00001593,glc-3,ionotropic_receptor,glutamate,anion,,[18],Fenyves 2020 S1 Table,WormBase WS298

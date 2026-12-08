@@ -241,11 +241,11 @@ Downloading S1 Data (~1 MB, `linkgroup.hu`) happens at this step, with explicit 
    **Findings:** (a) **Logic check — the engine is Fenyves' engine:** running our rule on Fenyves'
    own receptor-match data reproduces their per-connection labels **3,638/3,638 = 100%** (analysis
    also self-consistent with the build, 4,294/4,294). (b) Under the authors' own complex resolution
-   our result reproduces the hermaphrodite balance (E:I ≈ 3.08 vs their 2.81–3.52, definite coverage
-   ≈ 65%) — the raw E:I ≈ 1.5 was a complex-convention artifact. (c) **Data-vintage decomposition:**
+   our result reproduces the hermaphrodite balance (E:I ≈ 2.86 vs their 2.81–3.52, definite coverage
+   ≈ 62%) — the raw E:I ≈ 1.0 was a complex-convention artifact. (c) **Data-vintage decomposition:**
    of the connection-level disagreements with Fenyves, **88% are expression-driven, 12% NT-driven**;
-   when both make a definite call they agree on direction **87.7%**. (d) **Biological reality check
-   vs measured functional sign (Randi 2023)** passes at 64% (resolved) but exposes a real limitation:
+   when both make a definite call they agree on direction **86.8%**. (d) **Biological reality check
+   vs measured functional sign (Randi 2023)** passes at 63% (resolved) but exposes a real limitation:
    **glutamatergic synapses are over-called inhibitory**, driven by the broadly threshold-4-expressed
    GluCls `avr-14`/`glc-4` — so ACh/GABA predictions are trustworthy, glutamatergic ones are
    low-confidence. **Remaining (optional):** a CeNGEN-threshold sensitivity test for the GluCl
@@ -253,13 +253,15 @@ Downloading S1 Data (~1 MB, `linkgroup.hu`) happens at this step, with explicit 
 
 > **Increment-3 build result, and what increment 4 must actually explain.** On Cook 2019
 > hermaphrodite (Fenyves' target connectome), over the in-scope chemical connections (presynaptic
-> fast transmitter present): 704 excitatory, 465 inhibitory, 1,842 complex, 1,283 unpredicted. The
-> engine is correct (unit-tested; textbook AVA→VA excitatory, RIS→AVE inhibitory reproduce); the
+> fast transmitter present): 461 excitatory, 452 inhibitory, 2,085 complex, 1,296 unpredicted
+> (after the Hardege 2023 / Morud 2021 receptor corrections — see the Part C validation README). The
+> engine is correct (unit-tested; textbook RIS→AVE inhibitory and AVB→PVP excitatory reproduce;
+> AVA→VA is now raw-complex / ratio-excitatory after ggr-1/ggr-2 were corrected to ACh anion); the
 > differences from Fenyves are **data**, not a rule bug. Note the comparison pitfalls before reading
 > any single number:
 > - **Count the same way.** Fenyves' headline "73% predicted" counts *complex as predicted*
 >   (excitatory + inhibitory + complex). Counted that way our predicted fraction is ≈70% — i.e.
->   **coverage is NOT the main divergence**. The ≈27% figure is the *definite-sign-only* fraction, a
+>   **coverage is NOT the main divergence**. The ≈21% figure is the *definite-sign-only* fraction, a
 >   different quantity. (Fenyves also counts **synapses**, we count **connections**, and per-synapse
 >   vs per-connection weighting shifts the split — reconciled in increment 4.)
 > - **Fenyves is neuron→neuron too.** Their network is 20,589 synapses among 297 neurons; **muscle is
@@ -269,7 +271,7 @@ Downloading S1 Data (~1 MB, `linkgroup.hu`) happens at this step, with explicit 
 >   Adding a muscle receptor-expression substrate (Altun / WormAtlas) is an optional extension, not a
 >   fix needed to match Fenyves.
 > - **The genuine divergence is the complex rate and E:I ratio, from expression density.** Fenyves
->   2020 (per-synapse) is ≈3.5:1 E:I with 16.6% complex; ours is ≈1.5:1 with far more complex. This
+>   2020 (per-synapse) is ≈3.5:1 E:I with 16.6% complex; ours is ≈1.0:1 with far more complex. This
 >   is the "data-vintage axis": our raw CeNGEN threshold-4 calls the anion channels broadly (raw
 >   matrix: avr-14 68/128 classes, unc-38 92/128, lgc-47 45/128, unc-49 38/128) and finds 58/62 genes
 >   expressed, versus Fenyves' hand-curated binary matrix (WormBase + WormAtlas + CeNGEN, 42/62

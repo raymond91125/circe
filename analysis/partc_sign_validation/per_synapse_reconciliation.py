@@ -7,11 +7,11 @@ synapse count (the connectome ``weight`` = Cook's aggregated synapse number) and
 predictions per synapse, restricted to the **neuron->neuron** scope Fenyves actually scored (muscle
 NMJs are CIRCE's documented extension beyond him, excluded here for like-for-like).
 
-Question: is the per-connection E:I gap vs Fenyves (ours 1.51 raw vs his 3.52) a counting-unit
+Question: is the per-connection E:I gap vs Fenyves (ours 1.02 raw vs his 3.52) a counting-unit
 artifact? Answer (see README Result 6): no. Weighting by synapse count moves raw E:I the *wrong*
-way (1.51 -> 1.33) because the strongest edges are disproportionately complex; the gap is the
+way (1.02 -> 0.94) because the strongest edges are disproportionately complex; the gap is the
 complex-handling convention + expression density, exactly as Results 1/4 found. Once complex is
-receptor-ratio-resolved, per-synapse E:I = 3.13, beside Fenyves' 3.52, in his unit and scope.
+receptor-ratio-resolved, per-synapse E:I = 2.99, beside Fenyves' 3.52, in his unit and scope.
 
 Out-of-scope presynapses (no fast transmitter, e.g. purely monoaminergic) are folded into
 ``unpredicted`` here, matching how Fenyves' neuron->neuron denominator labels them "no pred".
@@ -148,8 +148,8 @@ def main() -> None:
     n2n = tally(neuron_to_neuron_only=True)
 
     # self-check: exc/inh/complex per-connection are scope-dependent only via unpredicted; the
-    # definite+complex counts must equal validate.py's committed raw (704/465/1842) in both scopes.
-    committed = {"excitatory": 704, "inhibitory": 465, "complex": 1842}
+    # definite+complex counts must equal validate.py's committed raw (461/452/2085) in both scopes.
+    committed = {"excitatory": 461, "inhibitory": 452, "complex": 2085}
     selfcheck = all(
         all_scope["per_connection"]["counts"].get(k) == v for k, v in committed.items()
     ) and all(n2n["per_connection"]["counts"].get(k) == v for k, v in committed.items())
@@ -162,7 +162,7 @@ def main() -> None:
         "reference_fenyves_2020_per_synapse": FENYVES_2020_PER_SYNAPSE,
         "note": (
             "neuron->neuron is the like-for-like scope vs Fenyves (he did not score muscle). "
-            "Weighting per synapse does NOT close the raw E:I gap (1.51 per-connection -> 1.33 "
+            "Weighting per synapse does NOT close the raw E:I gap (1.02 per-connection -> 0.94 "
             "per-synapse, the wrong direction, because the strongest edges are disproportionately "
             "complex); the gap is complex-handling + expression density. Receptor-ratio-resolved "
             "per-synapse E:I lands beside Fenyves' 3.52."

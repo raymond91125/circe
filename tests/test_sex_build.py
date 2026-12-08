@@ -230,10 +230,12 @@ def test_predicted_chemical_sign(built) -> None:
 
     NOTE on the numbers: coverage here is far below Fenyves' ~73% and "complex" far above, because
     (a) CeNGEN is neurons-only so NMJ/pharyngeal targets have no expression (-> unpredicted), and
-    (b) current CeNGEN threshold-4 calls the anion channels (avr-14, lgc-47/38, unc-49) broadly, so
-    many neurons co-express cation+anion receptors (-> complex). That divergence is a data
-    coverage/vintage effect decomposed in the increment-4 validation, not an engine error; these
-    assertions lock the deterministic build, not a biological headline."""
+    (b) current CeNGEN threshold-4 calls the anion channels (avr-14, lgc-47/38, unc-49, and the ACh
+    anion ggr-1/ggr-2 reassigned from GABA per Hardege 2023) broadly, so many neurons co-express
+    cation+anion receptors (-> complex). That divergence is a data coverage/vintage effect decomposed
+    in the increment-4 validation (and the binary raw rule over-calls complex vs a quantitative
+    receptor-ratio view), not an engine error; these assertions lock the deterministic build, not a
+    biological headline."""
     connectome, stats = built
     strip = lambda s: str(s).split("/")[-1]  # noqa: E731
 
@@ -275,16 +277,16 @@ def test_predicted_chemical_sign(built) -> None:
         if strip(c.dataset) == "cook_2019_hermaphrodite" and outcome(c)
     )
     assert dict(cook) == {
-        "excitatory": 704,
-        "inhibitory": 465,
-        "complex": 1842,
-        "unpredicted": 1283,
+        "excitatory": 461,
+        "inhibitory": 452,
+        "complex": 2085,
+        "unpredicted": 1296,
     }
     assert stats.predicted_synapse_signs == {
-        "excitatory": 3297,
-        "inhibitory": 2500,
-        "complex": 8985,
-        "unpredicted": 3925,
+        "excitatory": 2477,
+        "inhibitory": 2456,
+        "complex": 9805,
+        "unpredicted": 3969,
     }
 
     # textbook spot-checks (cook_2019_hermaphrodite):
@@ -293,8 +295,13 @@ def test_predicted_chemical_sign(built) -> None:
         for c in connectome.connections
         if strip(c.dataset) == "cook_2019_hermaphrodite" and str(c.connection_type) == "chemical"
     }
-    # AVA (cholinergic command interneuron) -> VA motor neuron: excitatory (cation nAChR)
-    assert sign[("AVAL", "VA1")] == "excitatory"
+    # AVA (cholinergic command interneuron) -> VA motor neuron: VA1 co-expresses a cation nAChR set
+    # AND the inhibitory ACh channel ggr-1 (= lgc-57, reassigned from GABA per Hardege 2023), so the
+    # binary raw rule calls it COMPLEX (sign unset). The receptor-ratio view is 7:1 cation -> still
+    # excitatory, matching Hardege's quantitative "ACh majority excitatory" (see Part C README).
+    assert sign[("AVAL", "VA1")] == "None"  # complex -> no stored sign
+    # AVB (cholinergic) -> PVP: cation-only nAChR set, no ACh anion -> clean excitatory positive case
+    assert sign[("AVBL", "PVPR")] == "excitatory"
     # RIS (GABAergic sleep neuron; NT code "bg" -> betaine dropped, GABA kept) -> AVE: inhibitory
     assert sign[("RIS", "AVEL")] == "inhibitory"
 

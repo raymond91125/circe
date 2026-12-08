@@ -105,13 +105,24 @@ def test_classify_cotransmission_mixes_to_complex() -> None:
 
 
 def test_committed_catalog_shape() -> None:
-    """The committed Fenyves gene table loads: 62 distinct WBGene, acc-4/lgc-46 excluded."""
+    """The committed gene table loads: 62 distinct WBGene; Hardege 2023 / Morud 2021 corrections
+    applied (ggr-1/ggr-2 -> ACh; ggr-3 -> monoamine, excluded); acc-4/lgc-46 presynaptic-excluded."""
     cat = read_receptor_catalog(DATA / "ionotropic_receptor_genes.csv")
     assert len(cat) == 62  # 64 rows collapse to 62 WBGene (co-referent acr-4=des-2, acr-13=lev-8)
-    assert all(r.transmitter in ("acetylcholine", "glutamate", "GABA") for r in cat.values())
+    # every *active* receptor is one of the three fast transmitters; the one monoamine entry is excluded
+    assert all(
+        r.transmitter in ("acetylcholine", "glutamate", "GABA")
+        for r in cat.values()
+        if not r.excluded
+    )
     assert all(r.ion in ("cation", "anion") for r in cat.values())
+    # ggr-1/ggr-2 (lgc-57/58) reassigned GABA -> ACh anion (Hardege 2023); ggr-3 (lgc-56) -> monoamine
+    by_sym = {r.symbol: r for r in cat.values()}
+    assert (by_sym["ggr-1"].transmitter, by_sym["ggr-1"].ion) == ("acetylcholine", "anion")
+    assert (by_sym["ggr-2"].transmitter, by_sym["ggr-2"].ion) == ("acetylcholine", "anion")
+    assert by_sym["ggr-3"].transmitter == "monoamine" and by_sym["ggr-3"].excluded
     excluded = {r.symbol for r in cat.values() if r.excluded}
-    assert excluded == {"acc-4", "lgc-46"}
+    assert excluded == {"acc-4", "lgc-46", "ggr-3"}
 
 
 def test_committed_expression_loads() -> None:
