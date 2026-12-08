@@ -3,7 +3,7 @@
 **CIRCE** (Connectome Integration & Reasoning for *C. elegans*) is a LinkML-modeled,
 WBBT-grounded knowledge-graph pipeline. It integrates published *C. elegans* connectome
 datasets (varying by age, sex, reconstruction) into RDF/OWL plus a neuron-graph JSON
-projection consumed by the [circe-viz](https://github.com/raymond91125/circe-viz) viewer.
+projection consumed by the [circe-vis](https://github.com/raymond91125/circe-vis) viewer.
 
 **The LinkML schema is the single source of truth:**
 `src/celegans_connectome_kg/schema/connectome.yaml`. RDF/OWL and the JSON projection are
@@ -100,10 +100,10 @@ SELECT (COUNT(?c) AS ?n) WHERE { ?c a cckg:Connection }'
 # GET https://…:3001/query?query=<urlencoded> also works; https://…:3001/queries lists sample queries
 ```
 
-### Viz (`circe-viz`, `:3000`)
+### Viz (`circe-vis`, `:3000`)
 
 The viz reads its own MySQL DB, populated from circe's `outputs/`. After a KG change, in the
-`circe-viz` repo run `npm run refresh-kg` (regenerates the bundled client maps + server raw-data from
+`circe-vis` repo run `npm run refresh-kg` (regenerates the bundled client maps + server raw-data from
 circe), commit, then on the host: `npm run build-prod` (client bundle, served from `dist/` — live on
 rebuild, no restart) and `npm run populate-database` (truncates + reloads the serving DB; brief blip).
 `:3000` redirects HTTP→HTTPS. Browsers may cache the old bundle — hard-refresh to pick up a new one.
