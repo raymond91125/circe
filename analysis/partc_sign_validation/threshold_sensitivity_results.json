@@ -7,8 +7,8 @@
   "n_in_scope_chemical_connections": 4294,
   "per_threshold": {
     "threshold1": {
-      "complex_pct": 70.9,
-      "definite_pct": 3.4,
+      "complex_pct": 70.4,
+      "definite_pct": 4.0,
       "glucl_cells_expressing": {
         "avr-14": 291,
         "avr-15": 77,
@@ -31,42 +31,42 @@
         "lgc-38": 1
       },
       "n_cells_with_any_receptor": 302,
-      "raw_E:I": 0.26,
+      "raw_E:I": 0.47,
       "raw_counts": {
-        "complex": 3046,
-        "excitatory": 30,
+        "complex": 3021,
+        "excitatory": 55,
         "inhibitory": 117,
         "unpredicted": 1101
       },
       "reality_raw": {
-        "agreement_pct": 33.3,
+        "agreement_pct": 50.0,
         "confusion": {
-          "excitatory|excitatory": 2,
+          "excitatory|excitatory": 4,
           "inhibitory|excitatory": 4
         },
-        "overlap": 6
+        "overlap": 8
       },
       "reality_resolved": {
-        "agreement_pct": 69.9,
+        "agreement_pct": 72.2,
         "confusion": {
-          "excitatory|excitatory": 91,
-          "excitatory|inhibitory": 11,
-          "inhibitory|excitatory": 29,
-          "inhibitory|inhibitory": 2
+          "excitatory|excitatory": 103,
+          "excitatory|inhibitory": 13,
+          "inhibitory|excitatory": 27,
+          "inhibitory|inhibitory": 1
         },
-        "overlap": 133
+        "overlap": 144
       },
-      "resolved_E:I": 4.86,
+      "resolved_E:I": 5.56,
       "resolved_counts": {
-        "excitatory": 2337,
-        "inhibitory": 481,
-        "unknown": 375,
+        "excitatory": 2456,
+        "inhibitory": 442,
+        "unknown": 295,
         "unpredicted": 1101
       }
     },
     "threshold2": {
-      "complex_pct": 66.1,
-      "definite_pct": 7.9,
+      "complex_pct": 65.5,
+      "definite_pct": 8.5,
       "glucl_cells_expressing": {
         "avr-14": 274,
         "avr-15": 65,
@@ -90,10 +90,10 @@
         "lgc-38": 1
       },
       "n_cells_with_any_receptor": 302,
-      "raw_E:I": 0.43,
+      "raw_E:I": 0.54,
       "raw_counts": {
-        "complex": 2838,
-        "excitatory": 102,
+        "complex": 2812,
+        "excitatory": 128,
         "inhibitory": 239,
         "unpredicted": 1115
       },
@@ -107,26 +107,26 @@
         "overlap": 17
       },
       "reality_resolved": {
-        "agreement_pct": 62.1,
+        "agreement_pct": 65.7,
         "confusion": {
-          "excitatory|excitatory": 85,
-          "excitatory|inhibitory": 11,
-          "inhibitory|excitatory": 42,
+          "excitatory|excitatory": 92,
+          "excitatory|inhibitory": 12,
+          "inhibitory|excitatory": 37,
           "inhibitory|inhibitory": 2
         },
-        "overlap": 140
+        "overlap": 143
       },
-      "resolved_E:I": 2.83,
+      "resolved_E:I": 3.24,
       "resolved_counts": {
-        "excitatory": 2114,
-        "inhibitory": 747,
-        "unknown": 318,
+        "excitatory": 2214,
+        "inhibitory": 684,
+        "unknown": 281,
         "unpredicted": 1115
       }
     },
     "threshold3": {
-      "complex_pct": 55.7,
-      "definite_pct": 16.5,
+      "complex_pct": 51.4,
+      "definite_pct": 20.8,
       "glucl_cells_expressing": {
         "avr-14": 210,
         "avr-15": 26,
@@ -135,10 +135,10 @@
         "glc-3": 31,
         "glc-4": 110
       },
-      "glutamate_E:I": 0.3,
+      "glutamate_E:I": 0.31,
       "glutamate_outcome": {
-        "complex": 801,
-        "excitatory": 94,
+        "complex": 799,
+        "excitatory": 96,
         "inhibitory": 312,
         "unpredicted": 149
       },
@@ -151,42 +151,42 @@
         "lgc-47": 2
       },
       "n_cells_with_any_receptor": 296,
-      "raw_E:I": 0.75,
+      "raw_E:I": 1.22,
       "raw_counts": {
-        "complex": 2392,
-        "excitatory": 304,
+        "complex": 2205,
+        "excitatory": 491,
         "inhibitory": 404,
         "unpredicted": 1194
       },
       "reality_raw": {
-        "agreement_pct": 40.0,
+        "agreement_pct": 41.5,
         "confusion": {
-          "excitatory|excitatory": 16,
+          "excitatory|excitatory": 17,
           "excitatory|inhibitory": 1,
           "inhibitory|excitatory": 23
         },
-        "overlap": 40
+        "overlap": 41
       },
       "reality_resolved": {
-        "agreement_pct": 63.6,
+        "agreement_pct": 65.0,
         "confusion": {
-          "excitatory|excitatory": 82,
-          "excitatory|inhibitory": 10,
+          "excitatory|excitatory": 91,
+          "excitatory|inhibitory": 12,
           "inhibitory|excitatory": 37
         },
-        "overlap": 129
+        "overlap": 140
       },
-      "resolved_E:I": 3.03,
+      "resolved_E:I": 3.25,
       "resolved_counts": {
-        "excitatory": 2078,
-        "inhibitory": 686,
-        "unknown": 336,
+        "excitatory": 2163,
+        "inhibitory": 665,
+        "unknown": 272,
         "unpredicted": 1194
       }
     },
     "threshold4": {
-      "complex_pct": 48.6,
-      "definite_pct": 21.3,
+      "complex_pct": 42.9,
+      "definite_pct": 26.9,
       "glucl_cells_expressing": {
         "avr-14": 170,
         "avr-15": 19,
@@ -195,10 +195,10 @@
         "glc-3": 23,
         "glc-4": 86
       },
-      "glutamate_E:I": 0.42,
+      "glutamate_E:I": 0.43,
       "glutamate_outcome": {
-        "complex": 658,
-        "excitatory": 143,
+        "complex": 654,
+        "excitatory": 147,
         "inhibitory": 340,
         "unpredicted": 215
       },
@@ -211,36 +211,36 @@
         "lgc-38": 1
       },
       "n_cells_with_any_receptor": 290,
-      "raw_E:I": 1.02,
+      "raw_E:I": 1.56,
       "raw_counts": {
-        "complex": 2085,
-        "excitatory": 461,
+        "complex": 1842,
+        "excitatory": 704,
         "inhibitory": 452,
         "unpredicted": 1296
       },
       "reality_raw": {
-        "agreement_pct": 43.1,
+        "agreement_pct": 47.3,
         "confusion": {
-          "excitatory|excitatory": 22,
+          "excitatory|excitatory": 26,
           "excitatory|inhibitory": 3,
           "inhibitory|excitatory": 26
         },
-        "overlap": 51
+        "overlap": 55
       },
       "reality_resolved": {
-        "agreement_pct": 62.6,
+        "agreement_pct": 64.4,
         "confusion": {
-          "excitatory|excitatory": 77,
-          "excitatory|inhibitory": 10,
+          "excitatory|excitatory": 87,
+          "excitatory|inhibitory": 12,
           "inhibitory|excitatory": 36
         },
-        "overlap": 123
+        "overlap": 135
       },
-      "resolved_E:I": 2.86,
+      "resolved_E:I": 3.17,
       "resolved_counts": {
-        "excitatory": 1959,
-        "inhibitory": 685,
-        "unknown": 354,
+        "excitatory": 2122,
+        "inhibitory": 669,
+        "unknown": 207,
         "unpredicted": 1296
       }
     }

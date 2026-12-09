@@ -45,9 +45,12 @@ below per Hardege 2023 / Morud 2021; see "Corrections"):
 | glutamate     | 10                  | 6                  |
 | GABA          | 2 (`exp-1`, `lgc-35`) | 8                |
 
-After the corrections the **active** composition is: ACh anion **10** (adds `lgc-57`, `lgc-58`),
-GABA anion **5** (drops `ggr-1`, `ggr-2`, `ggr-3`); `ggr-3`/`lgc-56` is excluded here as a monoamine
-channel (it stays in the monoamine-ionotropic layer).
+After the corrections the **active** (voting) composition is unchanged for ACh and glutamate; only
+**GABA anion drops to 5** (removes `ggr-1`, `ggr-2`, `ggr-3`). `ggr-1`/`lgc-57` and `ggr-2`/`lgc-58`
+are relabeled to ACh anion but **excluded** as extra-synaptic (Hardege 2023 GFP localization — they
+provide tonic choline-gated tone, not wired synaptic sign), and `ggr-3`/`lgc-56` is excluded as a
+monoamine channel (it stays in the monoamine-ionotropic layer). So the net effect on the sign layer
+is only that three demonstrably-wrong GABA votes are removed.
 
 **Acetylcholine — cation (+):** acr-1, acr-2, acr-3, acr-4, acr-5, acr-6, acr-7, acr-8, acr-9,
 acr-10, acr-11, acr-12, acr-13, acr-14, acr-15, acr-16, acr-17, acr-18, acr-19, acr-20, acr-21,
@@ -65,12 +68,15 @@ Fenyves' S1 Table assigned three LGICs to GABA that later electrophysiology deor
 differently. The CSV applies these per-row corrections (its `transmitter`/`note`/`source` columns
 record the new provenance; WBGenes are unchanged, already WS298-pinned):
 
-- **`ggr-1` (`lgc-57`)** and **`ggr-2` (`lgc-58`)** — GABA → **acetylcholine**, anion. Hardege et al.
-  2023 (*J Neurosci* 43:1111, 10.1523/JNEUROSCI.1516-22.2022) show both are **choline/ACh-gated
-  anion channels**, not GABA receptors. They now contribute an *inhibitory* vote on **cholinergic**
-  synapses. (They are broadly expressed in CeNGEN; under the conservative *binary raw* rule this
-  raises the ACh "complex" count — Hardege's own co-expression finding — while the receptor-ratio
-  view stays ACh-majority-excitatory. See `analysis/partc_sign_validation/README.md`, "Hardege 2023".)
+- **`ggr-1` (`lgc-57`)** and **`ggr-2` (`lgc-58`)** — GABA → **acetylcholine**, anion, `excluded =
+  extrasynaptic`. Hardege et al. 2023 (*J Neurosci* 43:1111, 10.1523/JNEUROSCI.1516-22.2022) show both
+  are **choline/ACh-gated anion channels**, not GABA receptors. Their GFP-tagged localization is
+  **diffuse** (no correlation with cholinergic synapse number), *"may be indicative of an
+  extrasynaptic role"*; their preferred agonist choline is the ACh-hydrolysis product and may act as a
+  neuromodulator. An extra-synaptic, ambient-choline-gated Cl⁻ channel provides tonic inhibitory tone,
+  not the postsynaptic sign of a wired synapse, so they are excluded here (like the presynaptic
+  `acc-4`/`lgc-46`) rather than voting. The GABA → ACh relabel is kept as provenance. See
+  `analysis/partc_sign_validation/README.md`, "Hardege 2023".
 - **`ggr-3` (`lgc-56`)** — GABA → **monoamine**, `excluded = reassigned`. Morud et al. 2021 (*Curr
   Biol* 31:4282, 10.1016/j.cub.2021.07.036) show it is a tyramine/dopamine/octopamine-gated channel;
   it is handled in the monoamine-ionotropic layer and no longer votes in the ACh/Glu/GABA sign layer.
@@ -228,11 +234,11 @@ stage-specific remodeling makes adult CeNGEN least applicable); other stages sha
 adult-expression caveat.
 
 **Comparison to Fenyves (decomposed in increment 4) — read the counting carefully.** On Cook 2019
-hermaphrodite the in-scope chemical connections are 461 excitatory / 452 inhibitory / 2,085 complex /
+hermaphrodite the in-scope chemical connections are 704 excitatory / 452 inhibitory / 1,842 complex /
 1,296 unpredicted (after the Hardege 2023 / Morud 2021 corrections above). Three pitfalls before
 comparing to Fenyves:
 - **Coverage is not the main divergence.** Fenyves' "73% predicted" counts *complex as predicted*;
-  counted that way ours is ≈70%. The ≈21% definite-sign-only fraction is a different quantity.
+  counted that way ours is ≈70%. The ≈27% definite-sign-only fraction is a different quantity.
   (Fenyves counts synapses; we count connections — reconciled in increment 4.)
 - **Muscle is an extension, not a gap.** Fenyves signed a **neuron→neuron** network (20,589 synapses,
   297 neurons); muscle is not scored. The ~1,000 body-wall-muscle NMJs that fall to `unpredicted`
@@ -240,7 +246,7 @@ comparing to Fenyves:
   synapses, not because Fenyves covered them. A muscle receptor-expression substrate (Altun /
   WormAtlas) would extend *beyond* Fenyves.
 - **The real divergence is complex rate + E:I, from expression density.** Fenyves 2020 (per-synapse)
-  ≈3.5:1 E:I, 16.6% complex; ours ≈1.0:1 with far more complex, because raw threshold-4 calls the
+  ≈3.5:1 E:I, 16.6% complex; ours ≈1.6:1 with far more complex, because raw threshold-4 calls the
   anion channels broadly (avr-14 68/128 classes, unc-38 92/128, lgc-47 45/128, unc-49 38/128) and
   finds 58/62 genes expressed, vs Fenyves' curated binary matrix (WormBase + WormAtlas + CeNGEN,
   42/62). Fenyves themselves report adding CeNGEN lowered their E:I — this is a stronger dose.

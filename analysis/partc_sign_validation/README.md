@@ -44,7 +44,7 @@ analysis/partc_sign_validation/threshold_sensitivity.py` → `threshold_sensitiv
 - **Functional sign as the reality check.** It is the one *measured* sign available. Caveat, stated
   up front: functional sign is a **net signal-propagation effect** (possibly polysynaptic /
   extrasynaptic), not a monosynaptic ground truth — so concordance *bounds*, it does not *prove*,
-  correctness. All 51→123 overlap pairs are nonetheless direct chemical synapses with a measured
+  correctness. All 55→135 overlap pairs are nonetheless direct chemical synapses with a measured
   response, which is the closest monosynaptic-ish test we have.
 - **Self-consistency guard.** The script recomputes each synapse's raw label from the receptor
   catalogue and asserts it matches the sign stored in the KG (**4,294/4,294 match**) — so the analysis
@@ -54,15 +54,15 @@ analysis/partc_sign_validation/threshold_sensitivity.py` → `threshold_sensitiv
 
 | view | exc | inh | complex/unknown | unpredicted | definite % | E:I |
 |---|---|---|---|---|---|---|
-| **ours, raw** | 461 | 452 | 2,085 complex | 1,296 | 21.3% | 1.02 |
-| **ours, receptor-ratio-resolved** | 1,959 | 685 | 354 unknown | 1,296 | 61.6% | **2.86** |
+| **ours, raw** | 704 | 452 | 1,842 complex | 1,296 | 26.9% | 1.56 |
+| **ours, receptor-ratio-resolved** | 2,122 | 669 | 207 unknown | 1,296 | 65.0% | **3.17** |
 | Fenyves 2020 (per **synapse**) | 9,070 | 2,580 | 3,413 complex | 5,526 | 56.6% | 3.52 |
 | Szilágyi 2026 (per **connection**) | 1,555 | 553 | 1,530 unknown | — | — | 2.81 |
 
-The raw E:I (1.02) looks alarmingly flat, but that is almost entirely the **complex-handling
+The raw E:I (1.56) looks alarmingly flat, but that is almost entirely the **complex-handling
 convention**, not a broken layer: when complex is resolved by receptor ratio — *the authors' own
-method* — E:I jumps to **2.86** (between Szilágyi's 2.81 and Fenyves' 3.52) and definite coverage to
-**62%** (vs Fenyves' 56.6%). So CIRCE's engine on current CeNGEN, run through the same complex
+method* — E:I jumps to **3.17** (between Szilágyi's 2.81 and Fenyves' 3.52) and definite coverage to
+**65%** (vs Fenyves' 56.6%). So CIRCE's engine on current CeNGEN, run through the same complex
 resolution, roughly reproduces the published hermaphrodite polarity balance. (Counts differ in
 magnitude because Fenyves tallies *synapses* and we tally *connections*; the exact per-synapse
 reconciliation needs Fenyves' S1 Data — see "Not done".)
@@ -73,24 +73,24 @@ Predicted chemical sign vs measured functional sign (Randi 2023), on the pairs t
 
 | view | overlap | agreement | predicted-exc / measured-exc | **predicted-inh / measured-exc** | pred-exc / meas-inh |
 |---|---|---|---|---|---|
-| raw | 51 | 43.1% | 22 | **26** | 3 |
-| resolved | 123 | 62.6% | 77 | **36** | 10 |
+| raw | 55 | 47.3% | 26 | **26** | 3 |
+| resolved | 135 | 64.4% | 87 | **36** | 12 |
 
-Resolving complex lifts agreement to 63%. But a clear residual error survives both views: we predict
+Resolving complex lifts agreement to 64%. But a clear residual error survives both views: we predict
 **inhibitory for synapses the functional data measures as excitatory** (26 raw / 36 resolved). The
 anion receptors driving these false-inhibitory calls are overwhelmingly the **glutamate-gated chloride
 channels `avr-14` (21) and `glc-4` (16)** — exactly the genes CeNGEN threshold-4 calls most broadly
 (`avr-14` in 68/128 classes). Caveat: Randi's *measured-inhibitory* set barely overlaps our signed
-pairs (3 raw / 10 resolved of its 244), so this analysis cannot assess inhibitory **recall** — the
+pairs (3 raw / 12 resolved of its 244), so this analysis cannot assess inhibitory **recall** — the
 well-powered finding is the false-inhibitory **precision** problem, not a recall claim.
 
 ## Result 3 — confidence calibration (raw outcome by presynaptic transmitter)
 
 | presynaptic NT | excitatory | inhibitory | complex | unpredicted | reads as |
 |---|---|---|---|---|---|
-| acetylcholine | 323 | 31 | 1,500 | 918 | **sane** (excitatory/complex, almost no inhibitory) |
+| acetylcholine | 566 | 31 | 1,257 | 918 | **sane** (excitatory/complex, almost no inhibitory) |
 | GABA | 1 | 83 | 65 | 189 | **sane** (inhibitory/complex, almost no excitatory) |
-| glutamate | 143 | **340** | 658 | 215 | **suspect** (skews inhibitory via broad GluCls) |
+| glutamate | 147 | **340** | 654 | 215 | **suspect** (skews inhibitory via broad GluCls) |
 
 Cholinergic and GABAergic sign predictions are biologically well-behaved. **Glutamatergic predictions
 are the unreliable ones**: glutamate is genuinely mixed in *C. elegans*, but current threshold-4
@@ -110,16 +110,16 @@ booleans (S1 sheet 5) reproduces their per-connection label **3,638 / 3,638 = 10
 logic is exactly Fenyves'; every divergence below is **data**, not rule.
 
 **Output comparison — divergence is expression density, not sign direction.** On the 2,435 connections
-both connectomes share and we both make a sign call for, raw agreement is only **27.9%** — but that is
+both connectomes share and we both make a sign call for, raw agreement is only **29.1%** — but that is
 category reshuffling, not sign error:
 
-- When **both make a definite (+/−) call, they agree on direction 86.8%** of the time (272 such pairs).
+- When **both make a definite (+/−) call, they agree on direction 87.5%** of the time (311 such pairs).
 - The disagreements are dominated by *complex/unpredicted* reshuffling: we call **complex** where
-  Fenyves calls a clean sign (598 excitatory + 284 inhibitory), and we make a definite or complex call
-  where Fenyves had **no prediction** (214 + 266 + 286). Current CeNGEN threshold-4 simply detects far
+  Fenyves calls a clean sign (562 excitatory + 281 inhibitory), and we make a definite or complex call
+  where Fenyves had **no prediction** (298 + 266 + 202). Current CeNGEN threshold-4 simply detects far
   more receptor expression than Fenyves' 2020 curated matrix, which *raises* coverage (fewer "no pred":
   theirs 1,422/3,638 = 39%) *and* inflates complex.
-- **Attribution:** of 1,755 disagreements, **1,548 (88%) are expression-driven** and only **207 (12%)
+- **Attribution:** of 1,727 disagreements, **1,515 (88%) are expression-driven** and only **212 (12%)
   are NT-source-driven** — confirming the data-vintage axis quantitatively. (Fenyves' own
   per-connection balance: + 1,314 / − 425 / complex 477 / no pred 1,422; definite E:I = 3.09.)
 
@@ -139,26 +139,26 @@ threshold (swapping **only** the postsynaptic expression) gives
 
 | CeNGEN threshold | expr edges | raw exc/inh/cpx/unp | def % | raw E:I | resolved E:I | glu exc/inh/cpx | **glu E:I** | `avr-14` cells | `glc-4` cells |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 liberal | 6,086 | 30 / 117 / 3,046 / 1,101 | 3.4% | 0.26 | 4.86 | 2 / 33 / 1,213 | **0.06** | 291 | 168 |
-| 2 medium | 4,727 | 102 / 239 / 2,838 / 1,115 | 7.9% | 0.43 | 2.83 | 9 / 148 / 1,091 | **0.06** | 274 | 148 |
-| 3 conservative | 3,445 | 304 / 404 / 2,392 / 1,194 | 16.5% | 0.75 | 3.03 | 94 / 312 / 801 | **0.30** | 210 | 110 |
-| **4 stringent (shipped)** | 2,709 | 461 / 452 / 2,085 / 1,296 | 21.3% | 1.02 | 2.86 | 143 / 340 / 658 | **0.42** | 170 | 86 |
+| 1 liberal | 6,086 | 55 / 117 / 3,021 / 1,101 | 4.0% | 0.47 | 5.56 | 2 / 33 / 1,213 | **0.06** | 291 | 168 |
+| 2 medium | 4,727 | 128 / 239 / 2,812 / 1,115 | 8.5% | 0.54 | 3.24 | 9 / 148 / 1,091 | **0.06** | 274 | 148 |
+| 3 conservative | 3,445 | 491 / 404 / 2,205 / 1,194 | 20.8% | 1.22 | 3.25 | 96 / 312 / 799 | **0.31** | 210 | 110 |
+| **4 stringent (shipped)** | 2,709 | 704 / 452 / 1,842 / 1,296 | 26.9% | 1.56 | 3.17 | 147 / 340 / 654 | **0.43** | 170 | 86 |
 
 Every over-call metric is **monotonically best at threshold 4** and worsens as the threshold
 loosens: the GluCls spread (`avr-14` 170 → 291 cells, `glc-4` 86 → 168), glutamate E:I collapses
-toward zero (0.42 → 0.06), complex inflates (48.6% → 70.9%) and raw definite coverage craters
-(21.3% → 3.4%). So the over-call is **not a tunable artifact** — it is intrinsic to how broadly
+toward zero (0.43 → 0.06), complex inflates (42.9% → 70.4%) and raw definite coverage craters
+(26.9% → 4.0%). So the over-call is **not a tunable artifact** — it is intrinsic to how broadly
 CeNGEN's single-cell data detect these glutamate-gated chloride channels, and it is already as small
 as CeNGEN allows. There is no cut more stringent than threshold 4, so the layer cannot tune it away;
 the shipped choice of threshold 4 is the right (most conservative) operating point, vindicated.
 
 The lever that *does* help is **complex resolution, not threshold**: the receptor-ratio-resolved
-E:I stays ≈2.8–3.0 (t1's 4.86 is an inflation artifact of near-universal expression) and the
-resolved reality-check agreement is flat-to-slightly-higher at looser thresholds (62.6% → 69.9%,
+E:I stays ≈3.2 (t1's 5.56 is an inflation artifact of near-universal expression) and the
+resolved reality-check agreement is flat-to-slightly-higher at looser thresholds (64.4% → 72.2%,
 but only because ratio resolution leans on the cation/anion *balance* in denser data while raw
 definite coverage is destroyed). This confirms increment 4's conclusion from the other direction:
 **how complex is handled dominates the threshold choice.** (Raw reality-check agreement swings
-33–43% across thresholds but on 6–51 overlap pairs — too few to read into.)
+41–50% across thresholds but on 8–55 overlap pairs — too few to read into.)
 
 ## Result 6 — per-synapse reconciliation: the counting unit is not the gap
 
@@ -173,20 +173,20 @@ that the muscle NMJs (1,051 conns / 6,193 synapses) really are a separate extens
 
 | view (neuron→neuron) | exc | inh | complex | unknown | unpred | **E:I** | predicted incl-complex |
 |---|---|---|---|---|---|---|---|
-| ours, per **connection** | 461 | 452 | 2,085 | — | 709 | 1.02 | 80.9% |
-| ours, per **synapse** (raw) | 2,117 | 2,260 | 13,865 | — | 2,663 | **0.94** | 87.3% |
-| ours, per **synapse** (resolved) | 12,062 | 4,036 | — | 2,144 | 2,663 | **2.99** | 77.0% |
+| ours, per **connection** | 704 | 452 | 1,842 | — | 709 | 1.56 | 80.9% |
+| ours, per **synapse** (raw) | 3,061 | 2,260 | 12,921 | — | 2,663 | **1.35** | 87.3% |
+| ours, per **synapse** (resolved) | 12,714 | 3,991 | — | 1,537 | 2,663 | **3.19** | 79.9% |
 | Fenyves 2020, per **synapse** | 9,070 | 2,580 | 3,413 | — | 5,526 | **3.52** | 73.2% |
 
 The counting unit is **not** the source of the raw E:I gap: weighting per synapse moves raw E:I the
-*wrong* way (1.02 → **0.94**), because the strongest (high-synapse-count) edges are
-disproportionately **complex** — complex is 48.6% of connections but **66.3% of synapses**
-(13,865/20,905). So per synapse the complex-handling convention matters *more*, not less. Once
-complex is receptor-ratio-resolved, per-synapse **E:I = 2.99 lands beside Fenyves' 3.52**, now in his
+*wrong* way (1.56 → **1.35**), because the strongest (high-synapse-count) edges are
+disproportionately **complex** — complex is 42.9% of connections but **61.8% of synapses**
+(12,921/20,905). So per synapse the complex-handling convention matters *more*, not less. Once
+complex is receptor-ratio-resolved, per-synapse **E:I = 3.19 lands beside Fenyves' 3.52**, now in his
 counting unit *and* scope; our higher absolute counts (and lower unpredicted: 2,663 vs 5,526) are the
 denser-CeNGEN coverage of Result 4, not a sign-direction difference. This is the cleanest
 apples-to-apples statement of the reconciliation: same connectome, same neuron→neuron scope
-(~20,900 synapses), same per-synapse unit, same complex resolution → **E:I 2.99 vs 3.52.**
+(~20,900 synapses), same per-synapse unit, same complex resolution → **E:I 3.19 vs 3.52.**
 
 ## Hardege 2023 — receptor correction + a quantitative cross-check
 
@@ -197,43 +197,60 @@ ligand assignment for many LGICs."* Two consequences for this layer:
 
 **(1) Catalog correction (shipped).** Three LGICs Fenyves listed as GABA receptors are reassigned in
 `data/cengen-ionotropic-receptors/` (details in its MANIFEST): `ggr-1`/`lgc-57` and `ggr-2`/`lgc-58`
-→ **ACh** anion (Hardege 2023); `ggr-3`/`lgc-56` → **monoamine**, excluded here (Morud 2021). Hardege
-independently **confirms** our ACC-group ACh-anion calls (`acc-4`, `lgc-47/48/49`). This is why the
-numbers above differ from PRs #100–#103: the ACh set gained two broadly-expressed anion channels, so
-under CIRCE's conservative *binary raw* rule 243 cholinergic connections move excitatory→complex (raw
-E:I 1.51→1.02), while the demonstrably-wrong GABA votes drop (13 GABA connections → unpredicted).
+are **choline/ACh-gated anion** channels, not GABA (Hardege 2023); `ggr-3`/`lgc-56` is a **monoamine**
+receptor, not GABA (Morud 2021). Hardege independently **confirms** our ACC-group ACh-anion calls
+(`acc-4`, `lgc-47/48/49`). All three corrected channels are **excluded from the wired-sign layer**
+(see point 2 for why), so the only net change vs Fenyves' catalog is that the demonstrably-wrong GABA
+votes drop: **13 GABA connections move inhibitory→unpredicted** (raw E:I 1.51→1.56). The ACh and
+glutamate sign distributions are byte-identical to the uncorrected Fenyves set.
 
-**(2) Hardege's method is quantitative — use the resolved view to compare.** Hardege does **not** call
-a synapse "complex" for merely co-expressing an anion channel; he *"summed expression of inhibitory
-and excitatory ionotropic receptors… and assigned synapse polarity based on the most prevalent
+**(2) Localization says these channels are extra-synaptic — so they do not set wired synaptic sign.**
+Hardege GFP-tagged the LGC-57 subgroup and found `lgc-57`/`lgc-58`/`lgc-40` show **diffuse** protein
+expression that *"may be indicative of an extrasynaptic role"* and does not correlate with cholinergic
+synapse number, whereas only `lgc-39`/`lgc-46` localize in **puncta**. Their preferred agonist is
+**choline** — the hydrolysis product left behind at cholinergic synapses — which Hardege proposes
+*"may function as a neuromodulator."* An extra-synaptic, ambient-choline-gated Cl⁻ channel provides a
+**tonic inhibitory tone / gain control** over the whole cell; it is **not** the postsynaptic receptor
+that determines the sign of any particular wired synapse. Counting it toward a wired synapse's sign is
+a category error — it would mislabel a nAChR-mediated excitatory synapse (e.g. the textbook AVA→VA/DA
+command synapses) as "complex" using a receptor that isn't at the contact. So these channels are
+treated like Fenyves' already-excluded presynaptic `acc-4`/`lgc-46`: `excluded`, with the provenance
+fix retained. (Confidence: Hardege's localization is *suggestive*, not definitive, and their own
+prediction model did count these channels; for a wired-synapse-sign layer the asymmetry favors
+excluding — including an extra-synaptic receptor actively mis-signs real synapses, while excluding it
+costs only a possibly-extra-synaptic inhibitory vote.) Their genuine inhibitory contribution is a
+**volume-transmission** signal that, if modeled, belongs in an extra-synaptic layer (an analog of the
+monoamine connectome), not here.
+
+**(3) The quantitative headline is reproduced in the resolved view.** Hardege does not call a synapse
+"complex" for merely co-expressing an anion channel; he *"summed expression of inhibitory and
+excitatory ionotropic receptors… and assigned synapse polarity based on the most prevalent
 receptors,"* concluding *"the majority of acetylcholine and glutamate synapses are excitatory, and
 most GABAergic synapses are inhibitory, though this varied significantly for individual connections."*
-That is CIRCE's **receptor-ratio-resolved** lens, not the raw binary one. Under it the reassignment
-behaves sensibly: resolved E:I 3.08→**2.86** (toward Szilágyi's 2.81), ACh stays majority-excitatory,
-and the textbook AVA→VA/DA command synapses remain **excitatory** (7:1 and 9:3 cation:anion) — the
-added `ggr-1` is a *minority* inhibitory component, exactly Hardege's nuance. So the raw "complex"
-rise is CIRCE's binary convention, not a sign error.
-
-**(3) Co-expression corroborates the "complex" category.** Hardege's binary analysis finds **60% of
-neural classes co-express excitatory and inhibitory ACh channels** (30% glutamate, 10% GABA) — an
-independent anatomical basis for why CIRCE's raw layer calls so many synapses complex, and support
-that the large ACh-complex set is real biology rather than an artifact.
+That is CIRCE's **receptor-ratio-resolved** lens: under it E:I is **3.17** (between Szilágyi's 2.81 and
+Fenyves' 3.52), ACh is majority-excitatory and GABA majority-inhibitory — the same headline. Hardege's
+own binary analysis also finds **60% of neural classes co-express excitatory and inhibitory ACh
+channels** (30% glutamate, 10% GABA), the anatomical basis for CIRCE's large raw-complex ACh set;
+excluding the extra-synaptic channels (point 2) means much of that co-expression is *extra-synaptic*,
+so the wired cholinergic synapses are cleaner-excitatory than the raw binary count alone implies.
 
 *Not reproduced:* Hardege's specific per-class ratios (e.g. AVA ACh 1.3× inhibitory) use summed
 *expression magnitude* plus his fuller deorphanized anion set; CeNGEN threshold-4 gives CIRCE only
 *binary* calls over Fenyves' receptor set, so absolute ratios differ — a data-completeness gap, not a
-contradiction. Adopting Hardege's newly-deorphanized channels (`lgc-39/40/41–45`) wholesale would be a
-larger catalog swap, deliberately out of scope here.
+contradiction. The remaining newly-deorphanized channels are **not** adopted: `lgc-43`/`lgc-45` stay
+orphans (no ligand), `lgc-39` is polymodal (ACh + octopamine/tyramine, amine-dominant) and would
+belong in the monoamine layer if anywhere, and `lgc-40` is already in that layer — none fit the
+single-transmitter wired-sign model.
 
 ## Bottom line
 
 - The **engine is Fenyves' engine** — running our rule on Fenyves' own data reproduces their
   per-connection labels **100%** (3,638/3,638), and the analysis is self-consistent with the shipped
   build (4,294/4,294). Under the published complex-resolution it **reproduces the hermaphrodite
-  polarity balance** (E:I ≈ 2.9, coverage ≈ 62%). The raw divergence is a counting/convention +
+  polarity balance** (E:I ≈ 3.2, coverage ≈ 65%). The raw divergence is a counting/convention +
   expression-density effect (88% of connection-level disagreements are expression-driven, 12% NT),
   not a bug — and **not a counting-unit artifact either**: per synapse, in Fenyves' own scope, the
-  resolved E:I is 2.99 vs his 3.52 (Result 6).
+  resolved E:I is 3.19 vs his 3.52 (Result 6).
 - **Trust ACh and GABA sign predictions; treat glutamatergic predictions as low-confidence**, because
   threshold-4 over-calls the inhibitory GluCls — a limitation the functional reality check exposes
   independently of Fenyves, and one that **no CeNGEN threshold removes** (Result 5: threshold 4 is
