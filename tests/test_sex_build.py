@@ -232,8 +232,11 @@ def test_predicted_chemical_sign(built) -> None:
     (a) CeNGEN is neurons-only so NMJ/pharyngeal targets have no expression (-> unpredicted), and
     (b) current CeNGEN threshold-4 calls the anion channels (avr-14, lgc-47/38, unc-49) broadly, so
     many neurons co-express cation+anion receptors (-> complex). That divergence is a data
-    coverage/vintage effect decomposed in the increment-4 validation, not an engine error; these
-    assertions lock the deterministic build, not a biological headline."""
+    coverage/vintage effect decomposed in the increment-4 validation (and the binary raw rule
+    over-calls complex vs a quantitative receptor-ratio view), not an engine error; these assertions
+    lock the deterministic build, not a biological headline. (ggr-1/ggr-2/lgc-57/58 and ggr-3/lgc-56
+    were corrected off GABA per Hardege 2023 / Morud 2021 and are excluded here as extra-synaptic /
+    monoamine — see the ionotropic-receptors MANIFEST.)"""
     connectome, stats = built
     strip = lambda s: str(s).split("/")[-1]  # noqa: E731
 
@@ -276,15 +279,15 @@ def test_predicted_chemical_sign(built) -> None:
     )
     assert dict(cook) == {
         "excitatory": 704,
-        "inhibitory": 465,
+        "inhibitory": 452,
         "complex": 1842,
-        "unpredicted": 1283,
+        "unpredicted": 1296,
     }
     assert stats.predicted_synapse_signs == {
-        "excitatory": 3297,
-        "inhibitory": 2500,
-        "complex": 8985,
-        "unpredicted": 3925,
+        "excitatory": 3299,
+        "inhibitory": 2456,
+        "complex": 8983,
+        "unpredicted": 3969,
     }
 
     # textbook spot-checks (cook_2019_hermaphrodite):
@@ -293,7 +296,9 @@ def test_predicted_chemical_sign(built) -> None:
         for c in connectome.connections
         if strip(c.dataset) == "cook_2019_hermaphrodite" and str(c.connection_type) == "chemical"
     }
-    # AVA (cholinergic command interneuron) -> VA motor neuron: excitatory (cation nAChR)
+    # AVA (cholinergic command interneuron) -> VA motor neuron: excitatory (cation nAChR). The
+    # choline/ACh anion channel lgc-57 (ggr-1) VA1 also expresses is extrasynaptic (Hardege 2023 GFP),
+    # so it is excluded and does not flip this wired synapse to complex -- see the Part C README.
     assert sign[("AVAL", "VA1")] == "excitatory"
     # RIS (GABAergic sleep neuron; NT code "bg" -> betaine dropped, GABA kept) -> AVE: inhibitory
     assert sign[("RIS", "AVEL")] == "inhibitory"

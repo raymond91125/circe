@@ -1,5 +1,5 @@
 {
-  "note": "neuron->neuron is the like-for-like scope vs Fenyves (he did not score muscle). Weighting per synapse does NOT close the raw E:I gap (1.51 per-connection -> 1.33 per-synapse, the wrong direction, because the strongest edges are disproportionately complex); the gap is complex-handling + expression density. Receptor-ratio-resolved per-synapse E:I lands beside Fenyves' 3.52.",
+  "note": "neuron->neuron is the like-for-like scope vs Fenyves (he did not score muscle). Weighting per synapse does NOT close the raw E:I gap (1.56 per-connection -> 1.35 per-synapse, the wrong direction, because the strongest edges are disproportionately complex); the gap is complex-handling + expression density. Receptor-ratio-resolved per-synapse E:I lands beside Fenyves' 3.52.",
   "primary_connectome": "cook_2019_hermaphrodite",
   "reference_fenyves_2020_per_synapse": {
     "E:I": 3.52,
@@ -15,34 +15,34 @@
     "n_connections": 4879,
     "n_synapses": 28113,
     "per_connection": {
-      "E:I": 1.51,
+      "E:I": 1.56,
       "counts": {
         "complex": 1842,
         "excitatory": 704,
-        "inhibitory": 465,
-        "unpredicted": 1868
+        "inhibitory": 452,
+        "unpredicted": 1881
       },
-      "definite_pct": 24.0,
-      "predicted_incl_complex_pct": 61.7
+      "definite_pct": 23.7,
+      "predicted_incl_complex_pct": 61.4
     },
     "per_synapse_raw": {
-      "E:I": 1.33,
+      "E:I": 1.35,
       "counts": {
         "complex": 12921.0,
         "excitatory": 3061.0,
-        "inhibitory": 2301.0,
-        "unpredicted": 9830.0
+        "inhibitory": 2260.0,
+        "unpredicted": 9871.0
       },
-      "definite_pct": 19.1,
-      "predicted_incl_complex_pct": 65.0
+      "definite_pct": 18.9,
+      "predicted_incl_complex_pct": 64.9
     },
     "per_synapse_receptor_ratio_resolved": {
-      "E:I": 3.13,
+      "E:I": 3.19,
       "counts": {
-        "excitatory": 12663.0,
-        "inhibitory": 4044.0,
-        "unknown": 1576.0,
-        "unpredicted": 9830.0
+        "excitatory": 12714.0,
+        "inhibitory": 3991.0,
+        "unknown": 1537.0,
+        "unpredicted": 9871.0
       },
       "definite_pct": 59.4,
       "predicted_incl_complex_pct": 59.4
@@ -52,34 +52,34 @@
     "n_connections": 3707,
     "n_synapses": 20905,
     "per_connection": {
-      "E:I": 1.51,
+      "E:I": 1.56,
       "counts": {
         "complex": 1842,
         "excitatory": 704,
-        "inhibitory": 465,
-        "unpredicted": 696
+        "inhibitory": 452,
+        "unpredicted": 709
       },
-      "definite_pct": 31.5,
-      "predicted_incl_complex_pct": 81.2
+      "definite_pct": 31.2,
+      "predicted_incl_complex_pct": 80.9
     },
     "per_synapse_raw": {
-      "E:I": 1.33,
+      "E:I": 1.35,
       "counts": {
         "complex": 12921.0,
         "excitatory": 3061.0,
-        "inhibitory": 2301.0,
-        "unpredicted": 2622.0
+        "inhibitory": 2260.0,
+        "unpredicted": 2663.0
       },
-      "definite_pct": 25.6,
-      "predicted_incl_complex_pct": 87.5
+      "definite_pct": 25.5,
+      "predicted_incl_complex_pct": 87.3
     },
     "per_synapse_receptor_ratio_resolved": {
-      "E:I": 3.13,
+      "E:I": 3.19,
       "counts": {
-        "excitatory": 12663.0,
-        "inhibitory": 4044.0,
-        "unknown": 1576.0,
-        "unpredicted": 2622.0
+        "excitatory": 12714.0,
+        "inhibitory": 3991.0,
+        "unknown": 1537.0,
+        "unpredicted": 2663.0
       },
       "definite_pct": 79.9,
       "predicted_incl_complex_pct": 79.9

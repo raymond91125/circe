@@ -268,7 +268,7 @@ def main() -> None:
     # ----- self-consistency guards -----
     # (a) threshold 4 here must reproduce the committed validate.py raw counts.
     t4 = per_t[4]["raw_counts"]
-    expected_t4 = {"complex": 1842, "excitatory": 704, "inhibitory": 465, "unpredicted": 1283}
+    expected_t4 = {"complex": 1842, "excitatory": 704, "inhibitory": 452, "unpredicted": 1296}
     t4_ok = t4 == expected_t4
 
     # (b) nesting: expr(t4) subset expr(t3) subset expr(t2) subset expr(t1) at the (cell,gene) level.

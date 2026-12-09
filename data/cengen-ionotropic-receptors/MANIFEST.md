@@ -36,13 +36,21 @@ no matched receptor → **unpredicted** / sign unset. See the proposal.)
 
 ## The genes (64 rows = 62 distinct genes)
 
-Counts over the 64 S1-Table rows:
+Counts over the 64 S1-Table rows (**as Fenyves transcribed them** — three LGICs are corrected
+below per Hardege 2023 / Morud 2021; see "Corrections"):
 
 | transmitter   | cation (excitatory) | anion (inhibitory) |
 |---------------|---------------------|--------------------|
 | acetylcholine | 30                  | 8                  |
 | glutamate     | 10                  | 6                  |
 | GABA          | 2 (`exp-1`, `lgc-35`) | 8                |
+
+After the corrections the **active** (voting) composition is unchanged for ACh and glutamate; only
+**GABA anion drops to 5** (removes `ggr-1`, `ggr-2`, `ggr-3`). `ggr-1`/`lgc-57` and `ggr-2`/`lgc-58`
+are relabeled to ACh anion but **excluded** as extra-synaptic (Hardege 2023 GFP localization — they
+provide tonic choline-gated tone, not wired synaptic sign), and `ggr-3`/`lgc-56` is excluded as a
+monoamine channel (it stays in the monoamine-ionotropic layer). So the net effect on the sign layer
+is only that three demonstrably-wrong GABA votes are removed.
 
 **Acetylcholine — cation (+):** acr-1, acr-2, acr-3, acr-4, acr-5, acr-6, acr-7, acr-8, acr-9,
 acr-10, acr-11, acr-12, acr-13, acr-14, acr-15, acr-16, acr-17, acr-18, acr-19, acr-20, acr-21,
@@ -52,6 +60,29 @@ acr-23, acr-25, deg-3, des-2, eat-2, lev-8, unc-29, unc-38, unc-63.
 **Glutamate — anion (−):** avr-14, avr-15, glc-1, glc-2, glc-3, glc-4.
 **GABA — cation (+):** exp-1, lgc-35.
 **GABA — anion (−):** gab-1, ggr-1, ggr-2, ggr-3, lgc-36, lgc-37, lgc-38, unc-49.
+*(Fenyves' list; `ggr-1`/`ggr-2`/`ggr-3` are reassigned away from GABA below.)*
+
+### Corrections — Hardege 2023 / Morud 2021 (not Fenyves' assignment)
+
+Fenyves' S1 Table assigned three LGICs to GABA that later electrophysiology deorphanized
+differently. The CSV applies these per-row corrections (its `transmitter`/`note`/`source` columns
+record the new provenance; WBGenes are unchanged, already WS298-pinned):
+
+- **`ggr-1` (`lgc-57`)** and **`ggr-2` (`lgc-58`)** — GABA → **acetylcholine**, anion, `excluded =
+  extrasynaptic`. Hardege et al. 2023 (*J Neurosci* 43:1111, 10.1523/JNEUROSCI.1516-22.2022) show both
+  are **choline/ACh-gated anion channels**, not GABA receptors. Their GFP-tagged localization is
+  **diffuse** (no correlation with cholinergic synapse number), *"may be indicative of an
+  extrasynaptic role"*; their preferred agonist choline is the ACh-hydrolysis product and may act as a
+  neuromodulator. An extra-synaptic, ambient-choline-gated Cl⁻ channel provides tonic inhibitory tone,
+  not the postsynaptic sign of a wired synapse, so they are excluded here (like the presynaptic
+  `acc-4`/`lgc-46`) rather than voting. The GABA → ACh relabel is kept as provenance. See
+  `analysis/partc_sign_validation/README.md`, "Hardege 2023".
+- **`ggr-3` (`lgc-56`)** — GABA → **monoamine**, `excluded = reassigned`. Morud et al. 2021 (*Curr
+  Biol* 31:4282, 10.1016/j.cub.2021.07.036) show it is a tyramine/dopamine/octopamine-gated channel;
+  it is handled in the monoamine-ionotropic layer and no longer votes in the ACh/Glu/GABA sign layer.
+
+Hardege **confirms** our existing ACC-group ACh-anion calls (`acc-4`, `lgc-47`, `lgc-48`, `lgc-49`),
+which were the previously-uncharacterized channels they functionally validated.
 
 ### Excluded — presynaptic (not usable as postsynaptic sign predictors)
 
@@ -101,9 +132,10 @@ name in `symbol` (faithful to the table) and records the present CGC name in
 
 **`lgc-56` (WBGene00001588)** — Fenyves' `ggr-3` — also appears in the monoamine-ionotropic
 layer (`../cengen-monoamine-ionotropic/`), where it is a deorphanized **amine**-gated channel
-(tyramine/dopamine/octopamine; Morud et al. 2021). Both layers classify it as an **anion**
-(inhibitory) channel, so its sign contribution is robust; Fenyves treats it as a GABA receptor
-for the GABA-sign prediction. This is the only gene shared between the two layers.
+(tyramine/dopamine/octopamine; Morud et al. 2021). Fenyves had treated it as a GABA receptor; per
+Morud it is a monoamine channel, so this layer now marks it `excluded = reassigned` (see
+"Corrections") and the monoamine layer is its sole active home. It remains the only gene that
+appears in both layers' row sets.
 
 ## WS298 source files (not vendored)
 
@@ -202,8 +234,9 @@ stage-specific remodeling makes adult CeNGEN least applicable); other stages sha
 adult-expression caveat.
 
 **Comparison to Fenyves (decomposed in increment 4) — read the counting carefully.** On Cook 2019
-hermaphrodite the in-scope chemical connections are 704 excitatory / 465 inhibitory / 1,842 complex /
-1,283 unpredicted. Three pitfalls before comparing to Fenyves:
+hermaphrodite the in-scope chemical connections are 704 excitatory / 452 inhibitory / 1,842 complex /
+1,296 unpredicted (after the Hardege 2023 / Morud 2021 corrections above). Three pitfalls before
+comparing to Fenyves:
 - **Coverage is not the main divergence.** Fenyves' "73% predicted" counts *complex as predicted*;
   counted that way ours is ≈70%. The ≈27% definite-sign-only fraction is a different quantity.
   (Fenyves counts synapses; we count connections — reconciled in increment 4.)
@@ -213,7 +246,7 @@ hermaphrodite the in-scope chemical connections are 704 excitatory / 465 inhibit
   synapses, not because Fenyves covered them. A muscle receptor-expression substrate (Altun /
   WormAtlas) would extend *beyond* Fenyves.
 - **The real divergence is complex rate + E:I, from expression density.** Fenyves 2020 (per-synapse)
-  ≈3.5:1 E:I, 16.6% complex; ours ≈1.5:1 with far more complex, because raw threshold-4 calls the
+  ≈3.5:1 E:I, 16.6% complex; ours ≈1.6:1 with far more complex, because raw threshold-4 calls the
   anion channels broadly (avr-14 68/128 classes, unc-38 92/128, lgc-47 45/128, unc-49 38/128) and
   finds 58/62 genes expressed, vs Fenyves' curated binary matrix (WormBase + WormAtlas + CeNGEN,
   42/62). Fenyves themselves report adding CeNGEN lowered their E:I — this is a stronger dose.

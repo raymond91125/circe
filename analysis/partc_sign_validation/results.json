@@ -1,8 +1,8 @@
 {
   "external_fenyves_s1": {
     "divergence_attribution": {
-      "disagreements": 1725,
-      "expression_driven": 1513,
+      "disagreements": 1727,
+      "expression_driven": 1515,
       "nt_source_driven": 212
     },
     "fenyves_per_connection_label_dist": {
@@ -18,9 +18,9 @@
       "total": 3638
     },
     "output_comparison_raw": {
-      "agree_on_direction_when_both_definite_pct": 87.7,
-      "agreement_pct": 29.2,
-      "both_make_definite_call": 316,
+      "agree_on_direction_when_both_definite_pct": 87.5,
+      "agreement_pct": 29.1,
+      "both_make_definite_call": 311,
       "confusion_ours_x_fenyves": {
         "complex|complex": 282,
         "complex|excitatory": 562,
@@ -32,11 +32,11 @@
         "excitatory|unpredicted": 298,
         "inhibitory|complex": 32,
         "inhibitory|excitatory": 29,
-        "inhibitory|inhibitory": 59,
-        "inhibitory|unpredicted": 269,
+        "inhibitory|inhibitory": 54,
+        "inhibitory|unpredicted": 266,
         "unpredicted|excitatory": 17,
-        "unpredicted|inhibitory": 2,
-        "unpredicted|unpredicted": 151
+        "unpredicted|inhibitory": 7,
+        "unpredicted|unpredicted": 154
       },
       "jointly_in_scope": 2435
     },
@@ -45,28 +45,28 @@
   },
   "headline": {
     "raw": {
-      "E:I": 1.51,
+      "E:I": 1.56,
       "counts": {
         "complex": 1842,
         "excitatory": 704,
-        "inhibitory": 465,
-        "unpredicted": 1283
+        "inhibitory": 452,
+        "unpredicted": 1296
       },
-      "definite_pct": 27.2,
+      "definite_pct": 26.9,
       "n_in_scope": 4294,
-      "predicted_incl_complex_pct": 70.1
+      "predicted_incl_complex_pct": 69.8
     },
     "receptor_ratio_resolved": {
-      "E:I": 3.08,
+      "E:I": 3.17,
       "counts": {
-        "excitatory": 2113,
-        "inhibitory": 686,
-        "unknown": 212,
-        "unpredicted": 1283
+        "excitatory": 2122,
+        "inhibitory": 669,
+        "unknown": 207,
+        "unpredicted": 1296
       },
-      "definite_pct": 65.2,
+      "definite_pct": 65.0,
       "n_in_scope": 4294,
-      "predicted_incl_complex_pct": 65.2
+      "predicted_incl_complex_pct": 65.0
     },
     "reference_fenyves_2020_per_synapse": {
       "E:I": 3.52,
@@ -87,8 +87,8 @@
     "GABA": {
       "complex": 65,
       "excitatory": 1,
-      "inhibitory": 96,
-      "unpredicted": 176
+      "inhibitory": 83,
+      "unpredicted": 189
     },
     "acetylcholine": {
       "complex": 1257,
@@ -126,14 +126,14 @@
       "overlap": 55
     },
     "receptor_ratio_resolved": {
-      "agree": 86,
-      "agreement_pct": 64.2,
+      "agree": 87,
+      "agreement_pct": 64.4,
       "confusion_pred_x_measured": {
-        "excitatory|excitatory": 86,
+        "excitatory|excitatory": 87,
         "excitatory|inhibitory": 12,
         "inhibitory|excitatory": 36
       },
-      "overlap": 134
+      "overlap": 135
     }
   },
   "self_check_recomputed_vs_stored_mismatches": 0

@@ -8,7 +8,7 @@
   "per_threshold": {
     "threshold1": {
       "complex_pct": 70.4,
-      "definite_pct": 4.1,
+      "definite_pct": 4.0,
       "glucl_cells_expressing": {
         "avr-14": 291,
         "avr-15": 77,
@@ -26,19 +26,17 @@
       },
       "inhibitory_overcall_drivers": {
         "avr-14": 3,
-        "ggr-1": 1,
-        "ggr-2": 1,
         "glc-3": 1,
         "glc-4": 3,
         "lgc-38": 1
       },
       "n_cells_with_any_receptor": 302,
-      "raw_E:I": 0.46,
+      "raw_E:I": 0.47,
       "raw_counts": {
         "complex": 3021,
         "excitatory": 55,
-        "inhibitory": 119,
-        "unpredicted": 1099
+        "inhibitory": 117,
+        "unpredicted": 1101
       },
       "reality_raw": {
         "agreement_pct": 50.0,
@@ -58,17 +56,17 @@
         },
         "overlap": 144
       },
-      "resolved_E:I": 5.45,
+      "resolved_E:I": 5.56,
       "resolved_counts": {
-        "excitatory": 2447,
-        "inhibitory": 449,
-        "unknown": 299,
-        "unpredicted": 1099
+        "excitatory": 2456,
+        "inhibitory": 442,
+        "unknown": 295,
+        "unpredicted": 1101
       }
     },
     "threshold2": {
       "complex_pct": 65.5,
-      "definite_pct": 8.6,
+      "definite_pct": 8.5,
       "glucl_cells_expressing": {
         "avr-14": 274,
         "avr-15": 65,
@@ -87,19 +85,17 @@
       "inhibitory_overcall_drivers": {
         "avr-14": 9,
         "avr-15": 5,
-        "ggr-1": 1,
-        "ggr-2": 1,
         "glc-3": 2,
         "glc-4": 7,
         "lgc-38": 1
       },
       "n_cells_with_any_receptor": 302,
-      "raw_E:I": 0.53,
+      "raw_E:I": 0.54,
       "raw_counts": {
         "complex": 2812,
         "excitatory": 128,
-        "inhibitory": 243,
-        "unpredicted": 1111
+        "inhibitory": 239,
+        "unpredicted": 1115
       },
       "reality_raw": {
         "agreement_pct": 41.2,
@@ -111,26 +107,26 @@
         "overlap": 17
       },
       "reality_resolved": {
-        "agreement_pct": 65.0,
+        "agreement_pct": 65.7,
         "confusion": {
-          "excitatory|excitatory": 91,
+          "excitatory|excitatory": 92,
           "excitatory|inhibitory": 12,
-          "inhibitory|excitatory": 38,
+          "inhibitory|excitatory": 37,
           "inhibitory|inhibitory": 2
         },
         "overlap": 143
       },
-      "resolved_E:I": 3.18,
+      "resolved_E:I": 3.24,
       "resolved_counts": {
-        "excitatory": 2206,
-        "inhibitory": 694,
-        "unknown": 283,
-        "unpredicted": 1111
+        "excitatory": 2214,
+        "inhibitory": 684,
+        "unknown": 281,
+        "unpredicted": 1115
       }
     },
     "threshold3": {
       "complex_pct": 51.4,
-      "definite_pct": 21.1,
+      "definite_pct": 20.8,
       "glucl_cells_expressing": {
         "avr-14": 210,
         "avr-15": 26,
@@ -149,19 +145,18 @@
       "inhibitory_overcall_drivers": {
         "avr-14": 18,
         "avr-15": 3,
-        "ggr-2": 1,
         "glc-1": 1,
         "glc-4": 16,
         "lgc-38": 1,
         "lgc-47": 2
       },
       "n_cells_with_any_receptor": 296,
-      "raw_E:I": 1.19,
+      "raw_E:I": 1.22,
       "raw_counts": {
         "complex": 2205,
         "excitatory": 491,
-        "inhibitory": 413,
-        "unpredicted": 1185
+        "inhibitory": 404,
+        "unpredicted": 1194
       },
       "reality_raw": {
         "agreement_pct": 41.5,
@@ -173,25 +168,25 @@
         "overlap": 41
       },
       "reality_resolved": {
-        "agreement_pct": 64.7,
+        "agreement_pct": 65.0,
         "confusion": {
-          "excitatory|excitatory": 90,
+          "excitatory|excitatory": 91,
           "excitatory|inhibitory": 12,
           "inhibitory|excitatory": 37
         },
-        "overlap": 139
+        "overlap": 140
       },
-      "resolved_E:I": 3.2,
+      "resolved_E:I": 3.25,
       "resolved_counts": {
-        "excitatory": 2161,
-        "inhibitory": 676,
+        "excitatory": 2163,
+        "inhibitory": 665,
         "unknown": 272,
-        "unpredicted": 1185
+        "unpredicted": 1194
       }
     },
     "threshold4": {
       "complex_pct": 42.9,
-      "definite_pct": 27.2,
+      "definite_pct": 26.9,
       "glucl_cells_expressing": {
         "avr-14": 170,
         "avr-15": 19,
@@ -216,12 +211,12 @@
         "lgc-38": 1
       },
       "n_cells_with_any_receptor": 290,
-      "raw_E:I": 1.51,
+      "raw_E:I": 1.56,
       "raw_counts": {
         "complex": 1842,
         "excitatory": 704,
-        "inhibitory": 465,
-        "unpredicted": 1283
+        "inhibitory": 452,
+        "unpredicted": 1296
       },
       "reality_raw": {
         "agreement_pct": 47.3,
@@ -233,20 +228,20 @@
         "overlap": 55
       },
       "reality_resolved": {
-        "agreement_pct": 64.2,
+        "agreement_pct": 64.4,
         "confusion": {
-          "excitatory|excitatory": 86,
+          "excitatory|excitatory": 87,
           "excitatory|inhibitory": 12,
           "inhibitory|excitatory": 36
         },
-        "overlap": 134
+        "overlap": 135
       },
-      "resolved_E:I": 3.08,
+      "resolved_E:I": 3.17,
       "resolved_counts": {
-        "excitatory": 2113,
-        "inhibitory": 686,
-        "unknown": 212,
-        "unpredicted": 1283
+        "excitatory": 2122,
+        "inhibitory": 669,
+        "unknown": 207,
+        "unpredicted": 1296
       }
     }
   },
