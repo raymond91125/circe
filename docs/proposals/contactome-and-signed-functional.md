@@ -14,11 +14,12 @@ current graph lacks:
   *(IMPLEMENTED — see below.)*
 - **C — Predicted chemical-synapse sign:** assign an excitatory/inhibitory **sign** to *chemical*
   synapses (far broader than Randi's measured functional subset), from presynaptic neurotransmitter
-  + postsynaptic ionotropic receptor — reusing B's `sign` slot. *(data + build IMPLEMENTED,
-  increments 1–3; validation analysis (increment 4) pending — see below)*
+  + postsynaptic ionotropic receptor — reusing B's `sign` slot. *(IMPLEMENTED, increments 1–4 —
+  see below)*
 
-Status: A and B are built; C's data and derivation build are built (increments 1–3), with the
-validation analysis (increment 4) pending. Follows the Morillo proposal's structure.
+Status: A, B, and C are all built — C's data, derivation build, and validation analysis
+(increments 1–4) are complete. Follows the Morillo proposal's structure. The remaining follow-on
+(a male signed connectome) is tracked separately, out of scope here.
 
 ## A. Contactome
 
@@ -111,8 +112,8 @@ notice the weight can be negative.
 
 ## C. Predicted chemical-synapse sign
 
-> **Status: data + derivation built (increments 1–3); validation (increment 4) pending. Decision:
-> derive natively; validate against Fenyves 2020.**
+> **Status: IMPLEMENTED (increments 1–4) — data, derivation build, and validation analysis all
+> complete. Decision: derive natively; validated against Fenyves 2020.**
 
 ### Why
 
@@ -248,8 +249,11 @@ Downloading S1 Data (~1 MB, `linkgroup.hu`) happens at this step, with explicit 
    vs measured functional sign (Randi 2023)** passes at 64% (resolved) but exposes a real limitation:
    **glutamatergic synapses are over-called inhibitory**, driven by the broadly threshold-4-expressed
    GluCls `avr-14`/`glc-4` — so ACh/GABA predictions are trustworthy, glutamatergic ones are
-   low-confidence. **Remaining (optional):** a CeNGEN-threshold sensitivity test for the GluCl
-   over-call, and a per-synapse-weighted reconciliation to Fenyves' per-synapse headline.
+   low-confidence. **The optional follow-ups are now also done:** a CeNGEN-threshold sensitivity test
+   for the GluCl over-call (PR #102 — the over-call is irreducible across thresholds) and a
+   per-synapse-weighted reconciliation to Fenyves' per-synapse headline (PR #103 — the counting unit
+   is not the gap). The receptor catalog was subsequently audited against post-2020 biology
+   (PRs #106/#108).
 
 > **Increment-3 build result, and what increment 4 must actually explain.** On Cook 2019
 > hermaphrodite (Fenyves' target connectome), over the in-scope chemical connections (presynaptic
@@ -289,8 +293,8 @@ Downloading S1 Data (~1 MB, `linkgroup.hu`) happens at this step, with explicit 
 The genuinely novel extension — no male signed connectome exists. Same engine, male substrate:
 `cook_2019_male` synaptic connectome × male ionotropic receptor expression. The male ionotropic
 receptors sit in Morillo 2025's genome-wide `mmc12` (CIRCE currently ingests only its NPP-GPCR rows),
-so the substrate is obtainable by the same pipeline. Deferred until the hermaphrodite engine is
-validated.
+so the substrate is obtainable by the same pipeline. The hermaphrodite engine is now validated
+(increments 1–4), so this is unblocked and tracked in issue #110.
 
 ## Open decisions (for review)
 
