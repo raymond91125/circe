@@ -18,6 +18,7 @@ from celegans_connectome_kg.ingest.synapse_sign import (
 
 REPO = Path(__file__).resolve().parents[1]
 DATA = REPO / "data" / "cengen-ionotropic-receptors"
+MORILLO = REPO / "data" / "morillo-2025-male"
 
 # A tiny hand-built catalog: one cation + one anion receptor per fast transmitter.
 _CAT = {
@@ -132,3 +133,26 @@ def test_committed_expression_loads() -> None:
     expr = read_receptor_expression(DATA / "ionotropic_receptor_expression.csv")
     assert len(expr) == 290  # distinct neurons with >=1 ionotropic receptor at threshold 4
     assert all(wb.startswith("WB:WBGene") for cell in expr.values() for wb in cell)
+
+
+def test_male_ionotropic_expression_layer() -> None:
+    """The Morillo 2025 male ionotropic substrate (issue #110, increment 1) loads with the same
+    reader as the CeNGEN layer: committed shape, every cell a real CIRCE neuron, every WBGene in the
+    audited catalog. The 6 catalog genes absent from mmc12 (incl. the already-excluded ggr-1/2/3)
+    simply never appear."""
+    import json
+
+    cat = read_receptor_catalog(DATA / "ionotropic_receptor_genes.csv")
+    catalog_wb = {r.wbgene for r in cat.values()}
+    valid_cells = {
+        n["name"] for n in json.load(open(REPO / "data" / "neuron-graph" / "neurons.json"))
+    }
+
+    for fname, n_cells in (
+        ("morillo_male_ionotropic_receptor_expression.csv", 167),
+        ("morillo_herm_ionotropic_receptor_expression.csv", 169),
+    ):
+        expr = read_receptor_expression(MORILLO / fname)
+        assert len(expr) == n_cells
+        assert expr.keys() <= valid_cells  # every cell is a real CIRCE neuron
+        assert all(wb in catalog_wb for cell in expr.values() for wb in cell)
