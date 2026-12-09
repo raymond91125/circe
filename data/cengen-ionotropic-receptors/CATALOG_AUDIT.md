@@ -10,48 +10,60 @@ against current receptor biology, since PR #106 showed the 2020 vintage carries 
 
 - **WBGene IDs come from the pinned catalog** (WS298), so this audit never resolves symbols→IDs
   (avoids the alias-mis-resolution pitfall); it only fetches evidence for known IDs.
-- **Alliance of Genome Resources** automated gene descriptions are used as the baseline
+- **Alliance of Genome Resources** automated gene descriptions are the baseline
   (`api/gene/WB:<id>` → `relatedNotes.freeText`).
 - **Primary literature (PubMed / experimental deorphanization) is authoritative and overrides the
-  automated description where they conflict.**
+  automated description where they conflict.** Every cited DOI/PMID here was fetched and verified
+  this audit (E-utilities); nothing is cited from memory.
 
 > ⚠️ **Alliance automated descriptions are orthology/GO predictions, not experiments.** Worked
 > example: for `lgc-35` Alliance predicts *"GABA-gated chloride"* (anion), but two-electrode
 > voltage-clamp shows LGC-35 is **cation-selective** (excitatory) — Jobson 2015
 > (10.1523/JNEUROSCI.4557-14.2015). This is the same orthology trap that produced the Fenyves
-> `ggr` errors, so a "predicted" row is **not** a confirmation.
+> `ggr` errors, so a **predicted** row is *not* a confirmation.
 
 ## Status legend
 
-- **confirmed-exp** — ligand/ion/localization confirmed by primary experiment (cited).
+- **confirmed-exp** — ligand/ion (and localization where relevant) confirmed by primary experiment.
 - **confirmed-excl** — exclusion (presynaptic / extrasynaptic / non-fast-NT) confirmed.
-- **settled-family** — sign-relevant call (cation vs anion) is textbook at the family level
-  (nAChR, iGluR, GluCl, GABA-A); not individually re-litigated.
+- **settled-family** — cation-vs-anion call is textbook at the family level (nAChR, iGluR, GluCl,
+  GABA-A); not individually re-litigated.
 - **predicted** — rests on orthology/automated description only; **primary confirmation pending**.
 
-## Progress so far
+## Findings so far
 
-**GABA cluster resolved (the highest-risk set, analogous to the `ggr` errors):**
-- `lgc-35` and `exp-1` are **confirmed excitatory GABA (cation)** receptors — the only two in
-  C. elegans (Jobson 2015; Nicholl 2017 10.1111/bph.13736). Fenyves captured both correctly.
-  **No change.** (Alliance mis-predicts `lgc-35` as chloride.)
-- `lgc-36/37/38` are predicted GABA-anion (orthology); the experimentally-confirmed excitatory
-  family is **only** EXP-1 + LGC-35, so these are **not** overturned. Kept as GABA-anion pending a
-  primary ion-selectivity measurement. So unlike `ggr-1/2/3`, this cluster **confirms** Fenyves.
+**Every gene audited to primary literature CONFIRMS the current catalog assignment** — no CSV change
+is warranted yet (the `ggr` corrections from PR #106 remain the only changes to Fenyves' table).
+
+**GABA cluster (the highest-risk set, analogous to the `ggr` errors) — resolved:**
+- `lgc-35` + `exp-1` are **confirmed excitatory GABA (cation)** receptors, the only two in the
+  worm (Jobson 2015 10.1523/JNEUROSCI.4557-14.2015; Nicholl 2017 10.1111/bph.13736). Fenyves
+  correct; Alliance mis-predicts `lgc-35` as chloride.
+- `lgc-36/37/38` are predicted GABA-anion with **no experimental deorphanization found**; the
+  confirmed excitatory family is *only* EXP-1 + LGC-35, so they are not overturned.
+
+**ACh-anion (ACC / acc-1 group) — resolved:**
+- `acc-1`, `acc-2`, `acc-3` are **experimentally anion-selective ACh receptors** (ACh/arecoline
+  agonists, not nicotine; d-tubocurarine-blocked) — Putrenko 2005 (10.1074/jbc.M412644200).
+- `lgc-47` forms an **inhibitory ACh-gated Cl channel with ACC-1 in RIM** — Kumar 2024 iScience
+  (10.1016/j.isci.2024.110776); it is postsynaptic, so it correctly **votes** (not excluded).
+- `lgc-48`, `lgc-49` remain predicted (acc-1 group; Hardege 2023 confirms the group, no
+  individual deorphanization).
 
 **Exclusions re-confirmed:** Alliance reports `acc-4` and `lgc-46` *"Located in presynaptic
-membrane"* — independent support for their presynaptic exclusion; `ggr-1/2/3` already handled in
-PR #106.
-
-**No catalog changes are warranted yet** — the audited genes confirm the current assignments.
+membrane"* — independent support for their presynaptic exclusion; `ggr-1/2/3` handled in PR #106.
 
 ## Per-gene table
 
 | gene | CGC | WBGene | catalog tx/ion | excl | status | best evidence (this audit) |
 |---|---|---|---|---|---|---|
+| `acc-1` | acc-1 | WBGene00010275 | acetylcholine/anion | — | **confirmed-exp** | ACh **anion** — homomeric anion-selective ACh receptor (ACh/arecoline agonists, not nicotine); Putrenko 2005 J Biol Chem 10.1074/jbc.M412644200. Confirms Fenyves. |
+| `acc-2` | acc-2 | WBGene00008280 | acetylcholine/anion | — | **confirmed-exp** | ACh **anion** — homomeric anion-selective ACh receptor; Putrenko 2005 10.1074/jbc.M412644200. Confirms Fenyves. |
+| `acc-3` | acc-3 | WBGene00018880 | acetylcholine/anion | — | **confirmed-exp** | ACh **anion** — ACC-3 interacts with ACC-1/ACC-2 anion channels; Putrenko 2005 10.1074/jbc.M412644200. Confirms Fenyves. |
 | `exp-1` | exp-1 | WBGene00001373 | GABA/cation | — | **confirmed-exp** | GABA **cation** (excitatory), NMJ; Beg & Jorgensen 2003; Nicholl 2017 10.1111/bph.13736. Fenyves correct. |
 | `lgc-35` | lgc-35 | WBGene00012915 | GABA/cation | — | **confirmed-exp** | GABA **cation** (excitatory) — homopentameric cation-selective, GABA-gated; Jobson 2015 J Neurosci 10.1523/JNEUROSCI.4557-14.2015; pharmacology Nicholl 2017 10.1111/bph.13736. Alliance auto-desc predicts *chloride* — WRONG; experiment wins. Genuine excitatory-GABA exception; Fenyves correct. |
-| `acc-4` | acc-4 | WBGene00012099 | acetylcholine/anion | presynaptic | **confirmed-excl** | ACh **anion**; Alliance: *Located in presynaptic membrane* — presynaptic exclusion stands (Fenyves [3]). |
+| `lgc-47` | lgc-47 | WBGene00009799 | acetylcholine/anion | — | **confirmed-exp** | ACh **anion** (inhibitory) — forms an inhibitory ACh-gated Cl channel with ACC-1 in RIM (postsynaptic → correctly voting, not excluded); Kumar 2024 iScience 10.1016/j.isci.2024.110776. Also Hardege 2023 confirms acc-1 group. |
+| `acc-4` | acc-4 | WBGene00012099 | acetylcholine/anion | presynaptic | **confirmed-excl** | ACh **anion** (Putrenko 2005, interacts w/ ACC-1/2); Alliance: *Located in presynaptic membrane* — presynaptic exclusion stands (Fenyves [3]). |
 | `ggr-1` | lgc-57 | WBGene00001586 | acetylcholine/anion | extrasynaptic | **confirmed-excl** | ACh **anion**, extrasynaptic (choline-gated; diffuse GFP) — Hardege 2023, PR #106. GLRA-ortholog. |
 | `ggr-2` | lgc-58 | WBGene00001587 | acetylcholine/anion | extrasynaptic | **confirmed-excl** | ACh **anion**, extrasynaptic (choline-gated; diffuse GFP) — Hardege 2023, PR #106. GLRA-ortholog. |
 | `ggr-3` | lgc-56 | WBGene00001588 | monoamine/anion | reassigned | **confirmed-excl** | **monoamine** (tyr/dop/oct) — Morud 2021, PR #106; lives in monoamine layer. |
@@ -103,24 +115,22 @@ PR #106.
 | `unc-38` | unc-38 | WBGene00006774 | acetylcholine/cation | — | **settled-family** | nAChR cation subunit (excitatory) — cys-loop nAChR family; cation not in doubt. Some are orphan/non-functional subunits (sign-irrelevant). |
 | `unc-49` | unc-49 | WBGene00006784 | GABA/anion | — | **settled-family** | GABA-A chloride (inhibitory) — settled (unc-49 muscle GABA-A; gab-1). |
 | `unc-63` | unc-63 | WBGene00006797 | acetylcholine/cation | — | **settled-family** | nAChR cation subunit (excitatory) — cys-loop nAChR family; cation not in doubt. Some are orphan/non-functional subunits (sign-irrelevant). |
-| `acc-1` | acc-1 | WBGene00010275 | acetylcholine/anion | — | **predicted** | ACh **anion** (ACC family Cl) — Alliance predicts chloride; ACC-1 family ACh-gated Cl (Putrenko 2005 — to verify). Keep. |
-| `acc-2` | acc-2 | WBGene00008280 | acetylcholine/anion | — | **predicted** | ACh **anion** (ACC family Cl) — Alliance predicts chloride; Putrenko 2005 — to verify. Keep. |
-| `acc-3` | acc-3 | WBGene00018880 | acetylcholine/anion | — | **predicted** | ACh **anion** (ACC family Cl) — Alliance predicts chloride; Putrenko 2005 — to verify. Keep. |
-| `glc-4` | glc-4 | WBGene00001594 | glutamate/anion | — | **predicted** | Glu **anion** — Alliance: chloride transport, human ortholog GLRA (hyperekplexia); Fenyves 'predicted [4]'. Keep; primary citation pending. |
-| `lgc-36` | lgc-36 | WBGene00008551 | GABA/anion | — | **predicted** | GABA **anion** — Alliance orthology (GABA-A, chloride, postsynaptic); no experimental deorphanization found. Keep; primary citation pending. |
-| `lgc-37` | lgc-37 | WBGene00013914 | GABA/anion | — | **predicted** | GABA **anion** — Alliance orthology (GABA-A, chloride, postsynaptic); no experimental deorphanization found. Keep; primary citation pending. |
-| `lgc-38` | lgc-38 | WBGene00017389 | GABA/anion | — | **predicted** | GABA **anion** — Alliance orthology; recent glial-GABA work consistent (Cheng/Fan 2024 Neuron; 2026 Nat Commun) but glial (CeNGEN=neurons-only). Keep; primary ion-selectivity pending. |
-| `lgc-47` | lgc-47 | WBGene00009799 | acetylcholine/anion | — | **predicted** | ACh **anion** (acc-1 group) — Hardege 2023 confirms ACh-anion; Alliance predicts chloride. Keep. |
-| `lgc-48` | lgc-48 | WBGene00008223 | acetylcholine/anion | — | **predicted** | ACh **anion** (acc-1 group) — Hardege 2023 confirms ACh-anion; Alliance predicts chloride. Keep. |
-| `lgc-49` | lgc-49 | WBGene00010741 | acetylcholine/anion | — | **predicted** | ACh **anion** (acc-1 group) — Hardege 2023 confirms ACh-anion; Alliance predicts chloride. Keep. |
+| `glc-4` | glc-4 | WBGene00001594 | glutamate/anion | — | **predicted** | Glu **anion** — Alliance orthology (chloride transport; human ortholog GLRA/hyperekplexia); Fenyves 'predicted [4]'; NO experimental deorphanization found. Keep; primary confirmation pending. |
+| `lgc-36` | lgc-36 | WBGene00008551 | GABA/anion | — | **predicted** | GABA **anion** — Alliance orthology only (GABA-A, chloride, postsynaptic); NO experimental deorphanization found. Keep; primary confirmation pending. |
+| `lgc-37` | lgc-37 | WBGene00013914 | GABA/anion | — | **predicted** | GABA **anion** — Alliance orthology only; NO experimental deorphanization found. Keep; primary confirmation pending. |
+| `lgc-38` | lgc-38 | WBGene00017389 | GABA/anion | — | **predicted** | GABA **anion** — Alliance orthology; recent experimental work is glial GABA (2024 Neuron, PMID 38447577; 2026 Nat Commun, PMID 41565681) but ion-selectivity unconfirmed and glial (CeNGEN=neurons-only). Keep; primary ion-selectivity pending. |
+| `lgc-48` | lgc-48 | WBGene00008223 | acetylcholine/anion | — | **predicted** | ACh **anion** (acc-1 group) — Hardege 2023 confirms the acc-1 group is ACh-anion; no individual deorphanization. Keep. |
+| `lgc-49` | lgc-49 | WBGene00010741 | acetylcholine/anion | — | **predicted** | ACh **anion** (acc-1 group) — Hardege 2023 confirms the acc-1 group is ACh-anion; no individual deorphanization. Keep. |
 
 ## Remaining work
 
-- **Primary confirmation for the `predicted` rows** (10): ACC family `acc-1/2/3` + `lgc-47/48/49`
-  (verify Putrenko 2005 ACh-gated-Cl, DOI to confirm); `lgc-36/37/38` ion selectivity; `glc-4`.
-- **Orphan nAChR subunits** (`acr-10/15/20/23/25` etc.): confirm which never form functional
-  channels — sign-irrelevant if they do not conduct, but worth noting.
+- **Primary confirmation for the 6 `predicted` rows:** `lgc-48`/`lgc-49` (acc-1 group — look for
+  an individual deorphanization beyond Hardege's group-level call), `lgc-36`/`lgc-37`/`lgc-38`
+  ion selectivity, `glc-4`. These may genuinely remain orphan/predicted — that is an acceptable
+  outcome, not a gap to paper over.
+- **Orphan nAChR subunits** (`acr-10/15/20/23/25` etc.): note which never form functional channels
+  (sign-irrelevant if non-conducting).
 - **`lgc-39`** (not in catalog): separate decision on adding to the *monoamine* layer (polymodal
   ACh + octopamine/tyramine; Hardege 2023) — out of scope for this CSV.
-- **Glutamate over-call** (`avr-14`/`glc-4` breadth): remains an *expression-threshold* limitation,
-  not a catalog fix — do not reclassify GluCls on expression pattern alone.
+- **Glutamate over-call** (`avr-14`/`glc-4` breadth): an *expression-threshold* limitation, not a
+  catalog fix — do not reclassify GluCls on expression pattern alone.
