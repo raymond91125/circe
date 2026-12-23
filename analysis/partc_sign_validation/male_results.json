@@ -1,0 +1,99 @@
+{
+  "confidence_by_presynaptic_transmitter": {
+    "GABA": {
+      "complex": 67,
+      "inhibitory": 64,
+      "unpredicted": 420
+    },
+    "acetylcholine": {
+      "complex": 351,
+      "excitatory": 195,
+      "inhibitory": 88,
+      "unpredicted": 2541
+    },
+    "glutamate": {
+      "complex": 375,
+      "excitatory": 39,
+      "inhibitory": 124,
+      "unpredicted": 747
+    }
+  },
+  "headline": {
+    "raw": {
+      "E:I": 0.9,
+      "counts": {
+        "complex": 700,
+        "excitatory": 229,
+        "inhibitory": 255,
+        "unpredicted": 3499
+      },
+      "definite_pct": 10.3,
+      "n_in_scope": 4683,
+      "predicted_incl_complex_pct": 25.3
+    },
+    "receptor_ratio_resolved": {
+      "E:I": 1.15,
+      "counts": {
+        "excitatory": 512,
+        "inhibitory": 446,
+        "unknown": 226,
+        "unpredicted": 3499
+      },
+      "definite_pct": 20.5,
+      "n_in_scope": 4683,
+      "predicted_incl_complex_pct": 20.5
+    }
+  },
+  "male_vs_herm_shared_neuron_consistency": {
+    "agree_raw_pct": 88.9,
+    "agree_resolved_pct": 70.3,
+    "both_make_definite_call": 90,
+    "confusion_male_x_herm": {
+      "excitatory|excitatory": 47,
+      "excitatory|inhibitory": 5,
+      "inhibitory|excitatory": 5,
+      "inhibitory|inhibitory": 33
+    },
+    "expression_substrate_driven": 843,
+    "note": "Pairs present in both signed connectomes. Disagreement is attributed to a presynaptic NT dimorphism (Wang male vs herm) vs the expression substrate (Morillo male snRNA vs CeNGEN herm scRNA).",
+    "nt_dimorphism_driven": 30,
+    "raw_disagreements": 873,
+    "resolved_both_definite": 454,
+    "shared_pairs": 2245
+  },
+  "note": "A PREDICTION: no measured/published male signed connectome exists to validate against. Characterization + internal cross-checks only.",
+  "primary_connectome": "cook_2019_male",
+  "self_check_recomputed_vs_stored_mismatches": 0,
+  "unpredicted_decomposition": {
+    "by_bucket_and_post_sex": {
+      "no_matching_receptor|shared_post": 142,
+      "no_receptor_data|male_specific_post": 1382,
+      "no_receptor_data|shared_post": 1975
+    },
+    "example_posts_no_data": [
+      "ADEL",
+      "ADER",
+      "ADLL",
+      "ADLR",
+      "ALMR",
+      "ALNL",
+      "ALNR",
+      "AQR",
+      "AS1",
+      "AS10",
+      "AS11",
+      "AS2",
+      "AS3",
+      "AS4",
+      "AS5",
+      "AS6",
+      "AS7",
+      "AS8",
+      "AS9",
+      "BWM-DL01"
+    ],
+    "n_posts_with_no_male_receptor_data": 401,
+    "note": "no_receptor_data = post absent from the Morillo male expression layer (coverage gap); no_matching_receptor = post measured but expresses no receptor for the presynaptic transmitter (biological silence at threshold).",
+    "total_unpredicted": 3499
+  }
+}
