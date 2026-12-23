@@ -173,6 +173,7 @@ class BuildStats:
     gene_expressions: int = 0
     neurotransmitter_assignments: int = 0
     predicted_synapse_signs: dict[str, int] = field(default_factory=dict)
+    predicted_synapse_signs_male: dict[str, int] = field(default_factory=dict)
 
 
 def _aggregate(records: list[ConnectionRecord], alias: dict[str, str]):
@@ -212,6 +213,10 @@ _MONOAMINE_IONOTROPIC_DATASET = "cengen_2021_monoamine_ionotropic_expression"
 #: ionotropic receptor expression (Fenyves 2020 method). A provenance-only dataset: it mints no
 #: connections, it records the derived `sign` on the hermaphrodite chemical connections.
 _FENYVES_SIGN_DATASET = "fenyves_derived_synapse_sign"
+#: The male counterpart (#110): same derivation, male connectome (cook_2019_male) x male
+#: ionotropic-receptor expression (Morillo 2025 mmc12, prevalence-matched cutoff -- CeNGEN is
+#: hermaphrodite-only). A separate provenance-only dataset so the two sexes' signs stay distinct.
+_FENYVES_SIGN_DATASET_MALE = "fenyves_derived_synapse_sign_male"
 #: Morillo et al. 2025 male snRNA-seq atlas. Ligands (mmc8, per-neuron) and receptors (mmc12,
 #: cluster-level) are separate layers, each one dataset per sex (resolutions kept distinct).
 _MORILLO_HERM_DATASET = "morillo_2025_hermaphrodite"
@@ -523,6 +528,7 @@ def assemble(
     monoamine_ionotropic_expression_path: Path | None = None,
     ionotropic_receptor_genes_path: Path | None = None,
     ionotropic_receptor_expression_path: Path | None = None,
+    morillo_male_ionotropic_expression_path: Path | None = None,
     morillo_genes_path: Path | None = None,
     morillo_herm_expression_path: Path | None = None,
     morillo_male_expression_path: Path | None = None,
@@ -893,6 +899,7 @@ def assemble(
     # Evidence entry tagging the derived dataset; "complex"/"unpredicted" leave `sign` unset but
     # keep the Evidence so which-of-the-two is queryable. See docs/proposals and the data MANIFEST.
     predicted_sign_outcomes: dict[str, int] = {}
+    predicted_sign_outcomes_male: dict[str, int] = {}
     if ionotropic_receptor_genes_path and ionotropic_receptor_expression_path:
         from celegans_connectome_kg.ingest.synapse_sign import (
             SOURCE as SIGN_SOURCE,
@@ -904,74 +911,117 @@ def assemble(
         from celegans_connectome_kg.ingest.yim_2024_dauer import DATASET_ID as _DAUER_DATASET
 
         catalog = read_receptor_catalog(ionotropic_receptor_genes_path)
-        expressed_by_cell = read_receptor_expression(ionotropic_receptor_expression_path)
-
-        # Hermaphrodite presynaptic NT identity: the neuron-graph assignment (Cell.neurotransmitter,
-        # already nt-curated), refined by Wang 2024's hermaphrodite dimorphic calls where present.
-        # The Wang male atlas feeds the male follow-on, not this hermaphrodite layer.
-        nt_by_cell: dict[str, str] = {c.name: str(c.neurotransmitter or "") for c in cells}
+        # Base presynaptic NT identity: the neuron-graph assignment (Cell.neurotransmitter, already
+        # nt-curated). Per sex it is refined by Wang 2024's dimorphic calls for that sex below.
+        base_nt: dict[str, str] = {c.name: str(c.neurotransmitter or "") for c in cells}
+        wang_nt = []
         if neurotransmitter_path:
             from celegans_connectome_kg.ingest.neurotransmitter import read_neurotransmitters
 
-            for rec in read_neurotransmitters(neurotransmitter_path):
-                if rec.sex == _HERMAPHRODITE:
-                    nt_by_cell[rec.cell] = rec.neurotransmitter
+            wang_nt = list(read_neurotransmitters(neurotransmitter_path))
 
-        # Sign is a property of the (pre, post) biology, independent of which connectome observed
-        # it, so compute once per ordered pair and apply to every eligible chemical connection.
-        sign_cache: dict[tuple[str, str], tuple[str | None, str]] = {}
-        for conn in connections:
-            if str(conn.connection_type) != "chemical":
-                continue
-            did = str(conn.dataset).removeprefix(DATASET_PREFIX)
-            # Hermaphrodite only; dauer excluded (stage-specific remodeling + expression make adult
-            # CeNGEN least applicable there -- the other stages share the standard adult caveat).
-            if dataset_sex.get(did) != _HERMAPHRODITE or did == _DAUER_DATASET:
-                continue
-            pre = str(conn.pre).removeprefix(CELL_PREFIX)
-            post = str(conn.post).removeprefix(CELL_PREFIX)
-            if (pre, post) not in sign_cache:
-                sign_cache[(pre, post)] = classify_sign(
-                    decode_fast_transmitters(nt_by_cell.get(pre)),
-                    expressed_by_cell.get(post, set()),
-                    catalog,
+        def _derive_signs(
+            sex: str,
+            expression_path: Path,
+            dataset_id: str,
+            dataset_name: str,
+            dataset_description: str,
+        ) -> dict[str, int]:
+            """Derive + record the predicted sign for one sex's chemical synapses. Sign is a
+            property of the (pre, post) biology, so it is computed once per ordered pair and
+            applied to every eligible connection. Returns the outcome tally."""
+            expressed_by_cell = read_receptor_expression(expression_path)
+            nt_by_cell = dict(base_nt)
+            for rec in wang_nt:
+                if rec.sex == sex:
+                    nt_by_cell[rec.cell] = rec.neurotransmitter
+            outcomes: dict[str, int] = {}
+            sign_cache: dict[tuple[str, str], tuple[str | None, str]] = {}
+            for conn in connections:
+                if str(conn.connection_type) != "chemical":
+                    continue
+                did = str(conn.dataset).removeprefix(DATASET_PREFIX)
+                # This sex only; dauer excluded (stage-specific remodeling + expression make adult
+                # CeNGEN least applicable there -- other stages share the standard adult caveat).
+                if dataset_sex.get(did) != sex or did == _DAUER_DATASET:
+                    continue
+                pre = str(conn.pre).removeprefix(CELL_PREFIX)
+                post = str(conn.post).removeprefix(CELL_PREFIX)
+                if (pre, post) not in sign_cache:
+                    sign_cache[(pre, post)] = classify_sign(
+                        decode_fast_transmitters(nt_by_cell.get(pre)),
+                        expressed_by_cell.get(post, set()),
+                        catalog,
+                    )
+                sign, outcome = sign_cache[(pre, post)]
+                if outcome == "out_of_scope":  # pre has no fast transmitter -> not ionotropic
+                    continue
+                outcomes[outcome] = outcomes.get(outcome, 0) + 1
+                if sign is not None:
+                    conn.sign = sign
+                conn.evidence.append(
+                    dm.Evidence(
+                        evidence_type="predicted_sign",
+                        dataset=_dataset_id(dataset_id),
+                        value=outcome,
+                        source=SIGN_SOURCE,
+                    )
                 )
-            sign, outcome = sign_cache[(pre, post)]
-            if (
-                outcome == "out_of_scope"
-            ):  # pre has no fast transmitter -> not an ionotropic synapse
-                continue
-            predicted_sign_outcomes[outcome] = predicted_sign_outcomes.get(outcome, 0) + 1
-            if sign is not None:
-                conn.sign = sign
-            conn.evidence.append(
-                dm.Evidence(
-                    evidence_type="predicted_sign",
-                    dataset=_dataset_id(_FENYVES_SIGN_DATASET),
-                    value=outcome,
-                    source=SIGN_SOURCE,
+            datasets.append(
+                dm.Dataset(
+                    id=_dataset_id(dataset_id),
+                    name=dataset_name,
+                    description=dataset_description,
+                    sex=sex,
                 )
             )
-        datasets.append(
-            dm.Dataset(
-                id=_dataset_id(_FENYVES_SIGN_DATASET),
-                name="Predicted chemical-synapse sign (Fenyves 2020 derivation)",
-                description=(
-                    "Predicted excitatory/inhibitory polarity of the hermaphrodite chemical synapses "
-                    "(dauer excluded), derived in-build by the Fenyves et al. 2020 method (PLoS "
-                    "Comput Biol 16:e1007974): for pre->post, the presynaptic fast transmitter "
-                    "(acetylcholine/glutamate/GABA; neuron-graph + Wang 2024 hermaphrodite NT) is "
-                    "matched to the ionotropic receptor genes post expresses (CeNGEN threshold 4) -- "
-                    "cation-only receptors -> excitatory, anion-only -> inhibitory, mixed -> complex "
-                    "(sign unset), none -> unpredicted (sign unset). Receptor cation/anion calls "
-                    "reproduce the paper's S1 Table. Provenance only: this dataset mints no "
-                    "connections; it records `sign` + a `predicted_sign` evidence note on the "
-                    "chemical connections. Predictions, not measurements; adult expression applied "
-                    "across stages; cation=excitatory/anion=inhibitory is the method's assumption."
-                ),
-                sex=_HERMAPHRODITE,
-            )
+            return outcomes
+
+        predicted_sign_outcomes = _derive_signs(
+            _HERMAPHRODITE,
+            ionotropic_receptor_expression_path,
+            _FENYVES_SIGN_DATASET,
+            "Predicted chemical-synapse sign (Fenyves 2020 derivation)",
+            (
+                "Predicted excitatory/inhibitory polarity of the hermaphrodite chemical synapses "
+                "(dauer excluded), derived in-build by the Fenyves et al. 2020 method (PLoS "
+                "Comput Biol 16:e1007974): for pre->post, the presynaptic fast transmitter "
+                "(acetylcholine/glutamate/GABA; neuron-graph + Wang 2024 hermaphrodite NT) is "
+                "matched to the ionotropic receptor genes post expresses (CeNGEN threshold 4) -- "
+                "cation-only receptors -> excitatory, anion-only -> inhibitory, mixed -> complex "
+                "(sign unset), none -> unpredicted (sign unset). Receptor cation/anion calls "
+                "reproduce the paper's S1 Table. Provenance only: this dataset mints no "
+                "connections; it records `sign` + a `predicted_sign` evidence note on the "
+                "chemical connections. Predictions, not measurements; adult expression applied "
+                "across stages; cation=excitatory/anion=inhibitory is the method's assumption."
+            ),
         )
+        # Male counterpart (#110): same engine, male connectome x male receptor expression. CeNGEN
+        # is hermaphrodite-only, so the postsynaptic substrate is Morillo 2025 male snRNA (mmc12,
+        # prevalence-matched cutoff); presynaptic NT is refined by Wang 2024's MALE dimorphic calls.
+        if morillo_male_ionotropic_expression_path:
+            predicted_sign_outcomes_male = _derive_signs(
+                _MALE,
+                morillo_male_ionotropic_expression_path,
+                _FENYVES_SIGN_DATASET_MALE,
+                "Predicted chemical-synapse sign, male (Fenyves 2020 derivation)",
+                (
+                    "Predicted excitatory/inhibitory polarity of the MALE chemical synapses "
+                    "(Cook et al. 2019 male connectome), derived in-build by the Fenyves et al. "
+                    "2020 method (PLoS Comput Biol 16:e1007974): for pre->post, the presynaptic "
+                    "fast transmitter (acetylcholine/glutamate/GABA; neuron-graph + Wang 2024 MALE "
+                    "dimorphic NT) is matched to the ionotropic receptor genes post expresses -- "
+                    "cation-only -> excitatory, anion-only -> inhibitory, mixed -> complex (sign "
+                    "unset), none -> unpredicted (sign unset). The postsynaptic substrate is the "
+                    "Morillo et al. 2025 male single-nucleus atlas (mmc12), binarized at a "
+                    "prevalence-matched cutoff calibrated to CeNGEN threshold-4 (CeNGEN is "
+                    "hermaphrodite-only). No male signed connectome exists to validate against, so "
+                    "this is a genuine prediction; the same caveats as the hermaphrodite layer "
+                    "apply, plus snRNA (nucleus) vs CeNGEN scRNA and the glutamatergic over-call. "
+                    "Provenance only: mints no connections; records `sign` + a `predicted_sign` "
+                    "evidence note on the male chemical connections."
+                ),
+            )
 
     # --- Neuropeptide NPP-GPCR pairs (optional): the 92 deorphanized pairs (mechanistic layer) ---
     # The pairs underlying the Ripoll-Sanchez neuropeptidergic edges. Per-edge attribution
@@ -1308,5 +1358,6 @@ def assemble(
         gene_expressions=len(gene_expressions),
         neurotransmitter_assignments=len(neurotransmitter_assignments),
         predicted_synapse_signs=predicted_sign_outcomes,
+        predicted_synapse_signs_male=predicted_sign_outcomes_male,
     )
     return connectome, stats
