@@ -275,11 +275,32 @@ differences** (Morillo male snRNA vs CeNGEN herm scRNA) and only **30 are presyn
 assay* differs, not because the wiring/NT biology flips. That is the expected signature and a sanity
 check that the male substrate is behaving like a substrate swap, not introducing sign errors.
 
+**Matched-set E:I — the headline sex difference is a coverage artifact, not biology.** The
+full-connectome E:I values (male 0.90 vs hermaphrodite 1.56 raw) are computed over *different*
+connection sets, so they cannot be compared directly. Restricting both sexes to the **same**
+connections removes that confound, in two nested sets:
+
+| set (same connections, each sex's own substrate) | n | male E:I | herm E:I |
+|---|---|---|---|
+| scored in-scope in both sexes (raw) | 2,245 | 0.60 | 1.60 |
+| scored in both (receptor-ratio-resolved) | 2,245 | 1.02 | 3.51 |
+| **both make a definite raw call** | **90** | **1.37** | **1.37** |
+
+"Scored in both" still leaves the male sparser *on the very same connections* — **1,591 `unpredicted`
+vs the hermaphrodite's 955** over the identical 2,245 pairs — because Morillo lacks receptor data for
+many postsynaptic cells CeNGEN covers, so that row is still coverage-confounded. The clean read is the
+**both-definite set: male E:I 1.37 = hermaphrodite E:I 1.37, identical** (52 excitatory / 38
+inhibitory each; 88.9% pairwise agreement with the 10 disagreements split symmetrically 5–5). So where
+*both* substrates have the data to make a definite call, the sexes' sign balance is the same — the
+apparent male "inhibitory shift" in the headline is entirely the male coverage gap, **not** a
+biological difference in excitation/inhibition between the sexes.
+
 **Caveats carry over, plus one.** The glutamatergic over-call persists (male glutamate 124 inh / 39
 exc / 375 complex — trust ACh/GABA, treat glutamate as low-confidence); and the male substrate adds a
 platform caveat (snRNA nucleus-level vs CeNGEN whole-cell) on top of being an unvalidated prediction.
-**Bottom line for the male layer: directionally consistent with the hermaphrodite where data exists,
-but low-coverage — its headline E:I is not yet a trustworthy biological number, and the gating
+**Bottom line for the male layer: where both substrates have the data the male and hermaphrodite
+predictions are the same (identical E:I on the matched both-definite set), so the layer is sound; but
+coverage is low and the headline male E:I is a coverage artifact, not a biological number. The gating
 limitation is the male receptor atlas, not the engine.**
 
 ## Bottom line
