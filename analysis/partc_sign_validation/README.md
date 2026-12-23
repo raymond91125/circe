@@ -242,6 +242,67 @@ orphans (no ligand), `lgc-39` is polymodal (ACh + octopamine/tyramine, amine-dom
 belong in the monoamine layer if anywhere, and `lgc-40` is already in that layer — none fit the
 single-transmitter wired-sign model.
 
+## Result 7 — the male signed connectome (a prediction, with an internal cross-check)
+
+The same engine, run on the male connectome (`cook_2019_male`) × **male** ionotropic-receptor
+expression (Morillo 2025 mmc12, prevalence-matched cutoff) with presynaptic NT refined by Wang 2024's
+**male** dimorphic calls (`male_signed_connectome.py` → `male_results.json`). There is **no measured
+or published male signed connectome to validate against** (Fenyves/Szilágyi are hermaphrodite-only),
+so this characterizes the prediction and cross-checks it internally rather than validating it. Engine
+self-consistency holds: the recomputed label matches the stored sign on all **4,683/4,683** in-scope
+male chemical connections.
+
+| view (cook_2019_male) | exc | inh | complex | unknown | unpred | **E:I** | definite |
+|---|---|---|---|---|---|---|---|
+| raw | 229 | 255 | 700 | — | 3,499 | **0.90** | 10.3% |
+| receptor-ratio-resolved | 512 | 446 | — | 226 | 3,499 | **1.15** | 20.5% |
+
+**Definite coverage is far lower than the hermaphrodite layer (20.5% resolved vs ≈65%), and that is a
+data-coverage limit, not biology.** Decomposing the 3,499 `unpredicted`: **3,357 (96%) are synapses
+onto a postsynaptic cell with *no* male receptor data at all** — the Morillo coverage gap (1,975 onto
+sex-shared neurons, 1,382 onto male-specific neurons; 401 distinct postsynaptic cells uncovered).
+Only **142** are a genuine biological silence (post is measured but expresses no receptor for the
+presynaptic transmitter). Morillo's male atlas resolves receptor expression for far fewer cells than
+CeNGEN (167 vs 290), and many male-specific neurons are in merged/undecodable clusters — so most male
+synapses simply have no postsynaptic substrate to score yet, pending a denser male receptor atlas.
+
+**Internal cross-check — male vs hermaphrodite, shared neurons.** For (pre,post) pairs present in
+*both* signed connectomes where *both* make a definite call, the two sexes agree on **direction 88.9%
+of the time (raw; n=90), 70.3% resolved**. Where the prediction has the data in both sexes, it is
+consistent. Of the 873 raw disagreements across all shared pairs, **843 are expression-substrate
+differences** (Morillo male snRNA vs CeNGEN herm scRNA) and only **30 are presynaptic NT dimorphisms**
+(Wang male vs herm) — i.e. the two sexes' predictions differ overwhelmingly because the *expression
+assay* differs, not because the wiring/NT biology flips. That is the expected signature and a sanity
+check that the male substrate is behaving like a substrate swap, not introducing sign errors.
+
+**Matched-set E:I — the headline sex difference is a coverage artifact, not biology.** The
+full-connectome E:I values (male 0.90 vs hermaphrodite 1.56 raw) are computed over *different*
+connection sets, so they cannot be compared directly. Restricting both sexes to the **same**
+connections removes that confound, in two nested sets:
+
+| set (same connections, each sex's own substrate) | n | male E:I | herm E:I |
+|---|---|---|---|
+| scored in-scope in both sexes (raw) | 2,245 | 0.60 | 1.60 |
+| scored in both (receptor-ratio-resolved) | 2,245 | 1.02 | 3.51 |
+| **both make a definite raw call** | **90** | **1.37** | **1.37** |
+
+"Scored in both" still leaves the male sparser *on the very same connections* — **1,591 `unpredicted`
+vs the hermaphrodite's 955** over the identical 2,245 pairs — because Morillo lacks receptor data for
+many postsynaptic cells CeNGEN covers, so that row is still coverage-confounded. The clean read is the
+**both-definite set: male E:I 1.37 = hermaphrodite E:I 1.37, identical** (52 excitatory / 38
+inhibitory each; 88.9% pairwise agreement with the 10 disagreements split symmetrically 5–5). So where
+*both* substrates have the data to make a definite call, the sexes' sign balance is the same — the
+apparent male "inhibitory shift" in the headline is entirely the male coverage gap, **not** a
+biological difference in excitation/inhibition between the sexes.
+
+**Caveats carry over, plus one.** The glutamatergic over-call persists (male glutamate 124 inh / 39
+exc / 375 complex — trust ACh/GABA, treat glutamate as low-confidence); and the male substrate adds a
+platform caveat (snRNA nucleus-level vs CeNGEN whole-cell) on top of being an unvalidated prediction.
+**Bottom line for the male layer: where both substrates have the data the male and hermaphrodite
+predictions are the same (identical E:I on the matched both-definite set), so the layer is sound; but
+coverage is low and the headline male E:I is a coverage artifact, not a biological number. The gating
+limitation is the male receptor atlas, not the engine.**
+
 ## Bottom line
 
 - The **engine is Fenyves' engine** — running our rule on Fenyves' own data reproduces their
@@ -260,7 +321,9 @@ single-transmitter wired-sign model.
 
 ## Beyond this analysis
 
-Both increment-4 follow-ons are now done (Results 5 and 6). The remaining Part C direction is a
-separate layer, not a validation of this one: a **male signed connectome** (`cook_2019_male` ×
-male-specific ionotropic receptor expression), which would need a male receptor-expression substrate
-(CeNGEN is hermaphrodite) before the same engine could be applied.
+All increment-4 follow-ons are done (Results 5 and 6), and the **male signed connectome**
+(`cook_2019_male` × male ionotropic receptor expression; issue #110) is now built and characterized
+here (Result 7). Its gating limitation is the **male receptor atlas**: Morillo 2025 is the only male
+substrate and it covers far fewer cells than CeNGEN, so 96% of the male `unpredicted` is a coverage
+gap. A denser male receptor-expression atlas (or a muscle substrate, as for the hermaphrodite) is the
+natural next extension; the engine itself needs nothing further.
