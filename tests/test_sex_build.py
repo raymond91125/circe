@@ -92,6 +92,10 @@ def built():
         / "data"
         / "cengen-ionotropic-receptors"
         / "ionotropic_receptor_expression.csv",
+        morillo_male_ionotropic_expression_path=REPO
+        / "data"
+        / "morillo-2025-male"
+        / "morillo_male_ionotropic_receptor_expression.csv",
         morillo_genes_path=REPO / "data" / "morillo-2025-male" / "morillo_genes.csv",
         morillo_herm_expression_path=REPO
         / "data"
@@ -304,6 +308,69 @@ def test_predicted_chemical_sign(built) -> None:
     assert sign[("RIS", "AVEL")] == "inhibitory"
 
 
+def test_predicted_chemical_sign_male(built) -> None:
+    """Part C male follow-on (#110, increment 2): the SAME engine run on the male connectome
+    (Cook 2019 male) x male ionotropic-receptor expression (Morillo 2025 mmc12, prevalence-matched
+    cutoff -- CeNGEN is hermaphrodite-only), with presynaptic NT refined by Wang 2024's MALE
+    dimorphic calls. A separate provenance-only dataset (`fenyves_derived_synapse_sign_male`) so the
+    two sexes' predicted signs never mix.
+
+    This is a genuine prediction (no male signed connectome exists to validate against). The low
+    definite coverage / high `unpredicted` is expected: Morillo male expression is sparser than
+    CeNGEN and many male-specific neurons have no receptor call -- quantified in increment 3, not an
+    engine error. These assertions lock the deterministic build."""
+    connectome, stats = built
+    strip = lambda s: str(s).split("/")[-1]  # noqa: E731
+    DS = "fenyves_derived_synapse_sign_male"
+
+    # provenance-only dataset: present, male, owns NO connections
+    ds = {strip(d.id): d for d in connectome.datasets}
+    assert DS in ds
+    assert str(ds[DS].sex) == "male"
+    assert not [c for c in connectome.connections if strip(c.dataset) == DS]
+
+    def outcome(conn):
+        for e in conn.evidence:
+            if strip(e.dataset) == DS:
+                return str(e.value)
+        return None
+
+    # sign set iff excitatory/inhibitory; complex/unpredicted leave it unset; only male chemical
+    for c in connectome.connections:
+        o = outcome(c)
+        if o is None:
+            continue
+        assert str(c.connection_type) == "chemical"
+        if o in ("excitatory", "inhibitory"):
+            assert str(c.sign) == o
+        else:
+            assert o in ("complex", "unpredicted") and c.sign is None
+
+    # male signs annotate only cook_2019_male (never the hermaphrodite datasets)
+    annotated_ds = {strip(c.dataset) for c in connectome.connections if outcome(c)}
+    assert annotated_ds == {"cook_2019_male"}
+
+    # deterministic outcome tally (Cook 2019 male; raw E:I ~= 0.9, far more unpredicted than herm)
+    tally = Counter(outcome(c) for c in connectome.connections if outcome(c))
+    assert dict(tally) == {
+        "excitatory": 229,
+        "inhibitory": 255,
+        "complex": 700,
+        "unpredicted": 3499,
+    }
+    assert stats.predicted_synapse_signs_male == dict(tally)
+
+    # textbook spot-check: RIS (GABAergic) -> AVE is inhibitory in the male substrate too. (AVA->VA1
+    # is `unpredicted` in male -- VA1 has no Morillo male receptor call at this cutoff, a coverage
+    # difference from CeNGEN, not an engine difference.)
+    sign = {
+        (strip(c.pre), strip(c.post)): str(c.sign)
+        for c in connectome.connections
+        if strip(c.dataset) == "cook_2019_male" and str(c.connection_type) == "chemical"
+    }
+    assert sign[("RIS", "AVEL")] == "inhibitory"
+
+
 def test_dauer_dataset(built) -> None:
     connectome, _ = built
     strip = lambda s: str(s).split("/")[-1]  # noqa: E731
@@ -435,6 +502,7 @@ def test_dataset_life_stage_backfill(built) -> None:
     assert {k for k, v in stage.items() if v is None} == {
         "bhattacharya_2019_innexin",
         "fenyves_derived_synapse_sign",
+        "fenyves_derived_synapse_sign_male",
     }
     assert stage["white_1986_jsh"] == "L4" and stage["white_1986_n2u"] == "adult"
     assert stage["witvliet_2020_1"] == "L1" and stage["witvliet_2020_5"] == "L2"
@@ -677,7 +745,8 @@ def test_build_stats_partition(built) -> None:
     _, stats = built
     # cook_2019_male + morillo_2025_male (ligands) + morillo_2025_male_receptors
     # + morillo_2025_male_neuropeptide_lr (the derived male neuropeptide connectome)
-    assert stats.datasets_by_sex["male"] == 4
+    # + fenyves_derived_synapse_sign_male (the predicted male chemical-synapse sign, #110)
+    assert stats.datasets_by_sex["male"] == 5
     assert stats.datasets_by_sex["hermaphrodite"] >= 15
     # most cells are shared; a substantial male-only and herm-only tail exist
     assert stats.cells_by_sex["hermaphrodite+male"] > 400
