@@ -1,48 +1,4 @@
 {
-  "external_fenyves_s1": {
-    "divergence_attribution": {
-      "disagreements": 1727,
-      "expression_driven": 1515,
-      "nt_source_driven": 212
-    },
-    "fenyves_per_connection_label_dist": {
-      "+": 1314,
-      "-": 425,
-      "complex": 477,
-      "no pred": 1422
-    },
-    "logic_check": {
-      "note": "our rule on Fenyves' own receptor-match booleans (S1 sheet 5) vs their label",
-      "pct": 100.0,
-      "reproduced": 3638,
-      "total": 3638
-    },
-    "output_comparison_raw": {
-      "agree_on_direction_when_both_definite_pct": 87.5,
-      "agreement_pct": 29.1,
-      "both_make_definite_call": 311,
-      "confusion_ours_x_fenyves": {
-        "complex|complex": 282,
-        "complex|excitatory": 562,
-        "complex|inhibitory": 281,
-        "complex|unpredicted": 202,
-        "excitatory|complex": 23,
-        "excitatory|excitatory": 218,
-        "excitatory|inhibitory": 10,
-        "excitatory|unpredicted": 298,
-        "inhibitory|complex": 32,
-        "inhibitory|excitatory": 29,
-        "inhibitory|inhibitory": 54,
-        "inhibitory|unpredicted": 266,
-        "unpredicted|excitatory": 17,
-        "unpredicted|inhibitory": 7,
-        "unpredicted|unpredicted": 154
-      },
-      "jointly_in_scope": 2435
-    },
-    "sha256": "ab2ad834a604826dba427818ba524eb56d65626fcd84a40a697d902c90456828",
-    "source_url": "https://linkgroup.hu/docs/S1_Data.xlsx"
-  },
   "headline": {
     "raw": {
       "E:I": 1.56,
@@ -50,11 +6,11 @@
         "complex": 1842,
         "excitatory": 704,
         "inhibitory": 452,
-        "unpredicted": 1296
+        "unpredicted": 296
       },
-      "definite_pct": 26.9,
-      "n_in_scope": 4294,
-      "predicted_incl_complex_pct": 69.8
+      "definite_pct": 35.1,
+      "n_in_scope": 3294,
+      "predicted_incl_complex_pct": 91.0
     },
     "receptor_ratio_resolved": {
       "E:I": 3.17,
@@ -62,11 +18,11 @@
         "excitatory": 2122,
         "inhibitory": 669,
         "unknown": 207,
-        "unpredicted": 1296
+        "unpredicted": 296
       },
-      "definite_pct": 65.0,
-      "n_in_scope": 4294,
-      "predicted_incl_complex_pct": 65.0
+      "definite_pct": 84.7,
+      "n_in_scope": 3294,
+      "predicted_incl_complex_pct": 84.7
     },
     "reference_fenyves_2020_per_synapse": {
       "E:I": 3.52,
@@ -88,19 +44,19 @@
       "complex": 65,
       "excitatory": 1,
       "inhibitory": 83,
-      "unpredicted": 189
+      "unpredicted": 41
     },
     "acetylcholine": {
       "complex": 1257,
       "excitatory": 566,
       "inhibitory": 31,
-      "unpredicted": 918
+      "unpredicted": 123
     },
     "glutamate": {
       "complex": 654,
       "excitatory": 147,
       "inhibitory": 340,
-      "unpredicted": 215
+      "unpredicted": 143
     }
   },
   "primary_connectome": "cook_2019_hermaphrodite",
