@@ -1,0 +1,7 @@
+gene_symbol,receptor_complex,transmitter,ion,muscle_class,citation
+unc-38,L-AChR (levamisole-sensitive nAChR),acetylcholine,cation,body_wall_muscle,"Fleming et al. 1997 J Neurosci 17:5843; Culetto et al. 2004 JBC 279:42476; Boulin et al. 2008 PNAS 105:18590"
+unc-63,L-AChR (levamisole-sensitive nAChR),acetylcholine,cation,body_wall_muscle,"Culetto et al. 2004 JBC 279:42476; Boulin et al. 2008 PNAS 105:18590"
+unc-29,L-AChR (levamisole-sensitive nAChR),acetylcholine,cation,body_wall_muscle,"Fleming et al. 1997 J Neurosci 17:5843; Richmond & Jorgensen 1999 Nat Neurosci 2:791"
+lev-8,L-AChR (levamisole-sensitive nAChR; = acr-13),acetylcholine,cation,body_wall_muscle,"Towers et al. 2005 J Neurochem 93:1; Boulin et al. 2008 PNAS 105:18590"
+acr-16,N-AChR (nicotine-sensitive homomeric nAChR),acetylcholine,cation,body_wall_muscle,"Francis et al. 2005 Neuron 46:581; Touroutine et al. 2005 JBC 280:27013"
+unc-49,GABA-A receptor,GABA,anion,body_wall_muscle,"Bamber et al. 1999 J Neurosci 19:5348; Richmond & Jorgensen 1999 Nat Neurosci 2:791"

@@ -56,6 +56,9 @@ DEFAULT_IONOTROPIC_RECEPTOR_EXPR = Path(
 DEFAULT_MORILLO_MALE_IONOTROPIC_EXPR = Path(
     "data/morillo-2025-male/morillo_male_ionotropic_receptor_expression.csv"
 )
+DEFAULT_MUSCLE_IONOTROPIC_EXPR = Path(
+    "data/muscle-ionotropic-receptors/muscle_ionotropic_receptor_expression.csv"
+)
 DEFAULT_GENE_EXPR_XLSX = Path("data/cook-2020-pharynx/SI6_gene_expression.xlsx")
 DEFAULT_GENE_MAP = Path("data/cook-2020-pharynx/si6_genes.csv")
 DEFAULT_COOK_WORMATLAS = Path("data/curation/cook_wormatlas_class.csv")
@@ -301,6 +304,9 @@ def build(
             if DEFAULT_MORILLO_MALE_IONOTROPIC_EXPR.exists()
             else None
         ),
+        muscle_ionotropic_expression_path=(
+            DEFAULT_MUSCLE_IONOTROPIC_EXPR if DEFAULT_MUSCLE_IONOTROPIC_EXPR.exists() else None
+        ),
         gene_expr_xlsx_path=(
             DEFAULT_GENE_EXPR_XLSX
             if (DEFAULT_GENE_EXPR_XLSX.exists() and DEFAULT_GENE_MAP.exists())
@@ -355,6 +361,8 @@ def build(
         click.echo(f"predicted chemical-synapse sign: {stats.predicted_synapse_signs}")
     if stats.predicted_synapse_signs_male:
         click.echo(f"predicted chemical-synapse sign (male): {stats.predicted_synapse_signs_male}")
+    if stats.predicted_synapse_signs_muscle:
+        click.echo(f"predicted NMJ sign (body-wall muscle): {stats.predicted_synapse_signs_muscle}")
     if stats.unknown_connection_cells:
         click.echo(
             f"note: {stats.unknown_connection_cells} connection endpoints not in the cell list"

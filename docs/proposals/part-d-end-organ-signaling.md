@@ -64,7 +64,14 @@ published adult/whole-tissue scope.
 
 ## D1 — Wired neuron→muscle synapse sign (extend Part C)
 
-> **Status: PROPOSED.** Lowest-risk, highest-leverage increment; reuses the Part C engine end-to-end.
+> **Status: IMPLEMENTED (increment 1, hermaphrodite body-wall muscle).** Curated BWM substrate
+> `data/muscle-ionotropic-receptors/`; new provenance dataset `fenyves_derived_synapse_sign_muscle`;
+> engine reused unchanged. **1,768 excitatory / 296 inhibitory / 0 complex / 572 unpredicted** over
+> all hermaphrodite NMJs (on `cook_2019_hermaphrodite`: the 1,000 formerly-`unpredicted` muscle NMJs
+> become 739 excitatory / 145 inhibitory / 116 unpredicted). Reproduces the textbook reciprocal
+> innervation (cholinergic → excitatory, GABAergic → inhibitory, glutamatergic → unpredicted); see
+> `analysis/partc_sign_validation/README.md` Result 8. Follow-ons below (atlas-derived cross-check,
+> male muscle, other muscle classes) remain open.
 
 ### Why (biological significance)
 

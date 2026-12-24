@@ -266,7 +266,13 @@ def main() -> None:
     per_t = {t: analyse(t) for t in (1, 2, 3, 4)}
 
     # ----- self-consistency guards -----
-    # (a) threshold 4 here must reproduce the committed validate.py raw counts.
+    # (a) threshold 4 here must reproduce the build's raw counts over THIS script's scope: ALL
+    # cook-herm chemical synapses (incl. NMJs onto muscle, which have no CeNGEN substrate -> all
+    # `unpredicted`), i.e. the full 4,294 / 1,296 unpredicted. NB validate.py Result 1 now reports
+    # the neuron->neuron subset (3,294 / 296 unpredicted): Part D increment 1 (#116) moved the ~1,000
+    # muscle NMJs to the fenyves_derived_synapse_sign_muscle layer. The threshold-sensitivity story
+    # (GluCl over-call is monotonic in threshold) is about neuronal expression, so it keeps the full
+    # scope here; only the muscle NMJs' *home dataset* changed, not these recomputed counts.
     t4 = per_t[4]["raw_counts"]
     expected_t4 = {"complex": 1842, "excitatory": 704, "inhibitory": 452, "unpredicted": 1296}
     t4_ok = t4 == expected_t4

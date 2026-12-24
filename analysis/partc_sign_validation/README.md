@@ -47,25 +47,36 @@ analysis/partc_sign_validation/threshold_sensitivity.py` → `threshold_sensitiv
   correctness. All 55→135 overlap pairs are nonetheless direct chemical synapses with a measured
   response, which is the closest monosynaptic-ish test we have.
 - **Self-consistency guard.** The script recomputes each synapse's raw label from the receptor
-  catalogue and asserts it matches the sign stored in the KG (**4,294/4,294 match**) — so the analysis
+  catalogue and asserts it matches the sign stored in the KG (**3,294/3,294 match**) — so the analysis
   is validating the shipped engine, not a re-implementation that could drift.
+
+> **Scope note (Part D increment 1, #116).** This validation is now purely **neuron→neuron (+ other
+> non-muscle)**: the ~1,000 Cook-herm NMJs onto body-wall muscle, previously carried here as
+> `unpredicted` (CeNGEN has no muscle), moved to their own predicted-sign layer
+> (`fenyves_derived_synapse_sign_muscle`; see Result 8). The in-scope denominator therefore drops
+> 4,294 → 3,294 and `unpredicted` 1,296 → 296; **exc / inh / complex and every E:I below are
+> unchanged** (muscle contributed only to `unpredicted`), so this makes the neuron→neuron comparison
+> to Fenyves (also neuron→neuron) a cleaner like-for-like.
 
 ## Result 1 — once complex is resolved the same way, we ~reproduce the published result
 
 | view | exc | inh | complex/unknown | unpredicted | definite % | E:I |
 |---|---|---|---|---|---|---|
-| **ours, raw** | 704 | 452 | 1,842 complex | 1,296 | 26.9% | 1.56 |
-| **ours, receptor-ratio-resolved** | 2,122 | 669 | 207 unknown | 1,296 | 65.0% | **3.17** |
+| **ours, raw** | 704 | 452 | 1,842 complex | 296 | 35.1% | 1.56 |
+| **ours, receptor-ratio-resolved** | 2,122 | 669 | 207 unknown | 296 | 84.7% | **3.17** |
 | Fenyves 2020 (per **synapse**) | 9,070 | 2,580 | 3,413 complex | 5,526 | 56.6% | 3.52 |
 | Szilágyi 2026 (per **connection**) | 1,555 | 553 | 1,530 unknown | — | — | 2.81 |
 
 The raw E:I (1.56) looks alarmingly flat, but that is almost entirely the **complex-handling
 convention**, not a broken layer: when complex is resolved by receptor ratio — *the authors' own
-method* — E:I jumps to **3.17** (between Szilágyi's 2.81 and Fenyves' 3.52) and definite coverage to
-**65%** (vs Fenyves' 56.6%). So CIRCE's engine on current CeNGEN, run through the same complex
-resolution, roughly reproduces the published hermaphrodite polarity balance. (Counts differ in
-magnitude because Fenyves tallies *synapses* and we tally *connections*; the exact per-synapse
-reconciliation needs Fenyves' S1 Data — see "Not done".)
+method* — E:I jumps to **3.17** (between Szilágyi's 2.81 and Fenyves' 3.52). That **E:I** is the
+like-for-like reproduction of the published hermaphrodite polarity balance; CIRCE's engine on current
+CeNGEN, run through the same complex resolution, lands squarely between the two published values.
+(Counts differ in magnitude because Fenyves tallies *synapses* and we tally *connections*; the exact
+per-synapse reconciliation needs Fenyves' S1 Data — see "Not done". Definite coverage — 35.1% raw /
+84.7% resolved — is now over the clean neuron→neuron scope; the high resolved coverage reflects the
+aggressive complex→definite resolution, so read coverage via the E:I, not as a data-quality claim
+against Fenyves' 56.6% raw.)
 
 ## Result 2 — biological reality check: glutamatergic synapses are over-called inhibitory
 
@@ -88,9 +99,12 @@ well-powered finding is the false-inhibitory **precision** problem, not a recall
 
 | presynaptic NT | excitatory | inhibitory | complex | unpredicted | reads as |
 |---|---|---|---|---|---|
-| acetylcholine | 566 | 31 | 1,257 | 918 | **sane** (excitatory/complex, almost no inhibitory) |
-| GABA | 1 | 83 | 65 | 189 | **sane** (inhibitory/complex, almost no excitatory) |
-| glutamate | 147 | **340** | 654 | 215 | **suspect** (skews inhibitory via broad GluCls) |
+| acetylcholine | 566 | 31 | 1,257 | 123 | **sane** (excitatory/complex, almost no inhibitory) |
+| GABA | 1 | 83 | 65 | 41 | **sane** (inhibitory/complex, almost no excitatory) |
+| glutamate | 147 | **340** | 654 | 143 | **suspect** (skews inhibitory via broad GluCls) |
+
+(`unpredicted` here is now neuron→neuron only; the cholinergic/GABAergic NMJs onto muscle that
+previously inflated it — ACh 918→123, GABA 189→41 — are signed in the Part D muscle layer, Result 8.)
 
 Cholinergic and GABAergic sign predictions are biologically well-behaved. **Glutamatergic predictions
 are the unreliable ones**: glutamate is genuinely mixed in *C. elegans*, but current threshold-4
@@ -303,12 +317,46 @@ predictions are the same (identical E:I on the matched both-definite set), so th
 coverage is low and the headline male E:I is a coverage artifact, not a biological number. The gating
 limitation is the male receptor atlas, not the engine.**
 
+## Result 8 — body-wall muscle NMJ sign (Part D increment 1, #116)
+
+CeNGEN/Morillo profile neurons only, so every neuromuscular junction had an unmeasured postsynaptic
+cell and fell to `unpredicted` — **1,000 of the Cook-herm layer's 1,296 `unpredicted` synapses were
+NMJs onto body-wall muscle**, the single biggest coverage hole. Part D increment 1 supplies the
+missing substrate from a **curated** body-wall-muscle receptor set (the one non-neuronal receptor
+complement with a textbook ground truth: L-AChR `unc-38`/`unc-63`/`unc-29`/`lev-8` + N-AChR `acr-16`,
+ACh-cation; GABA-A `unc-49`, anion — `data/muscle-ionotropic-receptors`) and runs the *same* engine,
+writing a separate `fenyves_derived_synapse_sign_muscle` dataset. The neuron pass excludes muscle
+posts, so each NMJ gets exactly one substrate-appropriate prediction.
+
+Result — the textbook reciprocal innervation falls straight out (all hermaphrodite non-dauer NMJs):
+
+| | excitatory | inhibitory | complex | unpredicted |
+|---|---|---|---|---|
+| body-wall muscle NMJs | 1,768 | 296 | 0 | 572 |
+
+- **Cholinergic motor neurons → excitatory, GABAergic → inhibitory**: on `cook_2019_hermaphrodite`,
+  the 1,000 former-`unpredicted` muscle NMJs become **739 excitatory / 145 inhibitory / 116
+  unpredicted** (DA/DB/VA/VB → excitatory, DD/VD → inhibitory, spot-checked).
+- **Zero complex, by construction**: body-wall muscle expresses no ACh-gated anion channel, so
+  cholinergic drive is cleanly excitatory.
+- **Glutamatergic → `unpredicted` (the 572)**: body-wall muscle carries no glutamate-gated channel
+  (`avr-15`/`glc-2` are pharyngeal), so glutamatergic NMJs are left unpredicted — deliberately
+  conservative, and it keeps the GluCl over-call (Result 2) out of the muscle layer. The `unpredicted`
+  remainder is glutamatergic BWM input + non-body-wall muscle (pharyngeal/vulval/enteric) with no
+  curated substrate yet.
+
+This is the **self-validating** increment: unlike the neuron atlases there is no non-neuronal
+expression ground truth to calibrate a cutoff against, so increment 1 uses the curated (not
+atlas-derived) receptor set as the anchor. An atlas-derived BWM substrate (Kaletsky 2018 / the Sci
+Adv whole-body atlas), binarized and cross-validated against this set, plus the male connectome and
+the other muscle classes, are the follow-ons (see `docs/proposals/part-d-end-organ-signaling.md`).
+
 ## Bottom line
 
 - The **engine is Fenyves' engine** — running our rule on Fenyves' own data reproduces their
   per-connection labels **100%** (3,638/3,638), and the analysis is self-consistent with the shipped
-  build (4,294/4,294). Under the published complex-resolution it **reproduces the hermaphrodite
-  polarity balance** (E:I ≈ 3.2, coverage ≈ 65%). The raw divergence is a counting/convention +
+  build (3,294/3,294). Under the published complex-resolution it **reproduces the hermaphrodite
+  polarity balance** (E:I ≈ 3.2; resolved over the clean neuron→neuron scope). The raw divergence is a counting/convention +
   expression-density effect (88% of connection-level disagreements are expression-driven, 12% NT),
   not a bug — and **not a counting-unit artifact either**: per synapse, in Fenyves' own scope, the
   resolved E:I is 3.19 vs his 3.52 (Result 6).
@@ -321,9 +369,12 @@ limitation is the male receptor atlas, not the engine.**
 
 ## Beyond this analysis
 
-All increment-4 follow-ons are done (Results 5 and 6), and the **male signed connectome**
-(`cook_2019_male` × male ionotropic receptor expression; issue #110) is now built and characterized
-here (Result 7). Its gating limitation is the **male receptor atlas**: Morillo 2025 is the only male
-substrate and it covers far fewer cells than CeNGEN, so 96% of the male `unpredicted` is a coverage
-gap. A denser male receptor-expression atlas (or a muscle substrate, as for the hermaphrodite) is the
-natural next extension; the engine itself needs nothing further.
+All increment-4 follow-ons are done (Results 5 and 6); the **male signed connectome**
+(`cook_2019_male` × male ionotropic receptor expression; issue #110) is built and characterized here
+(Result 7); and **Part D increment 1** adds the hermaphrodite **body-wall-muscle NMJ** layer (Result
+8, issue #116), closing Part C's biggest coverage hole with a curated muscle substrate. Its gating
+limitations are now downstream substrates, not the engine: a **denser male receptor atlas** (Morillo
+2025 covers far fewer cells than CeNGEN — 96% of the male `unpredicted` is that coverage gap), an
+**atlas-derived** BWM substrate to cross-validate the curated one, **male** muscle NMJs, and the
+**other muscle classes** (pharyngeal/vulval/enteric). See
+`docs/proposals/part-d-end-organ-signaling.md` for the Part D roadmap.
