@@ -388,14 +388,16 @@ def test_predicted_chemical_sign_male(built) -> None:
 
 
 def test_predicted_chemical_sign_muscle(built) -> None:
-    """Part D increment 1 (#116): the SAME engine run on the hermaphrodite NMJs onto body-wall
-    muscle x a CURATED BWM ionotropic-receptor substrate (CeNGEN/Morillo are neurons-only). A
-    separate provenance-only dataset (`fenyves_derived_synapse_sign_muscle`); the neuron sign pass
-    excludes muscle posts, so each NMJ carries exactly one predicted-sign note.
+    """Part D (#116): the SAME engine run on the hermaphrodite NMJs onto muscle x a CURATED muscle
+    ionotropic-receptor substrate (CeNGEN/Morillo are neurons-only). A separate provenance-only
+    dataset (`fenyves_derived_synapse_sign_muscle`); the neuron sign pass excludes muscle posts, so
+    each NMJ carries exactly one predicted-sign note.
 
-    The curated BWM receptors (L-AChR/N-AChR acetylcholine cation + unc-49 GABA anion, no BWM GluR)
-    make the engine reproduce the textbook reciprocal innervation: cholinergic motor neurons ->
-    excitatory, GABAergic -> inhibitory, glutamatergic -> unpredicted. These assertions lock the
+    The curated set covers the muscle classes with a textbook ionotropic complement and reproduces
+    their textbook signs: body-wall (L-AChR/N-AChR ACh cation + unc-49 GABA anion -> cholinergic
+    excitatory, GABAergic inhibitory, glutamatergic unpredicted); pharyngeal pm4/pm5 (eat-2 nicotinic
+    + avr-15/glc-2 GluCl -> cholinergic excitatory, M3 glutamatergic inhibitory); enteric (exp-1/
+    lgc-35 GABA-gated CATION -> GABA excitatory, the textbook exception). These assertions lock the
     deterministic build."""
     connectome, stats = built
     strip = lambda s: str(s).split("/")[-1]  # noqa: E731
@@ -415,8 +417,8 @@ def test_predicted_chemical_sign_muscle(built) -> None:
                 return str(e.value)
         return None
 
-    # sign set iff excitatory/inhibitory; the muscle layer never yields complex (no BWM ACh-anion
-    # channel); every annotated post is a muscle cell; dauer/male never annotated here
+    # sign set iff excitatory/inhibitory; complex/unpredicted leave it unset; every annotated post is
+    # a muscle cell; dauer/male never annotated here
     annotated_ds = set()
     for c in connectome.connections:
         o = outcome(c)
@@ -424,37 +426,52 @@ def test_predicted_chemical_sign_muscle(built) -> None:
             continue
         assert str(c.connection_type) == "chemical"
         assert cell_kind.get(strip(c.post)) == "muscle"
-        assert o != "complex"
         if o in ("excitatory", "inhibitory"):
             assert str(c.sign) == o
         else:
-            assert o == "unpredicted" and c.sign is None
+            assert o in ("complex", "unpredicted") and c.sign is None
         annotated_ds.add(strip(c.dataset))
     assert "cook_2019_male" not in annotated_ds  # male muscle has its own dataset (test below)
     assert "yim_2024_dauer" not in annotated_ds
     assert "cook_2019_hermaphrodite" in annotated_ds
 
-    # deterministic tally over all hermaphrodite (non-dauer) muscle NMJs: a clean excitatory
-    # majority (cholinergic motor drive), inhibitory from GABAergic, no complex.
+    # deterministic tally over all hermaphrodite (non-dauer) muscle NMJs
     tally = Counter(outcome(c) for c in connectome.connections if outcome(c))
     assert dict(tally) == {
-        "excitatory": 1768,
-        "inhibitory": 296,
-        "unpredicted": 572,
+        "excitatory": 1819,
+        "inhibitory": 347,
+        "complex": 2,
+        "unpredicted": 468,
     }
     assert stats.predicted_synapse_signs_muscle == dict(tally)
 
+    # textbook spot-checks on cook_2019_hermaphrodite NMJs across the three muscle classes
+    sign = {
+        (strip(c.pre), strip(c.post)): o
+        for c in connectome.connections
+        if strip(c.dataset) == "cook_2019_hermaphrodite" and (o := outcome(c))
+    }
+    # body-wall: cholinergic motor -> excitatory, GABAergic -> inhibitory
+    assert sign[("DA1", "BWM-DL06")] == "excitatory"
+    assert sign[("DD1", "BWM-DL06")] == "inhibitory"
+    # pharyngeal: M3 (glutamatergic) -> pm4/pm5 inhibitory (GluCl); cholinergic -> excitatory (eat-2)
+    assert sign[("M3L", "pm4D")] == "inhibitory"
+    assert sign[("M1", "pm4D")] == "excitatory"
+    # enteric: DVB (GABAergic) -> intestinal muscle EXCITATORY (exp-1 GABA-gated cation)
+    assert sign[("DVB", "intmuL")] == "excitatory"
+
 
 def test_predicted_chemical_sign_muscle_male(built) -> None:
-    """Part D increment 1 follow-on (#116): the male body-wall-muscle NMJ counterpart. The SAME engine
-    and the SAME sex-neutral curated BWM substrate as the hermaphrodite muscle pass (BWM receptors are
-    not known to be dimorphic), applied to the male connectome's NMJs with male presynaptic NT. A
+    """Part D (#116): the male muscle NMJ counterpart. The SAME engine and the SAME sex-neutral
+    curated muscle substrate as the hermaphrodite muscle pass (body-wall/pharyngeal/enteric receptors
+    are not known to be dimorphic), applied to the male connectome's NMJs with male presynaptic NT. A
     separate provenance-only dataset (`fenyves_derived_synapse_sign_muscle_male`); the male NEURON pass
     excludes muscle posts, so each male NMJ carries exactly one predicted-sign note.
 
-    Unlike the hermaphrodite muscle layer, this one yields a few `complex` NMJs: male neurons that gain
-    GABA co-transmission (Wang 2024 male dimorphic calls) onto body-wall muscle match both an ACh-cation
-    and the unc-49 GABA-anion receptor. These assertions lock the deterministic build."""
+    `complex` NMJs arise from co-transmission onto a cell with receptors of both polarities -- e.g.
+    male neurons that gain GABA co-transmission (Wang 2024 male dimorphic) onto body-wall muscle
+    (ACh-cation + unc-49 anion), or ACh+Glu co-transmitters onto pharyngeal pm4/pm5 (eat-2 cation +
+    GluCl anion). These assertions lock the deterministic build."""
     connectome, stats = built
     strip = lambda s: str(s).split("/")[-1]  # noqa: E731
     DS = "fenyves_derived_synapse_sign_muscle_male"
@@ -491,13 +508,13 @@ def test_predicted_chemical_sign_muscle_male(built) -> None:
     assert "yim_2024_dauer" not in annotated_ds
     assert "cook_2019_male" in annotated_ds
 
-    # deterministic tally over all male (non-dauer) body-wall-muscle NMJs
+    # deterministic tally over all male (non-dauer) muscle NMJs
     tally = Counter(outcome(c) for c in connectome.connections if outcome(c))
     assert dict(tally) == {
-        "excitatory": 713,
-        "inhibitory": 127,
-        "complex": 14,
-        "unpredicted": 229,
+        "excitatory": 734,
+        "inhibitory": 147,
+        "complex": 16,
+        "unpredicted": 186,
     }
     assert stats.predicted_synapse_signs_muscle_male == dict(tally)
 

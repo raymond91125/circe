@@ -1,43 +1,57 @@
-"""Emit per-muscle-cell ionotropic-receptor (LGIC) expression for the body-wall muscle NMJ.
+"""Emit per-muscle-cell ionotropic-receptor (LGIC) expression for neuromuscular-junction sign.
 
-The **muscle** substrate for Part C's predicted chemical-synapse sign (Part D, increment 1; issue
-#116). CeNGEN (hermaphrodite) and Morillo (male) profile **neurons only**, so every neuromuscular
-junction (NMJ) in the connectome has an unmeasured postsynaptic cell and the Part C sign engine
-returns ``unpredicted`` for it -- ~1,000 of the hermaphrodite layer's ``unpredicted`` synapses are
-NMJs onto body-wall muscle. This layer supplies the missing postsynaptic receptor expression for
-**body-wall muscle (BWM)** so the *same* engine can sign those NMJs.
+The **muscle** substrate for Part C's predicted chemical-synapse sign (Part D, issue #116). CeNGEN
+(hermaphrodite) and Morillo (male) profile **neurons only**, so every neuromuscular junction (NMJ)
+in the connectome has an unmeasured postsynaptic cell and the Part C sign engine returns
+``unpredicted`` for it. This layer supplies the missing postsynaptic receptor expression for the
+muscle classes whose ionotropic complement is textbook (individually cloned/validated), so the *same*
+engine can sign those NMJs.
 
-Why curated, not atlas-derived (increment 1)
---------------------------------------------
-BWM's ionotropic receptor complement is small, textbook, and individually cloned/validated, so it
-is the one place a sign prediction has a curated ground truth to stand on -- unlike the neuron
+Why curated, not atlas-derived
+------------------------------
+These muscle receptor complements are small, textbook, and individually validated, so they are the
+one place a non-neuronal sign prediction has a curated ground truth to stand on -- unlike the neuron
 atlases, there is no CeNGEN-style labelled set to calibrate a non-neuronal expression cutoff
-against. Increment 1 therefore uses the **curated** receptor set (``muscle_receptor_curation.csv``,
-with primary-literature citations) as the high-confidence anchor; an atlas-derived BWM substrate
-(Kaletsky 2018 / the Sci Adv whole-body atlas), binarized and cross-validated against this set, is a
-deferred follow-on (see ``docs/proposals/part-d-end-organ-signaling.md``).
+against. The curated set (``muscle_receptor_curation.csv``, with primary-literature citations) is the
+high-confidence anchor; the body-wall-muscle subset was independently cross-checked against the
+Kaletsky 2018 atlas (see ``analysis/partd_muscle_substrate_crosscheck/``).
 
-The curated BWM receptors (all postsynaptic at the NMJ):
-  * **L-AChR** (levamisole-sensitive heteromeric nAChR): ``unc-38``, ``unc-63``, ``unc-29``,
-    ``lev-8`` -- acetylcholine, **cation** (excitatory). ``lev-1`` is also an L-AChR subunit but is
-    absent from the audited ionotropic catalog, so it is omitted here; it does not change the sign
-    (the other nAChR cation subunits already make the match cationic).
-  * **N-AChR** (homomeric nAChR): ``acr-16`` -- acetylcholine, **cation** (excitatory).
-  * **GABA-A**: ``unc-49`` -- GABA, **anion** (inhibitory).
-BWM expresses no ACh-gated anion channel and no body-wall glutamate-gated channel, so the engine
-yields the textbook reciprocal innervation: cholinergic motor neurons -> **excitatory**, GABAergic
--> **inhibitory**, glutamatergic -> **unpredicted** (no BWM GluR; deliberately conservative, avoids
-the Part C GluCl over-call).
+Muscle classes covered
+----------------------
+* **Body-wall muscle (BWM)** -- the 95 canonical ``BWM-{DL,DR,VL,VR}NN`` cells (from
+  ``../neuron-graph/neurons.json``). Uniform set:
+    - **L-AChR** (``unc-38``/``unc-63``/``unc-29``/``lev-8``) + **N-AChR** (``acr-16``): ACh cation.
+    - **GABA-A** (``unc-49``): GABA anion.
+  No ACh-gated anion and no body-wall GluR -> cholinergic motor neurons **excitatory**, GABAergic
+  **inhibitory**, glutamatergic **unpredicted** (conservative; avoids the Part C GluCl over-call).
+* **Pharyngeal muscle pm4/pm5** -- the metacorpus (pm4) and isthmus (pm5) muscle cells, the
+  well-characterized core of pharyngeal motor control:
+    - **EAT-2/EAT-18 nicotinic** (``eat-2``): ACh cation (MC->muscle excitation at the pm4/pm5
+      junction; McKay 2004).
+    - **GluCl** (``avr-15`` in pm4+pm5; ``glc-2`` in pm4 only): glutamate anion (M3 glutamatergic
+      inhibition; Dent 1997, Laughton 1997).
+  -> cholinergic **excitatory**, glutamatergic (M3) **inhibitory**, ACh+Glu co-transmitters
+  **complex**. Other pharyngeal cells (pm1/2/3/6/7) have no textbook ionotropic complement, so their
+  NMJs stay ``unpredicted`` (conservative).
+* **Enteric / defecation muscle** -- the GABA-responsive contracting muscles of the defecation motor
+  program. GABA is **excitatory** here (the textbook exception), via GABA-gated *cation* channels:
+    - ``exp-1`` in intestinal muscle + anal depressor (not sphincter; Beg & Jorgensen 2003).
+    - ``lgc-35`` in the sphincter muscle (Jobson 2015).
+  -> DVB (GABAergic) -> enteric muscle **excitatory**.
+
+Not covered (follow-ons): vulval/uterine muscle (poorly-characterized ionotropic complement) and the
+male-specific sex muscles. Their NMJs stay ``unpredicted``.
 
 Single sources of truth
 -----------------------
-* **WBGene** for each symbol: the audited ionotropic catalog
+* **WBGene + transmitter/ion** for each symbol: the audited ionotropic catalog
   (``../cengen-ionotropic-receptors/ionotropic_receptor_genes.csv``) -- the same table the sign
-  engine reads, so a curated gene inherits the catalog's transmitter/ion calls. The build
-  **cross-checks** each curated row's transmitter/ion against the catalog and aborts on any mismatch
-  (guards against catalog drift). A curated symbol absent from the catalog is a hard error.
-* **BWM cell names**: ``../neuron-graph/neurons.json`` (the committed cell inventory; the 95
-  canonical body-wall muscles ``BWM-{DL,DR,VL,VR}NN``), filtered to ``BWM-*``.
+  engine reads. The build **cross-checks** each curated row's transmitter/ion against the catalog and
+  aborts on any mismatch or absence (guards against catalog drift).
+* **BWM cell names**: ``../neuron-graph/neurons.json`` (``BWM-*``). The pharyngeal/enteric cell names
+  are fixed anatomy (WormAtlas nomenclature, matching the connectome's cell inventory) and are listed
+  explicitly below -- a curated cell absent from the connectome simply matches no NMJ (harmless), and
+  a connectome muscle cell not listed here keeps its NMJs ``unpredicted`` (conservative).
 
 Output ``muscle_ionotropic_receptor_expression.csv`` (``cell,gene_symbol,wbgene``) is the exact
 format of the CeNGEN / Morillo ionotropic layers, so it drops straight into the Part C engine.
@@ -60,6 +74,20 @@ OUT = HERE / "muscle_ionotropic_receptor_expression.csv"
 
 #: cell-name prefix of the canonical body-wall muscles (BWM-DL01 .. BWM-VR24).
 BWM_PREFIX = "BWM-"
+
+#: Fixed-anatomy cell membership for the non-body-wall muscle classes (WormAtlas nomenclature; names
+#: match the connectome cell inventory). ``body_wall_muscle`` is resolved dynamically from
+#: neurons.json. Each pharyngeal class includes the class-level placeholder cell + its D/VL/VR
+#: subdivisions, so NMJs recorded on either are signed.
+NON_BWM_CLASS_CELLS: dict[str, list[str]] = {
+    # pharyngeal metacorpus (pm4) and isthmus (pm5)
+    "pharyngeal_pm4": ["pm4", "pm4D", "pm4VL", "pm4VR"],
+    "pharyngeal_pm5": ["pm5", "pm5D", "pm5VL", "pm5VR"],
+    # enteric: intestinal muscle + anal depressor (exp-1) and the defecation-muscle aggregate;
+    # the sphincter (lgc-35) is a separate class because it does NOT express exp-1 (Beg 2003).
+    "enteric_exp1": ["DefecationMuscles", "analdep", "intmuL", "intmuR", "mu_anal"],
+    "enteric_sphincter": ["mu_sph"],
+}
 
 
 def load_catalog() -> dict[str, dict[str, str]]:
@@ -85,15 +113,22 @@ def bwm_cells() -> list[str]:
     return sorted(n["name"] for n in neurons if n["name"].startswith(BWM_PREFIX))
 
 
-def resolve_genes(
+def class_cells(muscle_class: str) -> list[str]:
+    """Cell names for one curated muscle class."""
+    if muscle_class == "body_wall_muscle":
+        return bwm_cells()
+    if muscle_class in NON_BWM_CLASS_CELLS:
+        return NON_BWM_CLASS_CELLS[muscle_class]
+    sys.exit(f"ERROR: unknown muscle_class {muscle_class!r} in {CURATION.name}")
+
+
+def resolve_rows(
     curation: list[dict[str, str]], catalog: dict[str, dict[str, str]]
-) -> list[tuple[str, str]]:
-    """(symbol, wbgene) for each curated body-wall-muscle receptor, after cross-checking the
-    curated transmitter/ion against the audited catalog. Aborts on any mismatch or absence."""
-    out: list[tuple[str, str]] = []
+) -> list[tuple[str, str, str]]:
+    """(cell, symbol, wbgene) for every curated receptor x its class's cells, after cross-checking
+    each curated row's transmitter/ion against the audited catalog. Aborts on mismatch/absence."""
+    out: set[tuple[str, str, str]] = set()
     for r in curation:
-        if r["muscle_class"].strip() != "body_wall_muscle":
-            continue  # increment 1: body-wall muscle only
         sym = r["gene_symbol"].strip()
         cat = catalog.get(sym)
         if cat is None:
@@ -103,23 +138,22 @@ def resolve_genes(
                 sys.exit(
                     f"ERROR: {sym} {field} mismatch -- curation={r[field]!r} catalog={cat[field]!r}"
                 )
-        out.append((sym, cat["wbgene"]))
+        for cell in class_cells(r["muscle_class"].strip()):
+            out.add((cell, sym, cat["wbgene"]))
     return out
 
 
 def main() -> None:
     catalog = load_catalog()
-    genes = resolve_genes(load_curation(), catalog)
-    cells = bwm_cells()
-    rows = sorted((cell, sym, wb) for cell in cells for sym, wb in genes)
+    curation = load_curation()
+    rows = sorted(resolve_rows(curation, catalog))
     with OUT.open("w", newline="") as fh:
         w = csv.writer(fh)
         w.writerow(["cell", "gene_symbol", "wbgene"])
         w.writerows(rows)
-    print(
-        f"wrote {OUT.name}: {len(rows)} rows, {len(cells)} body-wall-muscle cells x "
-        f"{len(genes)} receptors ({', '.join(s for s, _ in genes)})"
-    )
+    classes = sorted({r["muscle_class"].strip() for r in curation})
+    n_cells = len({c for c, _, _ in rows})
+    print(f"wrote {OUT.name}: {len(rows)} rows, {n_cells} muscle cells, classes: {', '.join(classes)}")
 
 
 if __name__ == "__main__":

@@ -1053,62 +1053,64 @@ def assemble(
                 ),
                 frozenset({"neuron", "other"}),
             )
-        # Body-wall-muscle NMJ counterpart (Part D increment 1, #116): same engine, hermaphrodite
-        # NMJs x curated BWM ionotropic-receptor expression. CeNGEN/Morillo are neurons-only, so the
-        # postsynaptic substrate for NMJs is the curated body-wall-muscle receptor set (textbook
-        # L-AChR/N-AChR + unc-49). The hermaphrodite neuron pass above excludes muscle posts, so this
-        # pass owns them -- each NMJ gets exactly one predicted-sign dataset.
+        # Muscle NMJ counterpart (Part D, #116): same engine, hermaphrodite NMJs x curated muscle
+        # ionotropic-receptor expression. CeNGEN/Morillo are neurons-only, so the postsynaptic
+        # substrate for NMJs is a curated muscle receptor set covering body-wall, pharyngeal (pm4/pm5)
+        # and enteric muscle. The hermaphrodite neuron pass above excludes muscle posts, so this pass
+        # owns them -- each NMJ gets exactly one predicted-sign dataset.
         if muscle_ionotropic_expression_path:
             predicted_sign_outcomes_muscle = _derive_signs(
                 _HERMAPHRODITE,
                 muscle_ionotropic_expression_path,
                 _FENYVES_SIGN_DATASET_MUSCLE,
-                "Predicted neuromuscular-junction sign, body-wall muscle (Fenyves 2020 derivation)",
+                "Predicted neuromuscular-junction sign, muscle (Fenyves 2020 derivation)",
                 (
                     "Predicted excitatory/inhibitory polarity of the hermaphrodite NEUROMUSCULAR "
-                    "JUNCTIONS onto body-wall muscle, derived in-build by the Fenyves et al. 2020 "
-                    "method (PLoS Comput Biol 16:e1007974): for pre->post, the presynaptic fast "
-                    "transmitter (acetylcholine/glutamate/GABA; neuron-graph + Wang 2024 NT) is "
-                    "matched to the ionotropic receptor genes the muscle expresses -- cation-only "
-                    "-> excitatory, anion-only -> inhibitory, mixed -> complex (sign unset), none "
-                    "-> unpredicted (sign unset). CeNGEN/Morillo profile neurons only, so the "
-                    "postsynaptic substrate is a CURATED body-wall-muscle receptor set from primary "
-                    "literature (L-AChR unc-38/unc-63/unc-29/lev-8 + N-AChR acr-16, acetylcholine "
-                    "cation; GABA-A unc-49, anion), the one non-neuronal receptor complement with a "
-                    "textbook ground truth (see data/muscle-ionotropic-receptors). Reproduces the "
-                    "reciprocal NMJ innervation: cholinergic motor neurons -> excitatory, GABAergic "
-                    "-> inhibitory; glutamatergic -> unpredicted (no body-wall GluR, conservative). "
-                    "Body-wall muscle only (pharyngeal/vulval/enteric muscle and the male "
-                    "connectome are follow-ons). Provenance only: mints no connections; records "
-                    "`sign` + a `predicted_sign` evidence note on the hermaphrodite muscle NMJs."
+                    "JUNCTIONS onto muscle, derived in-build by the Fenyves et al. 2020 method (PLoS "
+                    "Comput Biol 16:e1007974): for pre->post, the presynaptic fast transmitter "
+                    "(acetylcholine/glutamate/GABA; neuron-graph + Wang 2024 NT) is matched to the "
+                    "ionotropic receptor genes the muscle expresses -- cation-only -> excitatory, "
+                    "anion-only -> inhibitory, mixed -> complex (sign unset), none -> unpredicted "
+                    "(sign unset). CeNGEN/Morillo profile neurons only, so the postsynaptic substrate "
+                    "is a CURATED muscle receptor set from primary literature (see "
+                    "data/muscle-ionotropic-receptors), the non-neuronal receptor complements with a "
+                    "textbook ground truth: body-wall muscle (L-AChR/N-AChR acetylcholine cation + "
+                    "GABA-A unc-49 anion -> cholinergic excitatory, GABAergic inhibitory, "
+                    "glutamatergic unpredicted); pharyngeal pm4/pm5 (eat-2 nicotinic cation + "
+                    "avr-15/glc-2 GluCl anion -> cholinergic excitatory, M3 glutamatergic "
+                    "inhibitory); enteric/defecation muscle (exp-1/lgc-35 GABA-gated CATION -> GABA "
+                    "excitatory, the textbook exception). Vulval and male-specific sex muscles have "
+                    "no curated complement, so their NMJs stay unpredicted (follow-ons). Provenance "
+                    "only: mints no connections; records `sign` + a `predicted_sign` evidence note "
+                    "on the hermaphrodite muscle NMJs."
                 ),
                 frozenset({"muscle"}),
             )
-            # Male body-wall-muscle NMJ counterpart (#116 follow-on): the SAME sex-neutral curated BWM
-            # substrate (BWM receptors are not known to be dimorphic), applied to the male connectome's
-            # NMJs with male presynaptic NT. The male neuron pass excludes muscle posts, so this pass
-            # owns the male NMJs; separate dataset keeps the two sexes' NMJ signs distinct.
+            # Male muscle NMJ counterpart (#116): the SAME sex-neutral curated muscle substrate
+            # (body-wall/pharyngeal/enteric receptors are not known to be dimorphic), applied to the
+            # male connectome's NMJs with male presynaptic NT. The male neuron pass excludes muscle
+            # posts, so this pass owns the male NMJs; separate dataset keeps the two sexes distinct.
             predicted_sign_outcomes_muscle_male = _derive_signs(
                 _MALE,
                 muscle_ionotropic_expression_path,
                 _FENYVES_SIGN_DATASET_MUSCLE_MALE,
-                "Predicted neuromuscular-junction sign, body-wall muscle, male (Fenyves 2020 derivation)",
+                "Predicted neuromuscular-junction sign, muscle, male (Fenyves 2020 derivation)",
                 (
                     "Predicted excitatory/inhibitory polarity of the MALE NEUROMUSCULAR JUNCTIONS onto "
-                    "body-wall muscle (Cook et al. 2019 male connectome), derived in-build by the "
-                    "Fenyves et al. 2020 method (PLoS Comput Biol 16:e1007974): for pre->post, the "
-                    "presynaptic fast transmitter (acetylcholine/glutamate/GABA; neuron-graph + Wang "
-                    "2024 MALE dimorphic NT) is matched to the ionotropic receptor genes the muscle "
-                    "expresses -- cation-only -> excitatory, anion-only -> inhibitory, mixed -> complex "
-                    "(sign unset), none -> unpredicted (sign unset). The postsynaptic substrate is the "
-                    "SAME curated body-wall-muscle receptor set as the hermaphrodite muscle layer "
-                    "(L-AChR unc-38/unc-63/unc-29/lev-8 + N-AChR acr-16, acetylcholine cation; GABA-A "
-                    "unc-49, anion): BWM receptors are not known to be sexually dimorphic, so the set is "
-                    "sex-neutral and only the presynaptic male NT differs (see "
-                    "data/muscle-ionotropic-receptors). Body-wall muscle only; the male-specific "
-                    "sex muscles (e.g. diagonal, gubernacular, spicule) are a follow-on. Provenance "
-                    "only: mints no connections; records `sign` + a `predicted_sign` evidence note on "
-                    "the male muscle NMJs."
+                    "muscle (Cook et al. 2019 male connectome), derived in-build by the Fenyves et al. "
+                    "2020 method (PLoS Comput Biol 16:e1007974): for pre->post, the presynaptic fast "
+                    "transmitter (acetylcholine/glutamate/GABA; neuron-graph + Wang 2024 MALE dimorphic "
+                    "NT) is matched to the ionotropic receptor genes the muscle expresses -- cation-only "
+                    "-> excitatory, anion-only -> inhibitory, mixed -> complex (sign unset), none -> "
+                    "unpredicted (sign unset). The postsynaptic substrate is the SAME curated muscle "
+                    "receptor set as the hermaphrodite muscle layer (body-wall L-AChR/N-AChR + unc-49; "
+                    "pharyngeal pm4/pm5 eat-2 + avr-15/glc-2; enteric exp-1/lgc-35): these complements "
+                    "are not known to be sexually dimorphic, so the set is sex-neutral and only the "
+                    "presynaptic male NT differs (see data/muscle-ionotropic-receptors). The "
+                    "male-specific sex muscles (e.g. diagonal, gubernacular, spicule) have no curated "
+                    "complement and stay unpredicted (follow-on). Provenance only: mints no "
+                    "connections; records `sign` + a `predicted_sign` evidence note on the male "
+                    "muscle NMJs."
                 ),
                 frozenset({"muscle"}),
             )

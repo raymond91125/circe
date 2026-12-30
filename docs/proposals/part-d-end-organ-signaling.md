@@ -87,7 +87,18 @@ published adult/whole-tissue scope.
 > inhibitory / 14 complex / 229 unpredicted**. The male neuron pass now excludes muscle posts too, so
 > the male neuron layer's `unpredicted` dropped 3,499 → 2,416 (Result 7), mirroring the hermaphrodite
 > relocation. The 14 `complex` are male GABA-co-transmission (Wang dimorphic) onto body-wall muscle —
-> a real male signal. Remaining follow-on: the other muscle classes (pharyngeal/vulval/enteric).
+> a real male signal.
+>
+> **Pharyngeal + enteric muscle NMJ sign — DONE.** Extended the curated muscle substrate (both sexes)
+> to the two other muscle classes with a textbook ionotropic complement: pharyngeal pm4/pm5 (`eat-2`
+> nicotinic + `avr-15`/`glc-2` GluCl → M3 glutamatergic **inhibitory**, cholinergic **excitatory**,
+> ACh+Glu **complex**) and enteric/defecation muscle (`exp-1`/`lgc-35` GABA-gated **cation** → DVB
+> GABA **excitatory**, the textbook exception). Same engine, same `fenyves_derived_synapse_sign_muscle`
+> dataset (now 109 muscle cells). Herm muscle tally 1,819 exc / 347 inh / 2 complex / 468 unpred; male
+> 734 / 147 / 16 / 186. Reproduces M3→pm4/pm5 inhibition, MC/M-neuron→pm excitation, and DVB→enteric
+> excitation (spot-checked). Remaining follow-on: the **uncurated muscle** (other pharyngeal cells
+> pm1/2/3/6/7, vulval/uterine `vm*`, male-specific sex muscles) — no textbook complement, stay
+> `unpredicted`.
 
 ### Why (biological significance)
 

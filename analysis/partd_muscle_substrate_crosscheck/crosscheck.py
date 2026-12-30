@@ -93,13 +93,16 @@ def _sheet_wbgenes(path: Path, sheet: str) -> set[str]:
 
 
 def _curated_wbgenes() -> dict[str, str]:
-    """{wbgene: symbol} actually built into the curated BWM substrate."""
+    """{wbgene: symbol} built into the curated BODY-WALL-MUSCLE substrate. The muscle substrate file
+    also carries pharyngeal/enteric cells (Part D later increments); this cross-check validates only
+    the body-wall-muscle receptor set, since Kaletsky's `myo-3`-sorted sample is body-wall muscle."""
     import csv
 
     out: dict[str, str] = {}
     with BUILT_SUBSTRATE.open(newline="") as fh:
         for r in csv.DictReader(fh):
-            out[r["wbgene"].strip()] = r["gene_symbol"].strip()
+            if r["cell"].strip().startswith("BWM-"):
+                out[r["wbgene"].strip()] = r["gene_symbol"].strip()
     return out
 
 
