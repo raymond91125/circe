@@ -70,8 +70,17 @@ published adult/whole-tissue scope.
 > all hermaphrodite NMJs (on `cook_2019_hermaphrodite`: the 1,000 formerly-`unpredicted` muscle NMJs
 > become 739 excitatory / 145 inhibitory / 116 unpredicted). Reproduces the textbook reciprocal
 > innervation (cholinergic → excitatory, GABAergic → inhibitory, glutamatergic → unpredicted); see
-> `analysis/partc_sign_validation/README.md` Result 8. Follow-ons below (atlas-derived cross-check,
-> male muscle, other muscle classes) remain open.
+> `analysis/partc_sign_validation/README.md` Result 8.
+>
+> **Atlas-derived cross-check — DONE.** The curated substrate is independently corroborated against
+> Kaletsky 2018 `myo-3`-sorted adult body-wall muscle
+> (`analysis/partd_muscle_substrate_crosscheck/`): **6/6** curated receptors detected as expressed in
+> muscle, and signing every BWM NMJ with an atlas-derived substrate reproduces the curated sign on
+> **95.7 %** of NMJs (100 % of cholinergic + GABAergic edges). The only divergence is the
+> deliberately-omitted glutamate layer — the atlas detects glutamate-gated chlorides
+> (`avr-14`/`glc-2`/`glc-4`) at a permissive ≥1-CPM call, which would sign ~4 % of BWM NMJs
+> (18 glutamatergic pre-neurons) inhibitory; left `unpredicted` pending electrophysiological
+> adjudication (watch-list). Remaining follow-ons (male muscle, other muscle classes) stay open.
 
 ### Why (biological significance)
 

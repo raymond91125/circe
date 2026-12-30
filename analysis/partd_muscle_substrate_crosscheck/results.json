@@ -1,0 +1,824 @@
+{
+  "meta": {
+    "question": "Does an independent adult BWM transcriptome (Kaletsky 2018) agree with the curated BWM ionotropic-receptor substrate used to sign NMJs in Part D increment 1?",
+    "atlas": "Kaletsky et al. 2018, PLoS Genet 14(8):e1007559 (doi:10.1371/journal.pgen.1007559); FACS myo-3::GFP-sorted adult body-wall muscle; NCBI BioProject PRJNA400796",
+    "expressed_call": "S1 Table 'expressed' (>=1 CPM in >=5 samples), muscle-sheet UNION ubiquitous-sheet",
+    "enriched_call": "S8 Table 'tissue-enriched' (logRPKM>5 & DE vs other tissues, FDR<=0.05, logFC>2) -- specificity floor, not the presence headline",
+    "receptor_universe": "data/cengen-ionotropic-receptors/ionotropic_receptor_genes.csv (62 genes by WBGene)",
+    "n_muscle_expressed_genes": 7690,
+    "n_ubiquitous_genes": 5359,
+    "n_expressed_union": 7690,
+    "muscle_ubiquitous_overlap": 5359,
+    "n_muscle_enriched_genes": 426
+  },
+  "axis1_curated_sensitivity": {
+    "n_curated": 6,
+    "n_expressed": 6,
+    "n_enriched": 0,
+    "missing_from_atlas_expressed": [],
+    "curated_receptors": [
+      {
+        "symbol": "acr-16",
+        "wbgene": "WB:WBGene00000055",
+        "transmitter": "acetylcholine",
+        "ion": "cation",
+        "kaletsky_muscle_expressed": true,
+        "kaletsky_muscle_enriched": false
+      },
+      {
+        "symbol": "lev-8",
+        "wbgene": "WB:WBGene00002975",
+        "transmitter": "acetylcholine",
+        "ion": "cation",
+        "kaletsky_muscle_expressed": true,
+        "kaletsky_muscle_enriched": false
+      },
+      {
+        "symbol": "unc-29",
+        "wbgene": "WB:WBGene00006765",
+        "transmitter": "acetylcholine",
+        "ion": "cation",
+        "kaletsky_muscle_expressed": true,
+        "kaletsky_muscle_enriched": false
+      },
+      {
+        "symbol": "unc-38",
+        "wbgene": "WB:WBGene00006774",
+        "transmitter": "acetylcholine",
+        "ion": "cation",
+        "kaletsky_muscle_expressed": true,
+        "kaletsky_muscle_enriched": false
+      },
+      {
+        "symbol": "unc-49",
+        "wbgene": "WB:WBGene00006784",
+        "transmitter": "GABA",
+        "ion": "anion",
+        "kaletsky_muscle_expressed": true,
+        "kaletsky_muscle_enriched": false
+      },
+      {
+        "symbol": "unc-63",
+        "wbgene": "WB:WBGene00006797",
+        "transmitter": "acetylcholine",
+        "ion": "cation",
+        "kaletsky_muscle_expressed": true,
+        "kaletsky_muscle_enriched": false
+      }
+    ]
+  },
+  "axis2_simulated_sign": [
+    {
+      "transmitter": "acetylcholine",
+      "curated_outcome": "excitatory",
+      "atlas_outcome": "excitatory",
+      "agree": true,
+      "atlas_matched_receptors": [
+        "acr-1",
+        "acr-15",
+        "acr-16",
+        "deg-3",
+        "des-2",
+        "lev-8",
+        "unc-29",
+        "unc-38",
+        "unc-63"
+      ]
+    },
+    {
+      "transmitter": "GABA",
+      "curated_outcome": "inhibitory",
+      "atlas_outcome": "inhibitory",
+      "agree": true,
+      "atlas_matched_receptors": [
+        "unc-49"
+      ]
+    },
+    {
+      "transmitter": "glutamate",
+      "curated_outcome": "unpredicted",
+      "atlas_outcome": "inhibitory",
+      "agree": false,
+      "atlas_matched_receptors": [
+        "avr-14",
+        "glc-2",
+        "glc-4"
+      ]
+    }
+  ],
+  "axis3_connectome_impact": {
+    "primary_dataset": "cook_2019_hermaphrodite",
+    "n_bwm_chemical_nmjs": 956,
+    "n_identically_signed": 915,
+    "pct_identically_signed": 95.7,
+    "n_differing": 41,
+    "crosstab_curated_to_atlas": {
+      "curated=excitatory -> atlas=complex": 8,
+      "curated=excitatory -> atlas=excitatory": 731,
+      "curated=inhibitory -> atlas=inhibitory": 145,
+      "curated=out_of_scope -> atlas=out_of_scope": 39,
+      "curated=unpredicted -> atlas=inhibitory": 33
+    },
+    "differing_glutamatergic_pre_neurons": [
+      "AIZL",
+      "DVA",
+      "DVC",
+      "IL1DL",
+      "IL1DR",
+      "IL1L",
+      "IL1R",
+      "IL1VL",
+      "IL1VR",
+      "OLQDL",
+      "PVNL",
+      "PVNR",
+      "PVQL",
+      "PVR",
+      "RIAR",
+      "RIML",
+      "RIMR",
+      "URYDR"
+    ]
+  },
+  "atlas_additions_non_excluded": [
+    {
+      "symbol": "acr-1",
+      "wbgene": "WB:WBGene00002974",
+      "transmitter": "acetylcholine",
+      "ion": "cation",
+      "kaletsky_muscle_enriched": false,
+      "sign_impact": "none (same polarity as curated)"
+    },
+    {
+      "symbol": "acr-15",
+      "wbgene": "WB:WBGene00000054",
+      "transmitter": "acetylcholine",
+      "ion": "cation",
+      "kaletsky_muscle_enriched": false,
+      "sign_impact": "none (same polarity as curated)"
+    },
+    {
+      "symbol": "avr-14",
+      "wbgene": "WB:WBGene00000232",
+      "transmitter": "glutamate",
+      "ion": "anion",
+      "kaletsky_muscle_enriched": false,
+      "sign_impact": "would_sign (glutamate->inhibitory)"
+    },
+    {
+      "symbol": "deg-3",
+      "wbgene": "WB:WBGene00000951",
+      "transmitter": "acetylcholine",
+      "ion": "cation",
+      "kaletsky_muscle_enriched": false,
+      "sign_impact": "none (same polarity as curated)"
+    },
+    {
+      "symbol": "des-2",
+      "wbgene": "WB:WBGene00000955",
+      "transmitter": "acetylcholine",
+      "ion": "cation",
+      "kaletsky_muscle_enriched": false,
+      "sign_impact": "none (same polarity as curated)"
+    },
+    {
+      "symbol": "glc-2",
+      "wbgene": "WB:WBGene00001592",
+      "transmitter": "glutamate",
+      "ion": "anion",
+      "kaletsky_muscle_enriched": false,
+      "sign_impact": "would_sign (glutamate->inhibitory)"
+    },
+    {
+      "symbol": "glc-4",
+      "wbgene": "WB:WBGene00001594",
+      "transmitter": "glutamate",
+      "ion": "anion",
+      "kaletsky_muscle_enriched": false,
+      "sign_impact": "would_sign (glutamate->inhibitory)"
+    }
+  ],
+  "excluded_receptors_expressed_in_muscle": [],
+  "crosscheck_table": [
+    {
+      "symbol": "acc-1",
+      "wbgene": "WB:WBGene00010275",
+      "transmitter": "acetylcholine",
+      "ion": "anion",
+      "excluded": false,
+      "in_curated_bwm_set": false,
+      "kaletsky_muscle_expressed": false,
+      "kaletsky_muscle_enriched": false
+    },
+    {
+      "symbol": "acc-2",
+      "wbgene": "WB:WBGene00008280",
+      "transmitter": "acetylcholine",
+      "ion": "anion",
+      "excluded": false,
+      "in_curated_bwm_set": false,
+      "kaletsky_muscle_expressed": false,
+      "kaletsky_muscle_enriched": false
+    },
+    {
+      "symbol": "acc-3",
+      "wbgene": "WB:WBGene00018880",
+      "transmitter": "acetylcholine",
+      "ion": "anion",
+      "excluded": false,
+      "in_curated_bwm_set": false,
+      "kaletsky_muscle_expressed": false,
+      "kaletsky_muscle_enriched": false
+    },
+    {
+      "symbol": "acc-4",
+      "wbgene": "WB:WBGene00012099",
+      "transmitter": "acetylcholine",
+      "ion": "anion",
+      "excluded": true,
+      "in_curated_bwm_set": false,
+      "kaletsky_muscle_expressed": false,
+      "kaletsky_muscle_enriched": false
+    },
+    {
+      "symbol": "acr-1",
+      "wbgene": "WB:WBGene00002974",
+      "transmitter": "acetylcholine",
+      "ion": "cation",
+      "excluded": false,
+      "in_curated_bwm_set": false,
+      "kaletsky_muscle_expressed": true,
+      "kaletsky_muscle_enriched": false
+    },
+    {
+      "symbol": "acr-10",
+      "wbgene": "WB:WBGene00000049",
+      "transmitter": "acetylcholine",
+      "ion": "cation",
+      "excluded": false,
+      "in_curated_bwm_set": false,
+      "kaletsky_muscle_expressed": false,
+      "kaletsky_muscle_enriched": false
+    },
+    {
+      "symbol": "acr-11",
+      "wbgene": "WB:WBGene00000050",
+      "transmitter": "acetylcholine",
+      "ion": "cation",
+      "excluded": false,
+      "in_curated_bwm_set": false,
+      "kaletsky_muscle_expressed": false,
+      "kaletsky_muscle_enriched": false
+    },
+    {
+      "symbol": "acr-12",
+      "wbgene": "WB:WBGene00000051",
+      "transmitter": "acetylcholine",
+      "ion": "cation",
+      "excluded": false,
+      "in_curated_bwm_set": false,
+      "kaletsky_muscle_expressed": false,
+      "kaletsky_muscle_enriched": false
+    },
+    {
+      "symbol": "acr-14",
+      "wbgene": "WB:WBGene00000053",
+      "transmitter": "acetylcholine",
+      "ion": "cation",
+      "excluded": false,
+      "in_curated_bwm_set": false,
+      "kaletsky_muscle_expressed": false,
+      "kaletsky_muscle_enriched": false
+    },
+    {
+      "symbol": "acr-15",
+      "wbgene": "WB:WBGene00000054",
+      "transmitter": "acetylcholine",
+      "ion": "cation",
+      "excluded": false,
+      "in_curated_bwm_set": false,
+      "kaletsky_muscle_expressed": true,
+      "kaletsky_muscle_enriched": false
+    },
+    {
+      "symbol": "acr-16",
+      "wbgene": "WB:WBGene00000055",
+      "transmitter": "acetylcholine",
+      "ion": "cation",
+      "excluded": false,
+      "in_curated_bwm_set": true,
+      "kaletsky_muscle_expressed": true,
+      "kaletsky_muscle_enriched": false
+    },
+    {
+      "symbol": "acr-17",
+      "wbgene": "WB:WBGene00000056",
+      "transmitter": "acetylcholine",
+      "ion": "cation",
+      "excluded": false,
+      "in_curated_bwm_set": false,
+      "kaletsky_muscle_expressed": false,
+      "kaletsky_muscle_enriched": false
+    },
+    {
+      "symbol": "acr-18",
+      "wbgene": "WB:WBGene00000057",
+      "transmitter": "acetylcholine",
+      "ion": "cation",
+      "excluded": false,
+      "in_curated_bwm_set": false,
+      "kaletsky_muscle_expressed": false,
+      "kaletsky_muscle_enriched": false
+    },
+    {
+      "symbol": "acr-19",
+      "wbgene": "WB:WBGene00000058",
+      "transmitter": "acetylcholine",
+      "ion": "cation",
+      "excluded": false,
+      "in_curated_bwm_set": false,
+      "kaletsky_muscle_expressed": false,
+      "kaletsky_muscle_enriched": false
+    },
+    {
+      "symbol": "acr-2",
+      "wbgene": "WB:WBGene00000042",
+      "transmitter": "acetylcholine",
+      "ion": "cation",
+      "excluded": false,
+      "in_curated_bwm_set": false,
+      "kaletsky_muscle_expressed": false,
+      "kaletsky_muscle_enriched": false
+    },
+    {
+      "symbol": "acr-20",
+      "wbgene": "WB:WBGene00000059",
+      "transmitter": "acetylcholine",
+      "ion": "cation",
+      "excluded": false,
+      "in_curated_bwm_set": false,
+      "kaletsky_muscle_expressed": false,
+      "kaletsky_muscle_enriched": false
+    },
+    {
+      "symbol": "acr-21",
+      "wbgene": "WB:WBGene00000060",
+      "transmitter": "acetylcholine",
+      "ion": "cation",
+      "excluded": false,
+      "in_curated_bwm_set": false,
+      "kaletsky_muscle_expressed": false,
+      "kaletsky_muscle_enriched": false
+    },
+    {
+      "symbol": "acr-23",
+      "wbgene": "WB:WBGene00000062",
+      "transmitter": "acetylcholine",
+      "ion": "cation",
+      "excluded": false,
+      "in_curated_bwm_set": false,
+      "kaletsky_muscle_expressed": false,
+      "kaletsky_muscle_enriched": false
+    },
+    {
+      "symbol": "acr-25",
+      "wbgene": "WB:WBGene00043066",
+      "transmitter": "acetylcholine",
+      "ion": "cation",
+      "excluded": false,
+      "in_curated_bwm_set": false,
+      "kaletsky_muscle_expressed": false,
+      "kaletsky_muscle_enriched": false
+    },
+    {
+      "symbol": "acr-3",
+      "wbgene": "WB:WBGene00000043",
+      "transmitter": "acetylcholine",
+      "ion": "cation",
+      "excluded": false,
+      "in_curated_bwm_set": false,
+      "kaletsky_muscle_expressed": false,
+      "kaletsky_muscle_enriched": false
+    },
+    {
+      "symbol": "acr-5",
+      "wbgene": "WB:WBGene00000044",
+      "transmitter": "acetylcholine",
+      "ion": "cation",
+      "excluded": false,
+      "in_curated_bwm_set": false,
+      "kaletsky_muscle_expressed": false,
+      "kaletsky_muscle_enriched": false
+    },
+    {
+      "symbol": "acr-6",
+      "wbgene": "WB:WBGene00000045",
+      "transmitter": "acetylcholine",
+      "ion": "cation",
+      "excluded": false,
+      "in_curated_bwm_set": false,
+      "kaletsky_muscle_expressed": false,
+      "kaletsky_muscle_enriched": false
+    },
+    {
+      "symbol": "acr-7",
+      "wbgene": "WB:WBGene00000046",
+      "transmitter": "acetylcholine",
+      "ion": "cation",
+      "excluded": false,
+      "in_curated_bwm_set": false,
+      "kaletsky_muscle_expressed": false,
+      "kaletsky_muscle_enriched": false
+    },
+    {
+      "symbol": "acr-8",
+      "wbgene": "WB:WBGene00000047",
+      "transmitter": "acetylcholine",
+      "ion": "cation",
+      "excluded": false,
+      "in_curated_bwm_set": false,
+      "kaletsky_muscle_expressed": false,
+      "kaletsky_muscle_enriched": false
+    },
+    {
+      "symbol": "acr-9",
+      "wbgene": "WB:WBGene00000048",
+      "transmitter": "acetylcholine",
+      "ion": "cation",
+      "excluded": false,
+      "in_curated_bwm_set": false,
+      "kaletsky_muscle_expressed": false,
+      "kaletsky_muscle_enriched": false
+    },
+    {
+      "symbol": "avr-14",
+      "wbgene": "WB:WBGene00000232",
+      "transmitter": "glutamate",
+      "ion": "anion",
+      "excluded": false,
+      "in_curated_bwm_set": false,
+      "kaletsky_muscle_expressed": true,
+      "kaletsky_muscle_enriched": false
+    },
+    {
+      "symbol": "avr-15",
+      "wbgene": "WB:WBGene00000233",
+      "transmitter": "glutamate",
+      "ion": "anion",
+      "excluded": false,
+      "in_curated_bwm_set": false,
+      "kaletsky_muscle_expressed": false,
+      "kaletsky_muscle_enriched": false
+    },
+    {
+      "symbol": "deg-3",
+      "wbgene": "WB:WBGene00000951",
+      "transmitter": "acetylcholine",
+      "ion": "cation",
+      "excluded": false,
+      "in_curated_bwm_set": false,
+      "kaletsky_muscle_expressed": true,
+      "kaletsky_muscle_enriched": false
+    },
+    {
+      "symbol": "des-2",
+      "wbgene": "WB:WBGene00000955",
+      "transmitter": "acetylcholine",
+      "ion": "cation",
+      "excluded": false,
+      "in_curated_bwm_set": false,
+      "kaletsky_muscle_expressed": true,
+      "kaletsky_muscle_enriched": false
+    },
+    {
+      "symbol": "eat-2",
+      "wbgene": "WB:WBGene00001133",
+      "transmitter": "acetylcholine",
+      "ion": "cation",
+      "excluded": false,
+      "in_curated_bwm_set": false,
+      "kaletsky_muscle_expressed": false,
+      "kaletsky_muscle_enriched": false
+    },
+    {
+      "symbol": "exp-1",
+      "wbgene": "WB:WBGene00001373",
+      "transmitter": "GABA",
+      "ion": "cation",
+      "excluded": false,
+      "in_curated_bwm_set": false,
+      "kaletsky_muscle_expressed": false,
+      "kaletsky_muscle_enriched": false
+    },
+    {
+      "symbol": "gab-1",
+      "wbgene": "WB:WBGene00001512",
+      "transmitter": "GABA",
+      "ion": "anion",
+      "excluded": false,
+      "in_curated_bwm_set": false,
+      "kaletsky_muscle_expressed": false,
+      "kaletsky_muscle_enriched": false
+    },
+    {
+      "symbol": "ggr-1",
+      "wbgene": "WB:WBGene00001586",
+      "transmitter": "acetylcholine",
+      "ion": "anion",
+      "excluded": true,
+      "in_curated_bwm_set": false,
+      "kaletsky_muscle_expressed": false,
+      "kaletsky_muscle_enriched": false
+    },
+    {
+      "symbol": "ggr-2",
+      "wbgene": "WB:WBGene00001587",
+      "transmitter": "acetylcholine",
+      "ion": "anion",
+      "excluded": true,
+      "in_curated_bwm_set": false,
+      "kaletsky_muscle_expressed": false,
+      "kaletsky_muscle_enriched": false
+    },
+    {
+      "symbol": "ggr-3",
+      "wbgene": "WB:WBGene00001588",
+      "transmitter": "monoamine",
+      "ion": "anion",
+      "excluded": true,
+      "in_curated_bwm_set": false,
+      "kaletsky_muscle_expressed": false,
+      "kaletsky_muscle_enriched": false
+    },
+    {
+      "symbol": "glc-1",
+      "wbgene": "WB:WBGene00001591",
+      "transmitter": "glutamate",
+      "ion": "anion",
+      "excluded": false,
+      "in_curated_bwm_set": false,
+      "kaletsky_muscle_expressed": false,
+      "kaletsky_muscle_enriched": false
+    },
+    {
+      "symbol": "glc-2",
+      "wbgene": "WB:WBGene00001592",
+      "transmitter": "glutamate",
+      "ion": "anion",
+      "excluded": false,
+      "in_curated_bwm_set": false,
+      "kaletsky_muscle_expressed": true,
+      "kaletsky_muscle_enriched": false
+    },
+    {
+      "symbol": "glc-3",
+      "wbgene": "WB:WBGene00001593",
+      "transmitter": "glutamate",
+      "ion": "anion",
+      "excluded": false,
+      "in_curated_bwm_set": false,
+      "kaletsky_muscle_expressed": false,
+      "kaletsky_muscle_enriched": false
+    },
+    {
+      "symbol": "glc-4",
+      "wbgene": "WB:WBGene00001594",
+      "transmitter": "glutamate",
+      "ion": "anion",
+      "excluded": false,
+      "in_curated_bwm_set": false,
+      "kaletsky_muscle_expressed": true,
+      "kaletsky_muscle_enriched": false
+    },
+    {
+      "symbol": "glr-1",
+      "wbgene": "WB:WBGene00001612",
+      "transmitter": "glutamate",
+      "ion": "cation",
+      "excluded": false,
+      "in_curated_bwm_set": false,
+      "kaletsky_muscle_expressed": false,
+      "kaletsky_muscle_enriched": false
+    },
+    {
+      "symbol": "glr-2",
+      "wbgene": "WB:WBGene00001613",
+      "transmitter": "glutamate",
+      "ion": "cation",
+      "excluded": false,
+      "in_curated_bwm_set": false,
+      "kaletsky_muscle_expressed": false,
+      "kaletsky_muscle_enriched": false
+    },
+    {
+      "symbol": "glr-3",
+      "wbgene": "WB:WBGene00001614",
+      "transmitter": "glutamate",
+      "ion": "cation",
+      "excluded": false,
+      "in_curated_bwm_set": false,
+      "kaletsky_muscle_expressed": false,
+      "kaletsky_muscle_enriched": false
+    },
+    {
+      "symbol": "glr-4",
+      "wbgene": "WB:WBGene00001615",
+      "transmitter": "glutamate",
+      "ion": "cation",
+      "excluded": false,
+      "in_curated_bwm_set": false,
+      "kaletsky_muscle_expressed": false,
+      "kaletsky_muscle_enriched": false
+    },
+    {
+      "symbol": "glr-5",
+      "wbgene": "WB:WBGene00001616",
+      "transmitter": "glutamate",
+      "ion": "cation",
+      "excluded": false,
+      "in_curated_bwm_set": false,
+      "kaletsky_muscle_expressed": false,
+      "kaletsky_muscle_enriched": false
+    },
+    {
+      "symbol": "glr-6",
+      "wbgene": "WB:WBGene00001617",
+      "transmitter": "glutamate",
+      "ion": "cation",
+      "excluded": false,
+      "in_curated_bwm_set": false,
+      "kaletsky_muscle_expressed": false,
+      "kaletsky_muscle_enriched": false
+    },
+    {
+      "symbol": "glr-7",
+      "wbgene": "WB:WBGene00001618",
+      "transmitter": "glutamate",
+      "ion": "cation",
+      "excluded": false,
+      "in_curated_bwm_set": false,
+      "kaletsky_muscle_expressed": false,
+      "kaletsky_muscle_enriched": false
+    },
+    {
+      "symbol": "glr-8",
+      "wbgene": "WB:WBGene00001619",
+      "transmitter": "glutamate",
+      "ion": "cation",
+      "excluded": false,
+      "in_curated_bwm_set": false,
+      "kaletsky_muscle_expressed": false,
+      "kaletsky_muscle_enriched": false
+    },
+    {
+      "symbol": "lev-8",
+      "wbgene": "WB:WBGene00002975",
+      "transmitter": "acetylcholine",
+      "ion": "cation",
+      "excluded": false,
+      "in_curated_bwm_set": true,
+      "kaletsky_muscle_expressed": true,
+      "kaletsky_muscle_enriched": false
+    },
+    {
+      "symbol": "lgc-35",
+      "wbgene": "WB:WBGene00012915",
+      "transmitter": "GABA",
+      "ion": "cation",
+      "excluded": false,
+      "in_curated_bwm_set": false,
+      "kaletsky_muscle_expressed": false,
+      "kaletsky_muscle_enriched": false
+    },
+    {
+      "symbol": "lgc-36",
+      "wbgene": "WB:WBGene00008551",
+      "transmitter": "GABA",
+      "ion": "anion",
+      "excluded": false,
+      "in_curated_bwm_set": false,
+      "kaletsky_muscle_expressed": false,
+      "kaletsky_muscle_enriched": false
+    },
+    {
+      "symbol": "lgc-37",
+      "wbgene": "WB:WBGene00013914",
+      "transmitter": "GABA",
+      "ion": "anion",
+      "excluded": false,
+      "in_curated_bwm_set": false,
+      "kaletsky_muscle_expressed": false,
+      "kaletsky_muscle_enriched": false
+    },
+    {
+      "symbol": "lgc-38",
+      "wbgene": "WB:WBGene00017389",
+      "transmitter": "GABA",
+      "ion": "anion",
+      "excluded": false,
+      "in_curated_bwm_set": false,
+      "kaletsky_muscle_expressed": false,
+      "kaletsky_muscle_enriched": false
+    },
+    {
+      "symbol": "lgc-46",
+      "wbgene": "WB:WBGene00022106",
+      "transmitter": "acetylcholine",
+      "ion": "anion",
+      "excluded": true,
+      "in_curated_bwm_set": false,
+      "kaletsky_muscle_expressed": false,
+      "kaletsky_muscle_enriched": false
+    },
+    {
+      "symbol": "lgc-47",
+      "wbgene": "WB:WBGene00009799",
+      "transmitter": "acetylcholine",
+      "ion": "anion",
+      "excluded": false,
+      "in_curated_bwm_set": false,
+      "kaletsky_muscle_expressed": false,
+      "kaletsky_muscle_enriched": false
+    },
+    {
+      "symbol": "lgc-48",
+      "wbgene": "WB:WBGene00008223",
+      "transmitter": "acetylcholine",
+      "ion": "anion",
+      "excluded": false,
+      "in_curated_bwm_set": false,
+      "kaletsky_muscle_expressed": false,
+      "kaletsky_muscle_enriched": false
+    },
+    {
+      "symbol": "lgc-49",
+      "wbgene": "WB:WBGene00010741",
+      "transmitter": "acetylcholine",
+      "ion": "anion",
+      "excluded": false,
+      "in_curated_bwm_set": false,
+      "kaletsky_muscle_expressed": false,
+      "kaletsky_muscle_enriched": false
+    },
+    {
+      "symbol": "nmr-1",
+      "wbgene": "WB:WBGene00003774",
+      "transmitter": "glutamate",
+      "ion": "cation",
+      "excluded": false,
+      "in_curated_bwm_set": false,
+      "kaletsky_muscle_expressed": false,
+      "kaletsky_muscle_enriched": false
+    },
+    {
+      "symbol": "nmr-2",
+      "wbgene": "WB:WBGene00003775",
+      "transmitter": "glutamate",
+      "ion": "cation",
+      "excluded": false,
+      "in_curated_bwm_set": false,
+      "kaletsky_muscle_expressed": false,
+      "kaletsky_muscle_enriched": false
+    },
+    {
+      "symbol": "unc-29",
+      "wbgene": "WB:WBGene00006765",
+      "transmitter": "acetylcholine",
+      "ion": "cation",
+      "excluded": false,
+      "in_curated_bwm_set": true,
+      "kaletsky_muscle_expressed": true,
+      "kaletsky_muscle_enriched": false
+    },
+    {
+      "symbol": "unc-38",
+      "wbgene": "WB:WBGene00006774",
+      "transmitter": "acetylcholine",
+      "ion": "cation",
+      "excluded": false,
+      "in_curated_bwm_set": true,
+      "kaletsky_muscle_expressed": true,
+      "kaletsky_muscle_enriched": false
+    },
+    {
+      "symbol": "unc-49",
+      "wbgene": "WB:WBGene00006784",
+      "transmitter": "GABA",
+      "ion": "anion",
+      "excluded": false,
+      "in_curated_bwm_set": true,
+      "kaletsky_muscle_expressed": true,
+      "kaletsky_muscle_enriched": false
+    },
+    {
+      "symbol": "unc-63",
+      "wbgene": "WB:WBGene00006797",
+      "transmitter": "acetylcholine",
+      "ion": "cation",
+      "excluded": false,
+      "in_curated_bwm_set": true,
+      "kaletsky_muscle_expressed": true,
+      "kaletsky_muscle_enriched": false
+    }
+  ]
+}
