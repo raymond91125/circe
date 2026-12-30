@@ -319,48 +319,46 @@ predictions are the same (identical E:I on the matched both-definite set), so th
 coverage is low and the headline male E:I is a coverage artifact, not a biological number. The gating
 limitation is the male receptor atlas, not the engine.**
 
-## Result 8 — body-wall muscle NMJ sign (Part D increment 1, #116)
+## Result 8 — muscle NMJ sign (Part D, #116)
 
 CeNGEN/Morillo profile neurons only, so every neuromuscular junction had an unmeasured postsynaptic
-cell and fell to `unpredicted` — **1,000 of the Cook-herm layer's 1,296 `unpredicted` synapses were
-NMJs onto body-wall muscle**, the single biggest coverage hole. Part D increment 1 supplies the
-missing substrate from a **curated** body-wall-muscle receptor set (the one non-neuronal receptor
-complement with a textbook ground truth: L-AChR `unc-38`/`unc-63`/`unc-29`/`lev-8` + N-AChR `acr-16`,
-ACh-cation; GABA-A `unc-49`, anion — `data/muscle-ionotropic-receptors`) and runs the *same* engine,
-writing a separate `fenyves_derived_synapse_sign_muscle` dataset. The neuron pass excludes muscle
-posts, so each NMJ gets exactly one substrate-appropriate prediction.
+cell and fell to `unpredicted` — the single biggest coverage hole Part C identified. Part D supplies
+the missing substrate from **curated** receptor sets for the muscle classes with a textbook ionotropic
+complement (`data/muscle-ionotropic-receptors`) and runs the *same* engine, writing a separate
+`fenyves_derived_synapse_sign_muscle` dataset (+ `_muscle_male` for the male connectome). The neuron
+pass excludes muscle posts, so each NMJ gets exactly one substrate-appropriate prediction.
 
-Result — the textbook reciprocal innervation falls straight out (all non-dauer NMJs):
+Result — the textbook signs of each muscle class fall straight out (all non-dauer NMJs):
 
 | | excitatory | inhibitory | complex | unpredicted |
 |---|---|---|---|---|
-| body-wall muscle NMJs (hermaphrodite) | 1,768 | 296 | 0 | 572 |
-| body-wall muscle NMJs (male) | 713 | 127 | 14 | 229 |
+| muscle NMJs (hermaphrodite) | 1,819 | 347 | 2 | 468 |
+| muscle NMJs (male) | 734 | 147 | 16 | 186 |
 
-- **Cholinergic motor neurons → excitatory, GABAergic → inhibitory**: on `cook_2019_hermaphrodite`,
-  the 1,000 former-`unpredicted` muscle NMJs become **739 excitatory / 145 inhibitory / 116
-  unpredicted** (DA/DB/VA/VB → excitatory, DD/VD → inhibitory, spot-checked).
-- **Zero complex, by construction**: body-wall muscle expresses no ACh-gated anion channel, so
-  cholinergic drive is cleanly excitatory.
-- **Glutamatergic → `unpredicted` (the 572)**: body-wall muscle carries no glutamate-gated channel
-  (`avr-15`/`glc-2` are pharyngeal), so glutamatergic NMJs are left unpredicted — deliberately
-  conservative, and it keeps the GluCl over-call (Result 2) out of the muscle layer. The `unpredicted`
-  remainder is glutamatergic BWM input + non-body-wall muscle (pharyngeal/vulval/enteric) with no
-  curated substrate yet.
+Three curated muscle classes, each reproducing its landmark biology:
 
-- **Male NMJs (the follow-on, now built)**: the same sex-neutral curated substrate applied to the
-  male connectome with male presynaptic NT signs **713 excitatory / 127 inhibitory / 229
-  unpredicted** — and, unlike the hermaphrodite, **14 `complex`**: male neurons that gain GABA
-  co-transmission (Wang 2024 male dimorphic calls) onto body-wall muscle match both an ACh-cation and
-  the `unc-49` GABA-anion receptor. This also relocated the male neuron layer's muscle NMJs out of its
-  `unpredicted` bucket (Result 7: 3,499 → 2,416), exactly as the hermaphrodite side did.
+- **Body-wall muscle** (L-AChR/N-AChR ACh-cation + `unc-49` GABA-anion): **cholinergic motor neurons
+  → excitatory, GABAergic → inhibitory** (DA/DB/VA/VB → excitatory, DD/VD → inhibitory, spot-checked).
+  No body-wall GluR, so glutamatergic NMJs stay `unpredicted` — conservative, keeping the Result-2
+  GluCl over-call out of the muscle layer.
+- **Pharyngeal muscle pm4/pm5** (`eat-2` nicotinic cation + `avr-15`/`glc-2` GluCl anion): reproduces
+  the classic pharyngeal control — **M3 (glutamatergic) → pm4/pm5 inhibitory** (GluCl; Dent 1997),
+  cholinergic (MC/M1/M2/M4) → excitatory (`eat-2`; McKay 2004), ACh+Glu co-transmitters (M5) →
+  complex. Only pm4/pm5 are curated (the characterized core); other pharyngeal cells stay `unpredicted`.
+- **Enteric/defecation muscle** (`exp-1`/`lgc-35` GABA-gated **cation**): the textbook **exception** —
+  **DVB (GABAergic) → enteric muscle excitatory** (Beg & Jorgensen 2003; Jobson 2015), spot-checked.
 
-This is the **self-validating** increment: unlike the neuron atlases there is no non-neuronal
-expression ground truth to calibrate a cutoff against, so increment 1 uses the curated (not
-atlas-derived) receptor set as the anchor. That curated set has since been **independently
-corroborated** against an atlas-derived BWM substrate (Kaletsky 2018: 6/6 receptors detected, 95.7%
-of NMJs identically signed — `analysis/partd_muscle_substrate_crosscheck/`). The remaining follow-on
-is the other muscle classes (pharyngeal/vulval/enteric; see
+Both sexes are signed from the same sex-neutral substrate; the male adds a few more `complex` NMJs
+(male neurons gaining GABA co-transmission onto body-wall muscle — Wang 2024 dimorphic — match both an
+ACh-cation and `unc-49`). Relocating the male muscle NMJs out of the male neuron layer dropped its
+`unpredicted` 3,499 → 2,416 (Result 7), exactly as the hermaphrodite side did.
+
+This is the **self-validating** layer: unlike the neuron atlases there is no non-neuronal expression
+ground truth to calibrate a cutoff against, so it uses curated (not atlas-derived) receptor sets as
+the anchor. The body-wall subset has been **independently corroborated** against an atlas-derived
+substrate (Kaletsky 2018: 6/6 receptors detected, 95.7% of NMJs identically signed —
+`analysis/partd_muscle_substrate_crosscheck/`). The remaining follow-on is the uncurated muscle
+(other pharyngeal cells, vulval/uterine, male-specific sex muscles; see
 `docs/proposals/part-d-end-organ-signaling.md`).
 
 ## Bottom line
@@ -383,12 +381,12 @@ is the other muscle classes (pharyngeal/vulval/enteric; see
 
 All increment-4 follow-ons are done (Results 5 and 6); the **male signed connectome**
 (`cook_2019_male` × male ionotropic receptor expression; issue #110) is built and characterized here
-(Result 7); and **Part D increment 1** adds the hermaphrodite **body-wall-muscle NMJ** layer (Result
-8, issue #116), closing Part C's biggest coverage hole with a curated muscle substrate. The curated
-BWM substrate has since been independently cross-checked against the Kaletsky 2018 atlas (6/6
-receptors corroborated, 95.7% of NMJs identically signed — `analysis/partd_muscle_substrate_crosscheck/`),
-and the **male** body-wall-muscle NMJ layer is now built too (Result 8). Its gating limitations are
-now downstream substrates, not the engine: a **denser male receptor atlas** (Morillo 2025 covers far
-fewer cells than CeNGEN — 94% of the male neuron-layer `unpredicted` is that coverage gap) and the
-**other muscle classes** (pharyngeal/vulval/enteric). See
+(Result 7); and **Part D** adds the **muscle NMJ** layer (Result 8, issue #116) in both sexes, closing
+Part C's biggest coverage hole with curated substrates for body-wall, pharyngeal (pm4/pm5), and
+enteric muscle. The body-wall subset has been independently cross-checked against the Kaletsky 2018
+atlas (6/6 receptors corroborated, 95.7% of NMJs identically signed —
+`analysis/partd_muscle_substrate_crosscheck/`). The gating limitations are now downstream substrates,
+not the engine: a **denser male receptor atlas** (Morillo 2025 covers far fewer cells than CeNGEN —
+94% of the male neuron-layer `unpredicted` is that coverage gap) and the **uncurated muscle** (other
+pharyngeal cells, vulval/uterine, male-specific sex muscles). See
 `docs/proposals/part-d-end-organ-signaling.md` for the Part D roadmap.
