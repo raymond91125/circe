@@ -153,7 +153,9 @@ def main() -> None:
         w.writerows(rows)
     classes = sorted({r["muscle_class"].strip() for r in curation})
     n_cells = len({c for c, _, _ in rows})
-    print(f"wrote {OUT.name}: {len(rows)} rows, {n_cells} muscle cells, classes: {', '.join(classes)}")
+    print(
+        f"wrote {OUT.name}: {len(rows)} rows, {n_cells} muscle cells, classes: {', '.join(classes)}"
+    )
 
 
 if __name__ == "__main__":
