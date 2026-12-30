@@ -96,6 +96,10 @@ def built():
         / "data"
         / "morillo-2025-male"
         / "morillo_male_ionotropic_receptor_expression.csv",
+        muscle_ionotropic_expression_path=REPO
+        / "data"
+        / "muscle-ionotropic-receptors"
+        / "muscle_ionotropic_receptor_expression.csv",
         morillo_genes_path=REPO / "data" / "morillo-2025-male" / "morillo_genes.csv",
         morillo_herm_expression_path=REPO
         / "data"
@@ -232,8 +236,11 @@ def test_predicted_chemical_sign(built) -> None:
     mints no connections, it writes `sign` + a `predicted_sign` evidence note on the hermaphrodite
     (non-dauer) chemical connections.
 
-    NOTE on the numbers: coverage here is far below Fenyves' ~73% and "complex" far above, because
-    (a) CeNGEN is neurons-only so NMJ/pharyngeal targets have no expression (-> unpredicted), and
+    NOTE on the numbers: this dataset covers synapses onto neurons + other non-muscle cells; NMJs
+    onto muscle are signed from the curated body-wall-muscle substrate (test below), so they are NOT
+    in this tally. Coverage here is still below Fenyves' ~73% and "complex" far above, because
+    (a) non-muscle non-neuron targets (glia, etc.) and threshold-4 neurons lacking a matched
+    receptor fall to unpredicted, and
     (b) current CeNGEN threshold-4 calls the anion channels (avr-14, lgc-47/38, unc-49) broadly, so
     many neurons co-express cation+anion receptors (-> complex). That divergence is a data
     coverage/vintage effect decomposed in the increment-4 validation (and the binary raw rule
@@ -281,17 +288,20 @@ def test_predicted_chemical_sign(built) -> None:
         for c in connectome.connections
         if strip(c.dataset) == "cook_2019_hermaphrodite" and outcome(c)
     )
+    # muscle NMJs now live in fenyves_derived_synapse_sign_muscle, so the ~1,000 cook herm NMJs
+    # that were "unpredicted" here (CeNGEN has no muscle) have moved out -> unpredicted 1296 -> 296.
+    # exc/inh/complex (purely neuron->neuron) are unchanged.
     assert dict(cook) == {
         "excitatory": 704,
         "inhibitory": 452,
         "complex": 1842,
-        "unpredicted": 1296,
+        "unpredicted": 296,
     }
     assert stats.predicted_synapse_signs == {
         "excitatory": 3299,
         "inhibitory": 2456,
         "complex": 8983,
-        "unpredicted": 3969,
+        "unpredicted": 1333,
     }
 
     # textbook spot-checks (cook_2019_hermaphrodite):
@@ -369,6 +379,75 @@ def test_predicted_chemical_sign_male(built) -> None:
         if strip(c.dataset) == "cook_2019_male" and str(c.connection_type) == "chemical"
     }
     assert sign[("RIS", "AVEL")] == "inhibitory"
+
+
+def test_predicted_chemical_sign_muscle(built) -> None:
+    """Part D increment 1 (#116): the SAME engine run on the hermaphrodite NMJs onto body-wall
+    muscle x a CURATED BWM ionotropic-receptor substrate (CeNGEN/Morillo are neurons-only). A
+    separate provenance-only dataset (`fenyves_derived_synapse_sign_muscle`); the neuron sign pass
+    excludes muscle posts, so each NMJ carries exactly one predicted-sign note.
+
+    The curated BWM receptors (L-AChR/N-AChR acetylcholine cation + unc-49 GABA anion, no BWM GluR)
+    make the engine reproduce the textbook reciprocal innervation: cholinergic motor neurons ->
+    excitatory, GABAergic -> inhibitory, glutamatergic -> unpredicted. These assertions lock the
+    deterministic build."""
+    connectome, stats = built
+    strip = lambda s: str(s).split("/")[-1]  # noqa: E731
+    DS = "fenyves_derived_synapse_sign_muscle"
+
+    # provenance-only dataset: present, hermaphrodite, owns NO connections
+    ds = {strip(d.id): d for d in connectome.datasets}
+    assert DS in ds
+    assert str(ds[DS].sex) == "hermaphrodite"
+    assert not [c for c in connectome.connections if strip(c.dataset) == DS]
+
+    cell_kind = {strip(c.id): str(c.cell_type) for c in connectome.cells}
+
+    def outcome(conn):
+        for e in conn.evidence:
+            if strip(e.dataset) == DS:
+                return str(e.value)
+        return None
+
+    # sign set iff excitatory/inhibitory; the muscle layer never yields complex (no BWM ACh-anion
+    # channel); every annotated post is a muscle cell; dauer/male never annotated here
+    annotated_ds = set()
+    for c in connectome.connections:
+        o = outcome(c)
+        if o is None:
+            continue
+        assert str(c.connection_type) == "chemical"
+        assert cell_kind.get(strip(c.post)) == "muscle"
+        assert o != "complex"
+        if o in ("excitatory", "inhibitory"):
+            assert str(c.sign) == o
+        else:
+            assert o == "unpredicted" and c.sign is None
+        annotated_ds.add(strip(c.dataset))
+    assert "cook_2019_male" not in annotated_ds  # male muscle is a follow-on
+    assert "yim_2024_dauer" not in annotated_ds
+    assert "cook_2019_hermaphrodite" in annotated_ds
+
+    # deterministic tally over all hermaphrodite (non-dauer) muscle NMJs: a clean excitatory
+    # majority (cholinergic motor drive), inhibitory from GABAergic, no complex.
+    tally = Counter(outcome(c) for c in connectome.connections if outcome(c))
+    assert dict(tally) == {
+        "excitatory": 1768,
+        "inhibitory": 296,
+        "unpredicted": 572,
+    }
+    assert stats.predicted_synapse_signs_muscle == dict(tally)
+
+    # textbook spot-checks (cook_2019_hermaphrodite NMJs onto body-wall muscle):
+    sign = {
+        (strip(c.pre), strip(c.post)): str(c.sign)
+        for c in connectome.connections
+        if strip(c.dataset) == "cook_2019_hermaphrodite" and str(c.connection_type) == "chemical"
+    }
+    # cholinergic motor neuron (DA/DB/VA/VB) -> body-wall muscle: excitatory (nAChR cation)
+    assert sign[("DA1", "BWM-DL06")] == "excitatory"
+    # GABAergic motor neuron (DD/VD) -> body-wall muscle: inhibitory (unc-49 anion)
+    assert sign[("DD1", "BWM-DL06")] == "inhibitory"
 
 
 def test_dauer_dataset(built) -> None:
@@ -503,6 +582,7 @@ def test_dataset_life_stage_backfill(built) -> None:
         "bhattacharya_2019_innexin",
         "fenyves_derived_synapse_sign",
         "fenyves_derived_synapse_sign_male",
+        "fenyves_derived_synapse_sign_muscle",
     }
     assert stage["white_1986_jsh"] == "L4" and stage["white_1986_n2u"] == "adult"
     assert stage["witvliet_2020_1"] == "L1" and stage["witvliet_2020_5"] == "L2"

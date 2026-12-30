@@ -174,6 +174,7 @@ class BuildStats:
     neurotransmitter_assignments: int = 0
     predicted_synapse_signs: dict[str, int] = field(default_factory=dict)
     predicted_synapse_signs_male: dict[str, int] = field(default_factory=dict)
+    predicted_synapse_signs_muscle: dict[str, int] = field(default_factory=dict)
 
 
 def _aggregate(records: list[ConnectionRecord], alias: dict[str, str]):
@@ -217,6 +218,12 @@ _FENYVES_SIGN_DATASET = "fenyves_derived_synapse_sign"
 #: ionotropic-receptor expression (Morillo 2025 mmc12, prevalence-matched cutoff -- CeNGEN is
 #: hermaphrodite-only). A separate provenance-only dataset so the two sexes' signs stay distinct.
 _FENYVES_SIGN_DATASET_MALE = "fenyves_derived_synapse_sign_male"
+#: The body-wall-muscle counterpart (Part D increment 1, #116): same derivation, hermaphrodite
+#: connectome x curated BWM ionotropic-receptor expression (CeNGEN/Morillo are neurons-only, so NMJs
+#: have no postsynaptic substrate and fall out as `unpredicted`). A separate provenance-only dataset
+#: because the substrate source differs (curated literature, not CeNGEN); the neuron sign pass
+#: excludes muscle posts so each NMJ gets exactly one substrate-appropriate prediction.
+_FENYVES_SIGN_DATASET_MUSCLE = "fenyves_derived_synapse_sign_muscle"
 #: Morillo et al. 2025 male snRNA-seq atlas. Ligands (mmc8, per-neuron) and receptors (mmc12,
 #: cluster-level) are separate layers, each one dataset per sex (resolutions kept distinct).
 _MORILLO_HERM_DATASET = "morillo_2025_hermaphrodite"
@@ -529,6 +536,7 @@ def assemble(
     ionotropic_receptor_genes_path: Path | None = None,
     ionotropic_receptor_expression_path: Path | None = None,
     morillo_male_ionotropic_expression_path: Path | None = None,
+    muscle_ionotropic_expression_path: Path | None = None,
     morillo_genes_path: Path | None = None,
     morillo_herm_expression_path: Path | None = None,
     morillo_male_expression_path: Path | None = None,
@@ -900,6 +908,7 @@ def assemble(
     # keep the Evidence so which-of-the-two is queryable. See docs/proposals and the data MANIFEST.
     predicted_sign_outcomes: dict[str, int] = {}
     predicted_sign_outcomes_male: dict[str, int] = {}
+    predicted_sign_outcomes_muscle: dict[str, int] = {}
     if ionotropic_receptor_genes_path and ionotropic_receptor_expression_path:
         from celegans_connectome_kg.ingest.synapse_sign import (
             SOURCE as SIGN_SOURCE,
@@ -914,6 +923,7 @@ def assemble(
         # Base presynaptic NT identity: the neuron-graph assignment (Cell.neurotransmitter, already
         # nt-curated). Per sex it is refined by Wang 2024's dimorphic calls for that sex below.
         base_nt: dict[str, str] = {c.name: str(c.neurotransmitter or "") for c in cells}
+        cell_kind: dict[str, str] = {c.name: str(c.cell_type) for c in cells}
         wang_nt = []
         if neurotransmitter_path:
             from celegans_connectome_kg.ingest.neurotransmitter import read_neurotransmitters
@@ -926,10 +936,14 @@ def assemble(
             dataset_id: str,
             dataset_name: str,
             dataset_description: str,
+            post_kinds: frozenset[str] = frozenset({"neuron", "muscle", "other"}),
         ) -> dict[str, int]:
             """Derive + record the predicted sign for one sex's chemical synapses. Sign is a
             property of the (pre, post) biology, so it is computed once per ordered pair and
-            applied to every eligible connection. Returns the outcome tally."""
+            applied to every eligible connection. ``post_kinds`` limits the pass to connections
+            whose postsynaptic ``cell_type`` is in the set, so the CeNGEN-derived neuron pass and
+            the curated-muscle pass partition the NMJs by substrate (each connection gets exactly
+            one predicted-sign dataset). Returns the outcome tally."""
             expressed_by_cell = read_receptor_expression(expression_path)
             nt_by_cell = dict(base_nt)
             for rec in wang_nt:
@@ -947,6 +961,8 @@ def assemble(
                     continue
                 pre = str(conn.pre).removeprefix(CELL_PREFIX)
                 post = str(conn.post).removeprefix(CELL_PREFIX)
+                if cell_kind.get(post, "other") not in post_kinds:
+                    continue
                 if (pre, post) not in sign_cache:
                     sign_cache[(pre, post)] = classify_sign(
                         decode_fast_transmitters(nt_by_cell.get(pre)),
@@ -990,11 +1006,15 @@ def assemble(
                 "matched to the ionotropic receptor genes post expresses (CeNGEN threshold 4) -- "
                 "cation-only receptors -> excitatory, anion-only -> inhibitory, mixed -> complex "
                 "(sign unset), none -> unpredicted (sign unset). Receptor cation/anion calls "
-                "reproduce the paper's S1 Table. Provenance only: this dataset mints no "
+                "reproduce the paper's S1 Table. Covers synapses onto neurons and other "
+                "non-muscle cells (CeNGEN's substrate); NMJs onto muscle are signed from the "
+                "curated body-wall-muscle substrate instead (fenyves_derived_synapse_sign_muscle). "
+                "Provenance only: this dataset mints no "
                 "connections; it records `sign` + a `predicted_sign` evidence note on the "
                 "chemical connections. Predictions, not measurements; adult expression applied "
                 "across stages; cation=excitatory/anion=inhibitory is the method's assumption."
             ),
+            frozenset({"neuron", "other"}),
         )
         # Male counterpart (#110): same engine, male connectome x male receptor expression. CeNGEN
         # is hermaphrodite-only, so the postsynaptic substrate is Morillo 2025 male snRNA (mmc12,
@@ -1021,6 +1041,37 @@ def assemble(
                     "Provenance only: mints no connections; records `sign` + a `predicted_sign` "
                     "evidence note on the male chemical connections."
                 ),
+            )
+        # Body-wall-muscle NMJ counterpart (Part D increment 1, #116): same engine, hermaphrodite
+        # NMJs x curated BWM ionotropic-receptor expression. CeNGEN/Morillo are neurons-only, so the
+        # postsynaptic substrate for NMJs is the curated body-wall-muscle receptor set (textbook
+        # L-AChR/N-AChR + unc-49). The hermaphrodite neuron pass above excludes muscle posts, so this
+        # pass owns them -- each NMJ gets exactly one predicted-sign dataset.
+        if muscle_ionotropic_expression_path:
+            predicted_sign_outcomes_muscle = _derive_signs(
+                _HERMAPHRODITE,
+                muscle_ionotropic_expression_path,
+                _FENYVES_SIGN_DATASET_MUSCLE,
+                "Predicted neuromuscular-junction sign, body-wall muscle (Fenyves 2020 derivation)",
+                (
+                    "Predicted excitatory/inhibitory polarity of the hermaphrodite NEUROMUSCULAR "
+                    "JUNCTIONS onto body-wall muscle, derived in-build by the Fenyves et al. 2020 "
+                    "method (PLoS Comput Biol 16:e1007974): for pre->post, the presynaptic fast "
+                    "transmitter (acetylcholine/glutamate/GABA; neuron-graph + Wang 2024 NT) is "
+                    "matched to the ionotropic receptor genes the muscle expresses -- cation-only "
+                    "-> excitatory, anion-only -> inhibitory, mixed -> complex (sign unset), none "
+                    "-> unpredicted (sign unset). CeNGEN/Morillo profile neurons only, so the "
+                    "postsynaptic substrate is a CURATED body-wall-muscle receptor set from primary "
+                    "literature (L-AChR unc-38/unc-63/unc-29/lev-8 + N-AChR acr-16, acetylcholine "
+                    "cation; GABA-A unc-49, anion), the one non-neuronal receptor complement with a "
+                    "textbook ground truth (see data/muscle-ionotropic-receptors). Reproduces the "
+                    "reciprocal NMJ innervation: cholinergic motor neurons -> excitatory, GABAergic "
+                    "-> inhibitory; glutamatergic -> unpredicted (no body-wall GluR, conservative). "
+                    "Body-wall muscle only (pharyngeal/vulval/enteric muscle and the male "
+                    "connectome are follow-ons). Provenance only: mints no connections; records "
+                    "`sign` + a `predicted_sign` evidence note on the hermaphrodite muscle NMJs."
+                ),
+                frozenset({"muscle"}),
             )
 
     # --- Neuropeptide NPP-GPCR pairs (optional): the 92 deorphanized pairs (mechanistic layer) ---
@@ -1359,5 +1410,6 @@ def assemble(
         neurotransmitter_assignments=len(neurotransmitter_assignments),
         predicted_synapse_signs=predicted_sign_outcomes,
         predicted_synapse_signs_male=predicted_sign_outcomes_male,
+        predicted_synapse_signs_muscle=predicted_sign_outcomes_muscle,
     )
     return connectome, stats
