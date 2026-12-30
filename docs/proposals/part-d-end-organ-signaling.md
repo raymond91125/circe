@@ -80,7 +80,14 @@ published adult/whole-tissue scope.
 > deliberately-omitted glutamate layer — the atlas detects glutamate-gated chlorides
 > (`avr-14`/`glc-2`/`glc-4`) at a permissive ≥1-CPM call, which would sign ~4 % of BWM NMJs
 > (18 glutamatergic pre-neurons) inhibitory; left `unpredicted` pending electrophysiological
-> adjudication (watch-list). Remaining follow-ons (male muscle, other muscle classes) stay open.
+> adjudication (watch-list).
+>
+> **Male muscle NMJ sign — DONE.** The same sex-neutral curated substrate applied to the male
+> connectome (new dataset `fenyves_derived_synapse_sign_muscle_male`): **713 excitatory / 127
+> inhibitory / 14 complex / 229 unpredicted**. The male neuron pass now excludes muscle posts too, so
+> the male neuron layer's `unpredicted` dropped 3,499 → 2,416 (Result 7), mirroring the hermaphrodite
+> relocation. The 14 `complex` are male GABA-co-transmission (Wang dimorphic) onto body-wall muscle —
+> a real male signal. Remaining follow-on: the other muscle classes (pharyngeal/vulval/enteric).
 
 ### Why (biological significance)
 

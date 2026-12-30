@@ -363,6 +363,10 @@ def build(
         click.echo(f"predicted chemical-synapse sign (male): {stats.predicted_synapse_signs_male}")
     if stats.predicted_synapse_signs_muscle:
         click.echo(f"predicted NMJ sign (body-wall muscle): {stats.predicted_synapse_signs_muscle}")
+    if stats.predicted_synapse_signs_muscle_male:
+        click.echo(
+            f"predicted NMJ sign (body-wall muscle, male): {stats.predicted_synapse_signs_muscle_male}"
+        )
     if stats.unknown_connection_cells:
         click.echo(
             f"note: {stats.unknown_connection_cells} connection endpoints not in the cell list"
