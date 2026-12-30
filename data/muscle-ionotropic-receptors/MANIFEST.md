@@ -59,9 +59,11 @@ self-validating result that anchors Part D.
 - **Body-wall muscle only** (95 cells, `BWM-{DL,DR,VL,VR}NN`). Pharyngeal (`pm*`), vulval/uterine
   (`vm*`), enteric/defecation, and sex-specific muscles have their own distinct receptor sets
   (`eat-2`, `avr-15`, `exp-1`, …) and are a follow-on; their NMJs stay `unpredicted`.
-- **Hermaphrodite** sign pass only. The curated BWM set is sex-neutral (BWM receptors are not known
-  to be dimorphic), so applying it to the male connectome's BWM NMJs is a one-call follow-on; the
-  male sign layer (`fenyves_derived_synapse_sign_male`) is left unchanged this increment.
+- **Both sexes.** The curated BWM set is sex-neutral (BWM receptors are not known to be dimorphic), so
+  the same file drives both the hermaphrodite muscle pass (`fenyves_derived_synapse_sign_muscle`) and
+  the male muscle pass (`fenyves_derived_synapse_sign_muscle_male`); only the presynaptic NT differs
+  per sex. The male pass yields a few `complex` NMJs where male neurons gain GABA co-transmission
+  (Wang 2024 dimorphic) onto body-wall muscle, matching both an ACh-cation and the `unc-49` anion.
 
 ## Files
 

@@ -263,18 +263,20 @@ expression (Morillo 2025 mmc12, prevalence-matched cutoff) with presynaptic NT r
 **male** dimorphic calls (`male_signed_connectome.py` → `male_results.json`). There is **no measured
 or published male signed connectome to validate against** (Fenyves/Szilágyi are hermaphrodite-only),
 so this characterizes the prediction and cross-checks it internally rather than validating it. Engine
-self-consistency holds: the recomputed label matches the stored sign on all **4,683/4,683** in-scope
-male chemical connections.
+self-consistency holds: the recomputed label matches the stored sign on all **3,600/3,600** in-scope
+male chemical connections. (NMJs onto body-wall muscle are excluded here and signed on the curated
+male muscle substrate — Result 8 — exactly as the hermaphrodite neuron pass excludes them; this pass
+is male neuron→neuron + other non-muscle targets.)
 
 | view (cook_2019_male) | exc | inh | complex | unknown | unpred | **E:I** | definite |
 |---|---|---|---|---|---|---|---|
-| raw | 229 | 255 | 700 | — | 3,499 | **0.90** | 10.3% |
-| receptor-ratio-resolved | 512 | 446 | — | 226 | 3,499 | **1.15** | 20.5% |
+| raw | 229 | 255 | 700 | — | 2,416 | **0.90** | 13.4% |
+| receptor-ratio-resolved | 512 | 446 | — | 226 | 2,416 | **1.15** | 26.6% |
 
-**Definite coverage is far lower than the hermaphrodite layer (20.5% resolved vs ≈65%), and that is a
-data-coverage limit, not biology.** Decomposing the 3,499 `unpredicted`: **3,357 (96%) are synapses
-onto a postsynaptic cell with *no* male receptor data at all** — the Morillo coverage gap (1,975 onto
-sex-shared neurons, 1,382 onto male-specific neurons; 401 distinct postsynaptic cells uncovered).
+**Definite coverage is far lower than the hermaphrodite layer (26.6% resolved vs ≈85%), and that is a
+data-coverage limit, not biology.** Decomposing the 2,416 `unpredicted`: **2,274 (94%) are synapses
+onto a postsynaptic cell with *no* male receptor data at all** — the Morillo coverage gap (1,017 onto
+sex-shared neurons, 1,257 onto male-specific neurons; 254 distinct postsynaptic cells uncovered).
 Only **142** are a genuine biological silence (post is measured but expresses no receptor for the
 presynaptic transmitter). Morillo's male atlas resolves receptor expression for far fewer cells than
 CeNGEN (167 vs 290), and many male-specific neurons are in merged/undecodable clusters — so most male
@@ -296,12 +298,12 @@ connections removes that confound, in two nested sets:
 
 | set (same connections, each sex's own substrate) | n | male E:I | herm E:I |
 |---|---|---|---|
-| scored in-scope in both sexes (raw) | 2,245 | 0.60 | 1.60 |
-| scored in both (receptor-ratio-resolved) | 2,245 | 1.02 | 3.51 |
+| scored in-scope in both sexes (raw) | 1,391 | 0.60 | 1.60 |
+| scored in both (receptor-ratio-resolved) | 1,391 | 1.02 | 3.51 |
 | **both make a definite raw call** | **90** | **1.37** | **1.37** |
 
-"Scored in both" still leaves the male sparser *on the very same connections* — **1,591 `unpredicted`
-vs the hermaphrodite's 955** over the identical 2,245 pairs — because Morillo lacks receptor data for
+"Scored in both" still leaves the male sparser *on the very same connections* — **737 `unpredicted`
+vs the hermaphrodite's 101** over the identical 1,391 pairs — because Morillo lacks receptor data for
 many postsynaptic cells CeNGEN covers, so that row is still coverage-confounded. The clean read is the
 **both-definite set: male E:I 1.37 = hermaphrodite E:I 1.37, identical** (52 excitatory / 38
 inhibitory each; 88.9% pairwise agreement with the 10 disagreements split symmetrically 5–5). So where
@@ -328,11 +330,12 @@ ACh-cation; GABA-A `unc-49`, anion — `data/muscle-ionotropic-receptors`) and r
 writing a separate `fenyves_derived_synapse_sign_muscle` dataset. The neuron pass excludes muscle
 posts, so each NMJ gets exactly one substrate-appropriate prediction.
 
-Result — the textbook reciprocal innervation falls straight out (all hermaphrodite non-dauer NMJs):
+Result — the textbook reciprocal innervation falls straight out (all non-dauer NMJs):
 
 | | excitatory | inhibitory | complex | unpredicted |
 |---|---|---|---|---|
-| body-wall muscle NMJs | 1,768 | 296 | 0 | 572 |
+| body-wall muscle NMJs (hermaphrodite) | 1,768 | 296 | 0 | 572 |
+| body-wall muscle NMJs (male) | 713 | 127 | 14 | 229 |
 
 - **Cholinergic motor neurons → excitatory, GABAergic → inhibitory**: on `cook_2019_hermaphrodite`,
   the 1,000 former-`unpredicted` muscle NMJs become **739 excitatory / 145 inhibitory / 116
@@ -345,11 +348,20 @@ Result — the textbook reciprocal innervation falls straight out (all hermaphro
   remainder is glutamatergic BWM input + non-body-wall muscle (pharyngeal/vulval/enteric) with no
   curated substrate yet.
 
+- **Male NMJs (the follow-on, now built)**: the same sex-neutral curated substrate applied to the
+  male connectome with male presynaptic NT signs **713 excitatory / 127 inhibitory / 229
+  unpredicted** — and, unlike the hermaphrodite, **14 `complex`**: male neurons that gain GABA
+  co-transmission (Wang 2024 male dimorphic calls) onto body-wall muscle match both an ACh-cation and
+  the `unc-49` GABA-anion receptor. This also relocated the male neuron layer's muscle NMJs out of its
+  `unpredicted` bucket (Result 7: 3,499 → 2,416), exactly as the hermaphrodite side did.
+
 This is the **self-validating** increment: unlike the neuron atlases there is no non-neuronal
 expression ground truth to calibrate a cutoff against, so increment 1 uses the curated (not
-atlas-derived) receptor set as the anchor. An atlas-derived BWM substrate (Kaletsky 2018 / the Sci
-Adv whole-body atlas), binarized and cross-validated against this set, plus the male connectome and
-the other muscle classes, are the follow-ons (see `docs/proposals/part-d-end-organ-signaling.md`).
+atlas-derived) receptor set as the anchor. That curated set has since been **independently
+corroborated** against an atlas-derived BWM substrate (Kaletsky 2018: 6/6 receptors detected, 95.7%
+of NMJs identically signed — `analysis/partd_muscle_substrate_crosscheck/`). The remaining follow-on
+is the other muscle classes (pharyngeal/vulval/enteric; see
+`docs/proposals/part-d-end-organ-signaling.md`).
 
 ## Bottom line
 
@@ -372,9 +384,11 @@ the other muscle classes, are the follow-ons (see `docs/proposals/part-d-end-org
 All increment-4 follow-ons are done (Results 5 and 6); the **male signed connectome**
 (`cook_2019_male` × male ionotropic receptor expression; issue #110) is built and characterized here
 (Result 7); and **Part D increment 1** adds the hermaphrodite **body-wall-muscle NMJ** layer (Result
-8, issue #116), closing Part C's biggest coverage hole with a curated muscle substrate. Its gating
-limitations are now downstream substrates, not the engine: a **denser male receptor atlas** (Morillo
-2025 covers far fewer cells than CeNGEN — 96% of the male `unpredicted` is that coverage gap), an
-**atlas-derived** BWM substrate to cross-validate the curated one, **male** muscle NMJs, and the
+8, issue #116), closing Part C's biggest coverage hole with a curated muscle substrate. The curated
+BWM substrate has since been independently cross-checked against the Kaletsky 2018 atlas (6/6
+receptors corroborated, 95.7% of NMJs identically signed — `analysis/partd_muscle_substrate_crosscheck/`),
+and the **male** body-wall-muscle NMJ layer is now built too (Result 8). Its gating limitations are
+now downstream substrates, not the engine: a **denser male receptor atlas** (Morillo 2025 covers far
+fewer cells than CeNGEN — 94% of the male neuron-layer `unpredicted` is that coverage gap) and the
 **other muscle classes** (pharyngeal/vulval/enteric). See
 `docs/proposals/part-d-end-organ-signaling.md` for the Part D roadmap.

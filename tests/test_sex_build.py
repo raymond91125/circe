@@ -328,7 +328,10 @@ def test_predicted_chemical_sign_male(built) -> None:
     This is a genuine prediction (no male signed connectome exists to validate against). The low
     definite coverage / high `unpredicted` is expected: Morillo male expression is sparser than
     CeNGEN and many male-specific neurons have no receptor call -- quantified in increment 3, not an
-    engine error. These assertions lock the deterministic build."""
+    engine error. Like the hermaphrodite neuron pass, this pass EXCLUDES muscle posts: male NMJs onto
+    body-wall muscle are signed from the curated BWM substrate (`fenyves_derived_synapse_sign_muscle_male`,
+    test below), so they no longer swell this dataset's `unpredicted` bucket. These assertions lock the
+    deterministic build."""
     connectome, stats = built
     strip = lambda s: str(s).split("/")[-1]  # noqa: E731
     DS = "fenyves_derived_synapse_sign_male"
@@ -360,13 +363,16 @@ def test_predicted_chemical_sign_male(built) -> None:
     annotated_ds = {strip(c.dataset) for c in connectome.connections if outcome(c)}
     assert annotated_ds == {"cook_2019_male"}
 
-    # deterministic outcome tally (Cook 2019 male; raw E:I ~= 0.9, far more unpredicted than herm)
+    # deterministic outcome tally (Cook 2019 male; raw E:I ~= 0.9, far more unpredicted than herm).
+    # exc/inh/complex are frozen vs increment 2; only `unpredicted` fell (3499 -> 2416) when the male
+    # body-wall-muscle NMJs moved to the curated male muscle substrate (they were all unpredicted here
+    # because Morillo profiles neurons only).
     tally = Counter(outcome(c) for c in connectome.connections if outcome(c))
     assert dict(tally) == {
         "excitatory": 229,
         "inhibitory": 255,
         "complex": 700,
-        "unpredicted": 3499,
+        "unpredicted": 2416,
     }
     assert stats.predicted_synapse_signs_male == dict(tally)
 
@@ -424,7 +430,7 @@ def test_predicted_chemical_sign_muscle(built) -> None:
         else:
             assert o == "unpredicted" and c.sign is None
         annotated_ds.add(strip(c.dataset))
-    assert "cook_2019_male" not in annotated_ds  # male muscle is a follow-on
+    assert "cook_2019_male" not in annotated_ds  # male muscle has its own dataset (test below)
     assert "yim_2024_dauer" not in annotated_ds
     assert "cook_2019_hermaphrodite" in annotated_ds
 
@@ -437,6 +443,63 @@ def test_predicted_chemical_sign_muscle(built) -> None:
         "unpredicted": 572,
     }
     assert stats.predicted_synapse_signs_muscle == dict(tally)
+
+
+def test_predicted_chemical_sign_muscle_male(built) -> None:
+    """Part D increment 1 follow-on (#116): the male body-wall-muscle NMJ counterpart. The SAME engine
+    and the SAME sex-neutral curated BWM substrate as the hermaphrodite muscle pass (BWM receptors are
+    not known to be dimorphic), applied to the male connectome's NMJs with male presynaptic NT. A
+    separate provenance-only dataset (`fenyves_derived_synapse_sign_muscle_male`); the male NEURON pass
+    excludes muscle posts, so each male NMJ carries exactly one predicted-sign note.
+
+    Unlike the hermaphrodite muscle layer, this one yields a few `complex` NMJs: male neurons that gain
+    GABA co-transmission (Wang 2024 male dimorphic calls) onto body-wall muscle match both an ACh-cation
+    and the unc-49 GABA-anion receptor. These assertions lock the deterministic build."""
+    connectome, stats = built
+    strip = lambda s: str(s).split("/")[-1]  # noqa: E731
+    DS = "fenyves_derived_synapse_sign_muscle_male"
+
+    # provenance-only dataset: present, male, owns NO connections
+    ds = {strip(d.id): d for d in connectome.datasets}
+    assert DS in ds
+    assert str(ds[DS].sex) == "male"
+    assert not [c for c in connectome.connections if strip(c.dataset) == DS]
+
+    cell_kind = {strip(c.id): str(c.cell_type) for c in connectome.cells}
+
+    def outcome(conn):
+        for e in conn.evidence:
+            if strip(e.dataset) == DS:
+                return str(e.value)
+        return None
+
+    # sign set iff excitatory/inhibitory; complex/unpredicted leave it unset; every annotated post is a
+    # muscle cell; hermaphrodite/dauer datasets are never annotated here.
+    annotated_ds = set()
+    for c in connectome.connections:
+        o = outcome(c)
+        if o is None:
+            continue
+        assert str(c.connection_type) == "chemical"
+        assert cell_kind.get(strip(c.post)) == "muscle"
+        if o in ("excitatory", "inhibitory"):
+            assert str(c.sign) == o
+        else:
+            assert o in ("complex", "unpredicted") and c.sign is None
+        annotated_ds.add(strip(c.dataset))
+    assert "cook_2019_hermaphrodite" not in annotated_ds
+    assert "yim_2024_dauer" not in annotated_ds
+    assert "cook_2019_male" in annotated_ds
+
+    # deterministic tally over all male (non-dauer) body-wall-muscle NMJs
+    tally = Counter(outcome(c) for c in connectome.connections if outcome(c))
+    assert dict(tally) == {
+        "excitatory": 713,
+        "inhibitory": 127,
+        "complex": 14,
+        "unpredicted": 229,
+    }
+    assert stats.predicted_synapse_signs_muscle_male == dict(tally)
 
     # textbook spot-checks (cook_2019_hermaphrodite NMJs onto body-wall muscle):
     sign = {
@@ -583,6 +646,7 @@ def test_dataset_life_stage_backfill(built) -> None:
         "fenyves_derived_synapse_sign",
         "fenyves_derived_synapse_sign_male",
         "fenyves_derived_synapse_sign_muscle",
+        "fenyves_derived_synapse_sign_muscle_male",
     }
     assert stage["white_1986_jsh"] == "L4" and stage["white_1986_n2u"] == "adult"
     assert stage["witvliet_2020_1"] == "L1" and stage["witvliet_2020_5"] == "L2"
@@ -826,7 +890,8 @@ def test_build_stats_partition(built) -> None:
     # cook_2019_male + morillo_2025_male (ligands) + morillo_2025_male_receptors
     # + morillo_2025_male_neuropeptide_lr (the derived male neuropeptide connectome)
     # + fenyves_derived_synapse_sign_male (the predicted male chemical-synapse sign, #110)
-    assert stats.datasets_by_sex["male"] == 5
+    # + fenyves_derived_synapse_sign_muscle_male (the male body-wall-muscle NMJ sign, #116)
+    assert stats.datasets_by_sex["male"] == 6
     assert stats.datasets_by_sex["hermaphrodite"] >= 15
     # most cells are shared; a substantial male-only and herm-only tail exist
     assert stats.cells_by_sex["hermaphrodite+male"] > 400
