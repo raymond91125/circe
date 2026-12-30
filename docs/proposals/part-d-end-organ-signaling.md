@@ -43,7 +43,7 @@ receptor inference already exists as a comparator):
 
 | Dataset | Stage / platform | Coverage | Fit |
 |---|---|---|---|
-| **Whole-body adult atlas** — *Whole-body gene expression atlas of an adult metazoan*, Sci Adv 2023, [`10.1126/sciadv.adg0506`](https://www.science.org/doi/10.1126/sciadv.adg0506) | **Adult** scRNA-seq | **159 cell types, all tissues** (intestine, hypodermis, body-wall + non-striated muscle, …) | **Primary.** Adult (matches Cook); **already infers body-wide ligand–receptor cell-cell communication** → both substrate *and* an independent comparator for D2. |
+| **Whole-body adult atlas** — *Whole-body gene expression atlas of an adult metazoan* (Ghaddar et al.), Sci Adv 2023, [`10.1126/sciadv.adg0506`](https://www.science.org/doi/10.1126/sciadv.adg0506) | **Young-adult hermaphrodite** scRNA-seq (N2) | **180 cell types** (175 adult-herm after removing L4/male/embryo), 19,657 genes, all tissues (intestine, hypodermis, body-wall + non-striated muscle, …) | **Primary.** Adult (matches Cook); **infers body-wide ligand–receptor cell-cell communication** (cell2cell / Tensor-cell2cell). Data: **GEO GSE226715** (processed single-cell **RDS** object), raw **PRJNA941276**; browser **wormseq.org**. See the D2 availability note for the processing caveats. |
 | **Kaletsky 4-tissue atlas** — PLoS Genet 2018, [`PMC6105014`](https://pmc.ncbi.nlm.nih.gov/articles/PMC6105014); 2019 aging extension adds coelomocytes | Adult, FACS tissue-sorted bulk | neuron / intestine / hypodermis / muscle (+coelomocyte) | **Cleanest to binarize** (bulk, few tissues, tissue-enriched gene calls). Best for D1 muscle substrate; coarse (no single-cell). |
 | **Cao 2017 sci-RNA-seq** — Science 2017, [atlas](https://atlas.gs.washington.edu/worm-rna) | **L2 larva**, sci-RNA-seq (~50k cells) | ~27 types incl. non-neuronal | Finer single cells but **larval** (stage mismatch vs adult Cook); reach cell types the others miss. |
 | **Aging cell atlas** — Meng Wang lab, Cell Reports 2023 ([`S2211-1247(23)00913-0`](https://www.cell.com/cell-reports/fulltext/S2211-1247(23)00913-0)); [`mengwanglab.org/atlas`](https://mengwanglab.org/atlas) | Adult + age series, snRNA-seq | ~211 cell groups, all tissues | Adds an **age axis**; snRNA caveat (cf. Morillo). Secondary / sensitivity substrate. |
@@ -179,9 +179,25 @@ wired exactly like the male-NP block.
 
 - **Substrate (the one real build task, as in D1):** a whole-body NPP + GPCR expression layer in the
   existing `cell,gene_symbol,wbgene` format. Non-neuronal cells from the **Sci Adv 2023 whole-body
-  adult atlas** (primary; 159 cell types — see prior-art table), binarized at a CeNGEN-calibrated
+  adult atlas** (primary; 180 cell types — see prior-art table), binarized at a CeNGEN-calibrated
   cutoff; **neurons keep CeNGEN threshold-4 unchanged**, so the neuron↔neuron sub-block stays
   byte-identical to Ripoll. Vendor it under `data/` with a MANIFEST, exactly as `kaletsky-2018-…` was.
+
+> **Data-availability check (verified 2026-12-30).** The atlas data *is* public, but not as a
+> ready-to-binarize table — two caveats that make D2a heavier than D1's tidy-CSV substrate:
+> - **Expression** is downloadable as a **processed single-cell RDS object** (GEO **GSE226715**, 3 N2
+>   young-adult replicates; raw reads **PRJNA941276**). There is **no per-cell-type matrix download**
+>   — `wormseq.org` is interactive browse-only. So D2a must load the RDS in R and compute per-cell-type
+>   pseudobulk / percent-expressing, then binarize. Feasible (standard Monocle3/Seurat), but it adds an
+>   R-side aggregation step and its own vintage note (young-adult herm, N2, scRNA — dropout caveat).
+> - **The external L-R comparator is browse-only.** The published cell2cell / Tensor-cell2cell CCI-LR
+>   network (all 180 cell types) is delivered through `wormseq.org`, **not** as a named downloadable
+>   table, and it uses the **authors' own curated C. elegans LR database — independent of Beets**
+>   (so it cross-validates the *idea* of an end-organ edge, not the exact NPP×GPCR pairs). External
+>   validation therefore means re-running cell2cell (authors' open tool) or a qualitative check against
+>   their validated predictions (e.g. motor-neuron→muscle `adm-2`/`cle-1`/`sup-17` → `pat-2`/`pat-3`),
+>   not a table diff. **The internal Ripoll-reproduction self-check (free, exact) stays the primary
+>   guard;** the external comparator is a weaker, qualitative secondary.
 - **Engine:** `derive_neuropeptide_edges`, unchanged.
 - **Ligand–receptor:** the 92 Beets 2023 pairs already in CIRCE (`npp_gpcr_pairs.csv`), unchanged.
 - **New datasets:** e.g. `circe_derived_neuropeptide_endorgan_lr` (NPP), later
@@ -201,8 +217,9 @@ wired exactly like the male-NP block.
 
 ### Suggested D2 sub-increments
 
-1. **D2a — whole-body NPP+GPCR substrate** (vendor Sci Adv atlas, binarize, MANIFEST) + the internal
-   validation that neurons reproduce Ripoll exactly. No new edges shipped yet — substrate + proof.
+1. **D2a — whole-body NPP+GPCR substrate** (load the GSE226715 RDS, aggregate per cell type, binarize,
+   vendor + MANIFEST) + the internal validation that neurons reproduce Ripoll exactly. No new edges
+   shipped yet — substrate + proof.
 2. **D2b — derive & ingest `circe_derived_neuropeptide_endorgan_lr`** (end-organ ⇄ neuron NPP edges),
    external-validate vs the Sci Adv L-R network, characterize in `analysis/`.
 3. **D2c — monoamine end-organ targets** (19 aminergic neurons → GPCR-expressing end organs), small.
