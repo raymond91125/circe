@@ -14,14 +14,16 @@ which is the actual void. The derivation engines already exist.
   inhibitory **sign** to the neuromuscular-junction (NMJ) chemical synapses Cook already carries,
   by adding a *muscle* ionotropic-receptor expression substrate and running the **existing**
   `synapse_sign.py` engine. *(PROPOSED — highest leverage, self-validating; see D1.)*
-- **D2 — Neuroendocrine end-organ ⇄ neuron connectome (extend the NPP×GPCR / monoamine layers):**
-  admit end organs as source **and** target nodes in the predicted neuropeptide and monoamine
-  signaling networks, using a whole-tissue expression atlas and the existing Beets 2023 ligand–
-  receptor map. Captures the dominant (secreted, non-synaptic) end-organ ↔ neuron axis — e.g.
-  intestinal insulin-like peptides → neuronal DAF-2. *(PROPOSED — see D2.)*
-- **D3 — Sensory / proprioceptive afferent (end organ→neuron), curated:** a small literature-curated
-  edge set for mechanosensory / stress feedback that is not expression-derivable (muscle stretch →
-  DVA via TRP-4; hypodermal/intestinal → neuron stress signaling). *(PROPOSED — see D3.)*
+- **D2 — Neuroendocrine end-organ ⇄ neuron connectome (reuse the NPP×GPCR engine, new substrate):**
+  derive end-organ ⇄ neuron **neuropeptide** edges by feeding the *existing* cell-agnostic
+  `derive_neuropeptide_edges` engine a whole-body expression substrate (end organs + neurons) × the
+  92 Beets 2023 pairs — the same move that already produced CIRCE's derived male NP connectome.
+  Captures the dominant (secreted, non-synaptic) FLP/NLP → GPCR axis; long-range only. *(SCOPED — see
+  D2. Note: the insulin→DAF-2 / TGF-β axes are RTK-mediated, outside NPP×GPCR → curated in D3.)*
+- **D3 — Curated non-GPCR & sensory afferent edges:** a small literature-curated edge set for
+  signaling that is not NPP×GPCR-derivable — the **RTK/TGF-β endocrine axes** (intestinal insulin-like
+  peptides → neuronal DAF-2; DAF-7 → DAF-1/DAF-4) and mechanosensory/stress feedback (muscle stretch →
+  DVA via TRP-4; hypodermal/intestinal → neuron stress). *(PROPOSED — see D3.)*
 
 **The single real gap is the substrate.** CeNGEN (Part C) and Morillo (male) are neuron-only, so the
 instant an end organ appears as a target the derivation goes dark (Part C already measured this:
@@ -125,29 +127,85 @@ cells, mostly muscle).
 
 ## D2 — Neuroendocrine end-organ ⇄ neuron connectome
 
-> **Status: PROPOSED.** The dominant end-organ ↔ neuron axis; extends existing predicted layers.
+> **Status: PROPOSED (scoped 2026-12-29).** The dominant end-organ ↔ neuron axis. Reuses the
+> **existing** neuropeptide derivation engine with a whole-body expression substrate.
 
 ### Why (biological significance)
 
 Most end-organ ↔ neuron signaling is **secreted, not wired**: the intestine is a major endocrine
-organ (≈40 insulin-like peptides, DAF-28 → neuronal DAF-2; stress/immunity/longevity signals), the
-hypodermis signals in molting and metabolism, and neurons signal back to all of them via neuropeptides
-and monoamines. None of this is a synapse, so it belongs in CIRCE's **predicted extrasynaptic** layers,
-not the connectome — and those layers are currently neuron-only.
+organ, the hypodermis signals in molting and metabolism, and neurons signal back to all of them via
+neuropeptides and monoamines. None of this is a synapse, so it belongs in CIRCE's **predicted
+extrasynaptic** layers, not the connectome — and those layers are currently **neuron-only** (the
+published Ripoll-Sánchez networks are 302×302 neurons; they structurally cannot carry an end organ).
 
-### Feasibility
+### The engine already exists, and is cell-agnostic (the key enabler)
 
-- **Node set:** add end organs as source/target nodes in the Ripoll-Sánchez-style NPP×GPCR network
-  and the monoamine network.
-- **Expression:** replace the neuron-only matrix with the Sci Adv whole-body atlas (primary) /
-  Kaletsky (comparator) for non-neuronal cells; neurons keep CeNGEN.
-- **Ligand–receptor:** Beets 2023 (unchanged); monoamine GPCRs from the existing monoamine layer.
-- **Comparator:** the Sci Adv atlas publishes its own body-wide cell-cell ligand–receptor inference —
-  a rare chance to validate CIRCE's derived edges against an independent published network (cf. how
-  Part C validated against Fenyves S1).
-- **Edge semantics:** these are diffusion-limited *potential* signaling edges with no spatial/synaptic
-  specificity — labeled a distinct modality exactly as the existing NP/monoamine layers are, never
-  merged with wired edges. The contactome (Part A) is the available anatomical gate for short-range cases.
+`derive_neuropeptide_edges` (`ingest/neuropeptide.py`) is the Ripoll long-range construction:
+`edge(s→t) for pair (NPP, GPCR) iff s expresses the NPP ligand and t expresses the cognate GPCR`,
+weight = number of such pairs, no anatomical gating. Its inputs are plain **gene→set-of-cells** maps
+— **nothing in it assumes a cell is a neuron.** Two facts make this load-bearing for D2:
+
+1. It reproduces Ripoll's published **53,558-edge** hermaphrodite long-range network **exactly** from
+   CIRCE's own Ripoll expression (per-edge weights identical) — a built-in self-check.
+2. It is **already applied to a non-CeNGEN substrate**: `morillo_2025_male_neuropeptide_lr` is the
+   first-ever *male* NP connectome, derived in-build from the Morillo male atlas × the 92 Beets pairs,
+   with **no vendored matrix** (`assemble.py` ~L1350).
+
+So D2's neuropeptide half is the **same move as the male connectome** — feed the engine a *different
+expression substrate* (now whole-body, neurons + end organs) → get a new derived network that
+includes end-organ ⇄ neuron edges. No new derivation code; a new substrate + a new derived dataset
+wired exactly like the male-NP block.
+
+### Three honest scope corrections (vs the original sketch)
+
+- **Long-range only.** The engine *is* the expression-only (long-range) model. Ripoll's **short/mid**
+  range models add the authors' spatial diffusion/anatomical constraint, which CIRCE does not have, so
+  end-organ edges can only be derived at the long-range (unconstrained diffusion upper-bound) level.
+  A contactome-gated (Part A) short-range variant is a possible stretch goal, not the baseline.
+- **The insulin → DAF-2 axis is _out_ of this engine.** DAF-2 is a receptor **tyrosine kinase**, not a
+  GPCR; the Beets map is peptide→GPCR only, and `npp_gpcr_pairs.csv` has **zero** `ins-*`/`daf-28`
+  rows (checked). The intestinal insulin-like-peptide endocrine axis therefore is **not** NPP×GPCR-
+  derivable — it needs a small **curated RTK/TGF-β ligand–receptor set** (insulin→DAF-2, DAF-7→DAF-1/
+  DAF-4), which belongs with **D3**'s curated edges, not here. What D2 *does* derive: FLP/NLP
+  peptide → GPCR edges wherever an end organ expresses an FLP/NLP ligand or a cognate GPCR.
+- **Monoamine half is asymmetric and lower-priority.** Monoamine *production* is essentially
+  neuron-restricted (the 19 canonical aminergic neurons); end organs are overwhelmingly *targets*
+  (GPCR-expressing), not sources. And CIRCE has **no** monoamine production-derivation engine — only
+  `mechanistic/reconstruct.py`, which *validates* the construction by recovering the 19 producers.
+  So the monoamine increment reduces to "the 19 aminergic neurons → end organs expressing a monoamine
+  GPCR" (end-organ-as-target only), reusing the 14 Bentley pairs. Defer behind the NP increment.
+
+### Feasibility / plan
+
+- **Substrate (the one real build task, as in D1):** a whole-body NPP + GPCR expression layer in the
+  existing `cell,gene_symbol,wbgene` format. Non-neuronal cells from the **Sci Adv 2023 whole-body
+  adult atlas** (primary; 159 cell types — see prior-art table), binarized at a CeNGEN-calibrated
+  cutoff; **neurons keep CeNGEN threshold-4 unchanged**, so the neuron↔neuron sub-block stays
+  byte-identical to Ripoll. Vendor it under `data/` with a MANIFEST, exactly as `kaletsky-2018-…` was.
+- **Engine:** `derive_neuropeptide_edges`, unchanged.
+- **Ligand–receptor:** the 92 Beets 2023 pairs already in CIRCE (`npp_gpcr_pairs.csv`), unchanged.
+- **New datasets:** e.g. `circe_derived_neuropeptide_endorgan_lr` (NPP), later
+  `circe_derived_monoamine_endorgan` (monoamine targets) — `neuropeptidergic`/`monoaminergic`
+  connection types already exist; **schema impact nil**. End organs are already `Cell`s with
+  `cell_type ∈ {muscle, other}`, WBbt-grounded.
+- **Two-tier validation:**
+  - *Internal (free):* the neuron↔neuron sub-block of the whole-body derivation **must reproduce
+    Ripoll's 53,558-edge long-range network exactly** — proves merging the non-neuronal substrate did
+    not perturb the neuron rows (same standard the male/herm self-check meets).
+  - *External:* compare the new end-organ edges against the Sci Adv atlas's **own published body-wide
+    ligand–receptor cell–cell communication inference** — an independent network comparator (cf. Part
+    C vs Fenyves S1).
+- **Edge semantics:** diffusion-limited *potential* edges, no spatial/synaptic specificity — a
+  distinct modality, its own dataset, never merged with wired edges (exactly as the existing NP/
+  monoamine layers).
+
+### Suggested D2 sub-increments
+
+1. **D2a — whole-body NPP+GPCR substrate** (vendor Sci Adv atlas, binarize, MANIFEST) + the internal
+   validation that neurons reproduce Ripoll exactly. No new edges shipped yet — substrate + proof.
+2. **D2b — derive & ingest `circe_derived_neuropeptide_endorgan_lr`** (end-organ ⇄ neuron NPP edges),
+   external-validate vs the Sci Adv L-R network, characterize in `analysis/`.
+3. **D2c — monoamine end-organ targets** (19 aminergic neurons → GPCR-expressing end organs), small.
 
 ---
 
@@ -157,11 +215,19 @@ not the connectome — and those layers are currently neuron-only.
 
 ### Why / Feasibility
 
-A handful of well-established feedback edges are mechanistic rather than expression-predictable:
-muscle **stretch → DVA** via TRP-4 (proprioception); stretch-activated signaling to motor neurons;
-hypodermal / intestinal **stress → neuron** signaling. These are best entered as a small, WBbt-grounded,
-literature-curated edge set with explicit citations (the `external-term-lookup` skill grounds the organ
-terms), not a derived layer. Lowest priority; include for completeness of "to **and** from neurons."
+Two kinds of edge are mechanistic rather than NPP×GPCR-derivable, so they are curated, not derived:
+
+- **RTK / TGF-β endocrine axes** (moved here from D2): intestinal insulin-like peptides (`ins-*`,
+  `daf-28`) → neuronal **DAF-2** (a receptor tyrosine kinase, not a GPCR), and `daf-7` → DAF-1/DAF-4.
+  These dominate the intestine→neuron longevity/dauer/metabolism signaling but are invisible to the
+  Beets peptide–GPCR map (`npp_gpcr_pairs.csv` has zero `ins-*`/`daf-28` rows). A small curated
+  ligand–receptor set with explicit citations, grounded like the muscle receptor curation.
+- **Sensory / proprioceptive feedback:** muscle **stretch → DVA** via TRP-4; stretch-activated
+  signaling to motor neurons; hypodermal / intestinal **stress → neuron** signaling.
+
+Both are entered as a small, WBbt-grounded, literature-curated edge set with explicit citations (the
+`external-term-lookup` skill grounds the organ terms). Lowest priority; include for completeness of
+"to **and** from neurons."
 
 ---
 
@@ -170,7 +236,9 @@ terms), not a derived layer. Lowest priority; include for completeness of "to **
 - **No non-neuronal ground truth for threshold calibration.** CeNGEN gave Part C / Morillo a labeled
   set to calibrate the binarization cutoff; intestine/hypodermis have no equivalent. D1's curated
   muscle-receptor truth is the one place calibration *can* be validated — calibrate there, then carry
-  the method (with stated uncertainty) to D2.
+  the method (with stated uncertainty) to D2. **D2's built-in guard:** neurons keep CeNGEN unchanged,
+  so the derived neuron↔neuron sub-block must reproduce Ripoll's published long-range network exactly;
+  any drift there flags a substrate-merge bug before any end-organ edge is trusted.
 - **Substrate choice is pivotal** (Sci Adv single-cell adult vs Kaletsky bulk adult vs Cao larval) —
   state the choice, run the headline under at least one alternative substrate, and report if it flips.
 - **Humoral edges ≠ wired edges** — distinct modality, distinct dataset, never conflated.
@@ -186,10 +254,13 @@ as `Cell`s in the Cook datasets already; grounding is confirm-not-create via `ex
 
 ## Suggested increment order
 
-1. **D1** — muscle NMJ sign (reuses Part C; self-validating against curated muscle receptors).
-2. **D2** — neuroendocrine end-organ ⇄ neuron (reuses NP/monoamine layers + Beets 2023; validate vs
-   the Sci Adv published L-R network).
-3. **D3** — curated proprioceptive/stress afferents.
+1. **D1** — muscle NMJ sign (reuses Part C; self-validating against curated muscle receptors). **DONE**
+   (body-wall + pharyngeal + enteric, both sexes; #118/#119/#120/#121).
+2. **D2** — neuroendocrine end-organ ⇄ neuron NPP edges (reuses `derive_neuropeptide_edges` + Beets
+   2023; new whole-body substrate; internal self-check vs Ripoll + external vs the Sci Adv L-R
+   network). Sub-increments **D2a** substrate+self-check → **D2b** derive/ingest/validate NP edges →
+   **D2c** monoamine end-organ targets.
+3. **D3** — curated non-GPCR endocrine (insulin→DAF-2, DAF-7→DAF-1/4) + proprioceptive/stress afferents.
 
 Related: [[partc-predicted-sign-derivation]], [[cengen-expression-ingest]], the contactome layer
 (Part A, the anatomical gate), and the Ripoll-Sánchez neuropeptide / monoamine layers.
