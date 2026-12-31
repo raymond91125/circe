@@ -65,6 +65,10 @@ classes:
         range: MonoamineReceptorPair
         multivalued: true
         inlined_as_list: true
+      growth_factor_receptor_pairs:
+        range: GrowthFactorReceptorPair
+        multivalued: true
+        inlined_as_list: true
 
   Cell:
     description: >-
@@ -241,6 +245,38 @@ classes:
       receptor:
         required: true
 
+  GrowthFactorReceptorPair:
+    description: >-
+      A curated, literature-grounded ligand → receptor pair of a non-GPCR growth-factor signalling
+      axis (Part D D3): the insulin/IGF (IIS) pathway, in which the insulin-like peptides act on the
+      receptor tyrosine kinase DAF-2, and the two TGF-beta pathways — DAF-7 (dauer) and DBL-1 (BMP /
+      Sma-Mab) — in which a TGF-beta ligand acts on a heterotetrameric type-I + type-II
+      serine/threonine-kinase receptor. These receptors are **not** GPCRs, so these axes are invisible
+      to the Beets neuropeptide-GPCR map and are curated rather than derived. ``pathway`` names the
+      axis (``IIS`` / ``TGF-beta-dauer`` / ``TGF-beta-bmp``), ``receptor_kind`` the receptor class
+      (``RTK`` / ``type_I_receptor`` / ``type_II_receptor``), and ``ligand_role`` whether an
+      insulin-like peptide is an agonist or antagonist of DAF-2 (TGF-beta ligands are plain
+      ``ligand``). ``ligand`` / ``receptor`` are gene symbols; ``ligand_gene`` / ``receptor_gene`` are
+      their WBGene-resolved links to the ``Gene`` class (the stable join key). ``citation`` is the
+      primary reference.
+    slots:
+      - id
+      - ligand
+      - receptor
+      - ligand_gene
+      - receptor_gene
+      - pathway
+      - receptor_kind
+      - ligand_role
+      - citation
+    slot_usage:
+      ligand:
+        required: true
+      receptor:
+        required: true
+      pathway:
+        required: true
+
 # ---------------------------------------------------------------------------
 # Slots
 # ---------------------------------------------------------------------------
@@ -402,7 +438,23 @@ slots:
   monoamine_name:
     description: The full monoamine name (serotonin / dopamine / octopamine / tyramine).
   receptor:
-    description: The monoamine GPCR receptor gene symbol (lowercase, e.g. "ser-1", "dop-2").
+    description: >-
+      A receptor gene symbol (lowercase). For a monoamine pair, the GPCR (e.g. "ser-1", "dop-2"); for
+      a growth-factor pair, the RTK or TGF-beta receptor (e.g. "daf-2", "daf-1", "sma-6").
+  pathway:
+    description: >-
+      The signalling axis of a growth-factor ligand-receptor pair: "IIS" (insulin/IGF),
+      "TGF-beta-dauer" (DAF-7), or "TGF-beta-bmp" (DBL-1 / Sma-Mab).
+  receptor_kind:
+    description: >-
+      The receptor class of a growth-factor pair: "RTK" (receptor tyrosine kinase, DAF-2), or the
+      TGF-beta "type_I_receptor" / "type_II_receptor" serine/threonine kinase.
+  ligand_role:
+    description: >-
+      Whether an insulin-like peptide is an "agonist" or "antagonist" of DAF-2; TGF-beta ligands are
+      a plain "ligand".
+  citation:
+    description: Primary literature reference(s) grounding a curated pair or edge.
 
 # ---------------------------------------------------------------------------
 # Enums
@@ -436,6 +488,18 @@ enums:
           acting on a receptor-expressing target), the aminergic companion to the neuropeptidergic
           network (Ripoll-Sanchez et al. 2023, receptor pairs from Bentley et al. 2016). Not an
           observed synapse.
+      neuroendocrine:
+        description: >-
+          Curated non-GPCR growth-factor / endocrine signalling edge (Part D D3): an insulin/IGF
+          (ILP → DAF-2 RTK) or TGF-beta (DAF-7 or DBL-1 → type-I/II serine-threonine-kinase receptor)
+          signal between an end organ and a neuron, or between neurons. Literature-curated (not
+          derived from co-expression, and invisible to the Beets peptide-GPCR map). Not a synapse.
+      mechanosensory:
+        description: >-
+          Curated mechanosensory / proprioceptive edge (Part D D3): a non-synaptic signal in which a
+          neuron senses the mechanical state of an end organ (e.g. body-wall-muscle stretch sensed by
+          the DVA stretch-receptor neuron through the TRP-4 channel). Literature-curated. Not a
+          synapse.
       adjacency:
         description: >-
           Observed physical membrane contact (apposition) between two neurons — the "contactome"
@@ -468,6 +532,11 @@ enums:
           presynaptic transmitter and postsynaptic ionotropic receptor expression (Fenyves 2020
           method). The ``value`` records the outcome (excitatory / inhibitory / complex /
           unpredicted); ``complex`` and ``unpredicted`` leave ``Connection.sign`` unset.
+      literature_curated:
+        description: >-
+          A hand-curated edge grounded in a primary publication (Part D D3 growth-factor /
+          mechanosensory edges). The ``value`` records the mediating pathway, ligand→receptor, and
+          citation.
 
   Sex:
     description: The biological sex of a C. elegans specimen.
@@ -516,6 +585,18 @@ enums:
         description: >-
           Monoamine GPCR receptor gene (the metabotropic receptor for a monoamine — serotonin,
           dopamine, octopamine, or tyramine; the receptor side of a monoamine-receptor pair).
+      growth_factor_ligand:
+        description: >-
+          Non-GPCR growth-factor ligand gene (Part D D3): an insulin-like peptide (IIS) or a
+          TGF-beta ligand (DAF-7, DBL-1).
+      growth_factor_receptor:
+        description: >-
+          Non-GPCR growth-factor receptor gene (Part D D3): the DAF-2 receptor tyrosine kinase or a
+          TGF-beta type-I/II serine-threonine kinase receptor (DAF-1, DAF-4, SMA-6).
+      mechanoreceptor:
+        description: >-
+          Mechanotransduction / mechanosensory receptor gene (Part D D3), e.g. the TRP-4 channel of
+          the DVA stretch-receptor neuron.
 
   ExpressionConfidence:
     description: >-

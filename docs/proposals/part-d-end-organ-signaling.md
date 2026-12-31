@@ -248,7 +248,17 @@ wired exactly like the male-NP block.
 
 ## D3 — Sensory / proprioceptive afferent (end organ→neuron), curated
 
-> **Status: PROPOSED.** Small curated set; not expression-derivable.
+> **Status: IMPLEMENTED (2026-12-30).** Curated non-GPCR growth-factor (IIS + TGF-β) and
+> mechanosensory edges, grounded in primary literature (`data/curated-growth-factor-tgfb/`,
+> `ingest/growth_factor.py`). Schema additions: `GrowthFactorReceptorPair` entity + `pathway`/
+> `receptor_kind`/`ligand_role`/`citation` slots; `neuroendocrine` + `mechanosensory` connection
+> types; `literature_curated` evidence type; `growth_factor_ligand`/`_receptor`/`mechanoreceptor`
+> gene categories. Ships **16 ligand→receptor pairs** (IIS: 11 ILPs→DAF-2 agonist/antagonist; TGF-β:
+> DAF-7→DAF-1/DAF-4, DBL-1→SMA-6/DAF-4) and **91 curated edges** across two datasets —
+> `curated_rtk_tgfb` (90 `neuroendocrine`) + `curated_mechanosensory` (1): ASI→ASJ (INS-6),
+> ASI→RIM/RIC (DAF-7), 39 VNC motor neurons→hyp7 (DBL-1 body size) + →intestine (immunity), and
+> body-wall-muscle→DVA (TRP-4). Two end-organ cells minted (hyp7 WBbt:0005734, body_wall_muscle
+> WBbt:0005813). Concrete cell-level, classic-paper curation. Writeup: `analysis/partd_growth_factor_tgfb/`.
 
 ### Why / Feasibility
 

@@ -1,5 +1,6 @@
 """Tests for the sex-aware assemble — Cook 2019 male + hermaphrodite merged [M5]."""
 
+import re
 from collections import Counter
 from pathlib import Path
 
@@ -137,6 +138,12 @@ def built():
         / "data"
         / "ghaddar-2023-whole-body"
         / "npp_gpcr_celltype_expression.csv",
+        growth_factor_genes_path=REPO / "data" / "curated-growth-factor-tgfb" / "genes.csv",
+        growth_factor_pairs_path=REPO
+        / "data"
+        / "curated-growth-factor-tgfb"
+        / "ligand_receptor_pairs.csv",
+        growth_factor_edges_path=REPO / "data" / "curated-growth-factor-tgfb" / "edges.csv",
     )
     return connectome, stats
 
@@ -312,6 +319,56 @@ def test_endorgan_monoamine_targets(built) -> None:
         if strip(g.dataset) == "ghaddar_2023_endorgan_monoamine_expression"
     }
     assert ge == {("GLR", "WB:WBGene00001053"), ("egg_laying_apparatus", "WB:WBGene00004778")}
+
+
+def test_growth_factor_tgfb_curated(built) -> None:
+    """Part D D3: curated non-GPCR growth-factor (IIS + TGF-beta) + mechanosensory edges. The receptors
+    are RTK / TGF-beta ser-thr kinases / a mechanochannel — invisible to the Beets GPCR map, so
+    curated from primary literature, not derived."""
+    connectome, _ = built
+    strip = lambda s: str(s).split("/")[-1]  # noqa: E731
+
+    # curated ligand->receptor pairs as KG entities, with WBGene-resolved join keys
+    pairs = connectome.growth_factor_receptor_pairs
+    assert len(pairs) == 16
+    assert Counter(p.pathway for p in pairs) == {
+        "IIS": 12,
+        "TGF-beta-dauer": 2,
+        "TGF-beta-bmp": 2,
+    }
+    assert all(p.ligand_gene and p.receptor_gene for p in pairs)  # grounded
+    assert all(str(p.receptor) == "daf-2" for p in pairs if p.pathway == "IIS")
+    roles = {p.ligand: p.ligand_role for p in pairs if p.pathway == "IIS"}
+    assert roles["ins-6"] == "agonist" and roles["ins-1"] == "antagonist"
+
+    # the two end-organ tissue nodes these edges reach are minted + WBbt-grounded
+    cells = {strip(c.id): c for c in connectome.cells}
+    assert str(cells["hyp7"].anatomy) == "WBbt:0005734"
+    assert str(cells["body_wall_muscle"].anatomy) == "WBbt:0005813"
+
+    ne = [c for c in connectome.connections if str(c.connection_type) == "neuroendocrine"]
+    me = [c for c in connectome.connections if str(c.connection_type) == "mechanosensory"]
+    assert len(ne) == 90 and len(me) == 1
+    assert all(strip(c.dataset) == "curated_rtk_tgfb" for c in ne)
+    assert all(strip(c.dataset) == "curated_mechanosensory" for c in me)
+    # every edge cites a primary reference
+    assert all(
+        c.evidence and str(c.evidence[0].evidence_type) == "literature_curated" for c in ne + me
+    )
+
+    edges = {(strip(c.pre), strip(c.post)) for c in ne}
+    assert ("ASIL", "ASJL") in edges  # IIS INS-6 relay (Cornils 2011)
+    assert ("ASIR", "RIML") in edges  # DAF-7 dauer/growth (Greer 2008)
+    # DBL-1/BMP from all 39 ventral-cord motor neurons -> hyp7 (body size) and -> intestine (immunity)
+    vnc = {n for n in cells if re.match(r"^(DA|DB|VA|VB)\d+$", n)}
+    assert len(vnc) == 39
+    assert all((v, "hyp7") in edges and (v, "int") in edges for v in vnc)
+    # the single proprioceptive edge: body-wall muscle -> DVA via TRP-4 (Li 2006)
+    assert (strip(me[0].pre), strip(me[0].post)) == ("body_wall_muscle", "DVA")
+
+    # the receptor/ligand genes are added as grounded Gene nodes
+    syms = {g.symbol for g in connectome.genes}
+    assert {"daf-2", "daf-7", "dbl-1", "sma-6", "trp-4", "ins-6"} <= syms
 
 
 def test_neuropeptide_in_viz_kg_connections(built) -> None:
@@ -968,6 +1025,9 @@ def test_gene_expression_ingest(built) -> None:
         "neuropeptide",
         "neuropeptide_receptor",
         "monoamine_receptor",
+        "growth_factor_ligand",
+        "growth_factor_receptor",
+        "mechanoreceptor",
     }
     # Cook 2020 SI6 contribution is unchanged (309 records) by the added innexin datasets
     cook = [

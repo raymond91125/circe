@@ -38,6 +38,8 @@ def test_connection_type_enum(view: SchemaView) -> None:
         "neuropeptidergic",
         "monoaminergic",
         "adjacency",
+        "neuroendocrine",
+        "mechanosensory",
     }
 
 

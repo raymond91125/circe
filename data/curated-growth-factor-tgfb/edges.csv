@@ -1,0 +1,92 @@
+source,target,connection_type,pathway,ligand,receptor,mechanism,citation
+ASIL,ASJL,neuroendocrine,IIS,ins-6,daf-2,INS-6 insulin relay from ASI to ASJ in the dauer/recovery decision,Cornils 2011 Development 138:1183
+ASIL,ASJR,neuroendocrine,IIS,ins-6,daf-2,INS-6 insulin relay from ASI to ASJ in the dauer/recovery decision,Cornils 2011 Development 138:1183
+ASIR,ASJL,neuroendocrine,IIS,ins-6,daf-2,INS-6 insulin relay from ASI to ASJ in the dauer/recovery decision,Cornils 2011 Development 138:1183
+ASIR,ASJR,neuroendocrine,IIS,ins-6,daf-2,INS-6 insulin relay from ASI to ASJ in the dauer/recovery decision,Cornils 2011 Development 138:1183
+ASIL,RIML,neuroendocrine,TGF-beta-dauer,daf-7,daf-1,"DAF-7/TGF-beta from ASI acts via DAF-1/DAF-4 in RIM and RIC (growth, feeding, fat, dauer)",Ren 1996 Science 274:1389; Greer 2008 Curr Biol 18:1098
+ASIR,RIML,neuroendocrine,TGF-beta-dauer,daf-7,daf-1,"DAF-7/TGF-beta from ASI acts via DAF-1/DAF-4 in RIM and RIC (growth, feeding, fat, dauer)",Ren 1996 Science 274:1389; Greer 2008 Curr Biol 18:1098
+ASIL,RIMR,neuroendocrine,TGF-beta-dauer,daf-7,daf-1,"DAF-7/TGF-beta from ASI acts via DAF-1/DAF-4 in RIM and RIC (growth, feeding, fat, dauer)",Ren 1996 Science 274:1389; Greer 2008 Curr Biol 18:1098
+ASIR,RIMR,neuroendocrine,TGF-beta-dauer,daf-7,daf-1,"DAF-7/TGF-beta from ASI acts via DAF-1/DAF-4 in RIM and RIC (growth, feeding, fat, dauer)",Ren 1996 Science 274:1389; Greer 2008 Curr Biol 18:1098
+ASIL,RICL,neuroendocrine,TGF-beta-dauer,daf-7,daf-1,"DAF-7/TGF-beta from ASI acts via DAF-1/DAF-4 in RIM and RIC (growth, feeding, fat, dauer)",Ren 1996 Science 274:1389; Greer 2008 Curr Biol 18:1098
+ASIR,RICL,neuroendocrine,TGF-beta-dauer,daf-7,daf-1,"DAF-7/TGF-beta from ASI acts via DAF-1/DAF-4 in RIM and RIC (growth, feeding, fat, dauer)",Ren 1996 Science 274:1389; Greer 2008 Curr Biol 18:1098
+ASIL,RICR,neuroendocrine,TGF-beta-dauer,daf-7,daf-1,"DAF-7/TGF-beta from ASI acts via DAF-1/DAF-4 in RIM and RIC (growth, feeding, fat, dauer)",Ren 1996 Science 274:1389; Greer 2008 Curr Biol 18:1098
+ASIR,RICR,neuroendocrine,TGF-beta-dauer,daf-7,daf-1,"DAF-7/TGF-beta from ASI acts via DAF-1/DAF-4 in RIM and RIC (growth, feeding, fat, dauer)",Ren 1996 Science 274:1389; Greer 2008 Curr Biol 18:1098
+DA1,hyp7,neuroendocrine,TGF-beta-bmp,dbl-1,sma-6,DBL-1/BMP from ventral-cord motor neurons controls body size via SMA-6/DAF-4 in the hyp7 hypodermis,Suzuki 1999 Development 126:241; Wang 2002 Development 129:4989
+DA2,hyp7,neuroendocrine,TGF-beta-bmp,dbl-1,sma-6,DBL-1/BMP from ventral-cord motor neurons controls body size via SMA-6/DAF-4 in the hyp7 hypodermis,Suzuki 1999 Development 126:241; Wang 2002 Development 129:4989
+DA3,hyp7,neuroendocrine,TGF-beta-bmp,dbl-1,sma-6,DBL-1/BMP from ventral-cord motor neurons controls body size via SMA-6/DAF-4 in the hyp7 hypodermis,Suzuki 1999 Development 126:241; Wang 2002 Development 129:4989
+DA4,hyp7,neuroendocrine,TGF-beta-bmp,dbl-1,sma-6,DBL-1/BMP from ventral-cord motor neurons controls body size via SMA-6/DAF-4 in the hyp7 hypodermis,Suzuki 1999 Development 126:241; Wang 2002 Development 129:4989
+DA5,hyp7,neuroendocrine,TGF-beta-bmp,dbl-1,sma-6,DBL-1/BMP from ventral-cord motor neurons controls body size via SMA-6/DAF-4 in the hyp7 hypodermis,Suzuki 1999 Development 126:241; Wang 2002 Development 129:4989
+DA6,hyp7,neuroendocrine,TGF-beta-bmp,dbl-1,sma-6,DBL-1/BMP from ventral-cord motor neurons controls body size via SMA-6/DAF-4 in the hyp7 hypodermis,Suzuki 1999 Development 126:241; Wang 2002 Development 129:4989
+DA7,hyp7,neuroendocrine,TGF-beta-bmp,dbl-1,sma-6,DBL-1/BMP from ventral-cord motor neurons controls body size via SMA-6/DAF-4 in the hyp7 hypodermis,Suzuki 1999 Development 126:241; Wang 2002 Development 129:4989
+DA8,hyp7,neuroendocrine,TGF-beta-bmp,dbl-1,sma-6,DBL-1/BMP from ventral-cord motor neurons controls body size via SMA-6/DAF-4 in the hyp7 hypodermis,Suzuki 1999 Development 126:241; Wang 2002 Development 129:4989
+DA9,hyp7,neuroendocrine,TGF-beta-bmp,dbl-1,sma-6,DBL-1/BMP from ventral-cord motor neurons controls body size via SMA-6/DAF-4 in the hyp7 hypodermis,Suzuki 1999 Development 126:241; Wang 2002 Development 129:4989
+DB1,hyp7,neuroendocrine,TGF-beta-bmp,dbl-1,sma-6,DBL-1/BMP from ventral-cord motor neurons controls body size via SMA-6/DAF-4 in the hyp7 hypodermis,Suzuki 1999 Development 126:241; Wang 2002 Development 129:4989
+DB2,hyp7,neuroendocrine,TGF-beta-bmp,dbl-1,sma-6,DBL-1/BMP from ventral-cord motor neurons controls body size via SMA-6/DAF-4 in the hyp7 hypodermis,Suzuki 1999 Development 126:241; Wang 2002 Development 129:4989
+DB3,hyp7,neuroendocrine,TGF-beta-bmp,dbl-1,sma-6,DBL-1/BMP from ventral-cord motor neurons controls body size via SMA-6/DAF-4 in the hyp7 hypodermis,Suzuki 1999 Development 126:241; Wang 2002 Development 129:4989
+DB4,hyp7,neuroendocrine,TGF-beta-bmp,dbl-1,sma-6,DBL-1/BMP from ventral-cord motor neurons controls body size via SMA-6/DAF-4 in the hyp7 hypodermis,Suzuki 1999 Development 126:241; Wang 2002 Development 129:4989
+DB5,hyp7,neuroendocrine,TGF-beta-bmp,dbl-1,sma-6,DBL-1/BMP from ventral-cord motor neurons controls body size via SMA-6/DAF-4 in the hyp7 hypodermis,Suzuki 1999 Development 126:241; Wang 2002 Development 129:4989
+DB6,hyp7,neuroendocrine,TGF-beta-bmp,dbl-1,sma-6,DBL-1/BMP from ventral-cord motor neurons controls body size via SMA-6/DAF-4 in the hyp7 hypodermis,Suzuki 1999 Development 126:241; Wang 2002 Development 129:4989
+DB7,hyp7,neuroendocrine,TGF-beta-bmp,dbl-1,sma-6,DBL-1/BMP from ventral-cord motor neurons controls body size via SMA-6/DAF-4 in the hyp7 hypodermis,Suzuki 1999 Development 126:241; Wang 2002 Development 129:4989
+VA1,hyp7,neuroendocrine,TGF-beta-bmp,dbl-1,sma-6,DBL-1/BMP from ventral-cord motor neurons controls body size via SMA-6/DAF-4 in the hyp7 hypodermis,Suzuki 1999 Development 126:241; Wang 2002 Development 129:4989
+VA2,hyp7,neuroendocrine,TGF-beta-bmp,dbl-1,sma-6,DBL-1/BMP from ventral-cord motor neurons controls body size via SMA-6/DAF-4 in the hyp7 hypodermis,Suzuki 1999 Development 126:241; Wang 2002 Development 129:4989
+VA3,hyp7,neuroendocrine,TGF-beta-bmp,dbl-1,sma-6,DBL-1/BMP from ventral-cord motor neurons controls body size via SMA-6/DAF-4 in the hyp7 hypodermis,Suzuki 1999 Development 126:241; Wang 2002 Development 129:4989
+VA4,hyp7,neuroendocrine,TGF-beta-bmp,dbl-1,sma-6,DBL-1/BMP from ventral-cord motor neurons controls body size via SMA-6/DAF-4 in the hyp7 hypodermis,Suzuki 1999 Development 126:241; Wang 2002 Development 129:4989
+VA5,hyp7,neuroendocrine,TGF-beta-bmp,dbl-1,sma-6,DBL-1/BMP from ventral-cord motor neurons controls body size via SMA-6/DAF-4 in the hyp7 hypodermis,Suzuki 1999 Development 126:241; Wang 2002 Development 129:4989
+VA6,hyp7,neuroendocrine,TGF-beta-bmp,dbl-1,sma-6,DBL-1/BMP from ventral-cord motor neurons controls body size via SMA-6/DAF-4 in the hyp7 hypodermis,Suzuki 1999 Development 126:241; Wang 2002 Development 129:4989
+VA7,hyp7,neuroendocrine,TGF-beta-bmp,dbl-1,sma-6,DBL-1/BMP from ventral-cord motor neurons controls body size via SMA-6/DAF-4 in the hyp7 hypodermis,Suzuki 1999 Development 126:241; Wang 2002 Development 129:4989
+VA8,hyp7,neuroendocrine,TGF-beta-bmp,dbl-1,sma-6,DBL-1/BMP from ventral-cord motor neurons controls body size via SMA-6/DAF-4 in the hyp7 hypodermis,Suzuki 1999 Development 126:241; Wang 2002 Development 129:4989
+VA9,hyp7,neuroendocrine,TGF-beta-bmp,dbl-1,sma-6,DBL-1/BMP from ventral-cord motor neurons controls body size via SMA-6/DAF-4 in the hyp7 hypodermis,Suzuki 1999 Development 126:241; Wang 2002 Development 129:4989
+VA10,hyp7,neuroendocrine,TGF-beta-bmp,dbl-1,sma-6,DBL-1/BMP from ventral-cord motor neurons controls body size via SMA-6/DAF-4 in the hyp7 hypodermis,Suzuki 1999 Development 126:241; Wang 2002 Development 129:4989
+VA11,hyp7,neuroendocrine,TGF-beta-bmp,dbl-1,sma-6,DBL-1/BMP from ventral-cord motor neurons controls body size via SMA-6/DAF-4 in the hyp7 hypodermis,Suzuki 1999 Development 126:241; Wang 2002 Development 129:4989
+VA12,hyp7,neuroendocrine,TGF-beta-bmp,dbl-1,sma-6,DBL-1/BMP from ventral-cord motor neurons controls body size via SMA-6/DAF-4 in the hyp7 hypodermis,Suzuki 1999 Development 126:241; Wang 2002 Development 129:4989
+VB1,hyp7,neuroendocrine,TGF-beta-bmp,dbl-1,sma-6,DBL-1/BMP from ventral-cord motor neurons controls body size via SMA-6/DAF-4 in the hyp7 hypodermis,Suzuki 1999 Development 126:241; Wang 2002 Development 129:4989
+VB2,hyp7,neuroendocrine,TGF-beta-bmp,dbl-1,sma-6,DBL-1/BMP from ventral-cord motor neurons controls body size via SMA-6/DAF-4 in the hyp7 hypodermis,Suzuki 1999 Development 126:241; Wang 2002 Development 129:4989
+VB3,hyp7,neuroendocrine,TGF-beta-bmp,dbl-1,sma-6,DBL-1/BMP from ventral-cord motor neurons controls body size via SMA-6/DAF-4 in the hyp7 hypodermis,Suzuki 1999 Development 126:241; Wang 2002 Development 129:4989
+VB4,hyp7,neuroendocrine,TGF-beta-bmp,dbl-1,sma-6,DBL-1/BMP from ventral-cord motor neurons controls body size via SMA-6/DAF-4 in the hyp7 hypodermis,Suzuki 1999 Development 126:241; Wang 2002 Development 129:4989
+VB5,hyp7,neuroendocrine,TGF-beta-bmp,dbl-1,sma-6,DBL-1/BMP from ventral-cord motor neurons controls body size via SMA-6/DAF-4 in the hyp7 hypodermis,Suzuki 1999 Development 126:241; Wang 2002 Development 129:4989
+VB6,hyp7,neuroendocrine,TGF-beta-bmp,dbl-1,sma-6,DBL-1/BMP from ventral-cord motor neurons controls body size via SMA-6/DAF-4 in the hyp7 hypodermis,Suzuki 1999 Development 126:241; Wang 2002 Development 129:4989
+VB7,hyp7,neuroendocrine,TGF-beta-bmp,dbl-1,sma-6,DBL-1/BMP from ventral-cord motor neurons controls body size via SMA-6/DAF-4 in the hyp7 hypodermis,Suzuki 1999 Development 126:241; Wang 2002 Development 129:4989
+VB8,hyp7,neuroendocrine,TGF-beta-bmp,dbl-1,sma-6,DBL-1/BMP from ventral-cord motor neurons controls body size via SMA-6/DAF-4 in the hyp7 hypodermis,Suzuki 1999 Development 126:241; Wang 2002 Development 129:4989
+VB9,hyp7,neuroendocrine,TGF-beta-bmp,dbl-1,sma-6,DBL-1/BMP from ventral-cord motor neurons controls body size via SMA-6/DAF-4 in the hyp7 hypodermis,Suzuki 1999 Development 126:241; Wang 2002 Development 129:4989
+VB10,hyp7,neuroendocrine,TGF-beta-bmp,dbl-1,sma-6,DBL-1/BMP from ventral-cord motor neurons controls body size via SMA-6/DAF-4 in the hyp7 hypodermis,Suzuki 1999 Development 126:241; Wang 2002 Development 129:4989
+VB11,hyp7,neuroendocrine,TGF-beta-bmp,dbl-1,sma-6,DBL-1/BMP from ventral-cord motor neurons controls body size via SMA-6/DAF-4 in the hyp7 hypodermis,Suzuki 1999 Development 126:241; Wang 2002 Development 129:4989
+DA1,int,neuroendocrine,TGF-beta-bmp,dbl-1,sma-6,DBL-1/BMP signalling to the intestine (innate-immune gene regulation) via SMA-6/DAF-4,Mallo 2002 Curr Biol 12:1209
+DA2,int,neuroendocrine,TGF-beta-bmp,dbl-1,sma-6,DBL-1/BMP signalling to the intestine (innate-immune gene regulation) via SMA-6/DAF-4,Mallo 2002 Curr Biol 12:1209
+DA3,int,neuroendocrine,TGF-beta-bmp,dbl-1,sma-6,DBL-1/BMP signalling to the intestine (innate-immune gene regulation) via SMA-6/DAF-4,Mallo 2002 Curr Biol 12:1209
+DA4,int,neuroendocrine,TGF-beta-bmp,dbl-1,sma-6,DBL-1/BMP signalling to the intestine (innate-immune gene regulation) via SMA-6/DAF-4,Mallo 2002 Curr Biol 12:1209
+DA5,int,neuroendocrine,TGF-beta-bmp,dbl-1,sma-6,DBL-1/BMP signalling to the intestine (innate-immune gene regulation) via SMA-6/DAF-4,Mallo 2002 Curr Biol 12:1209
+DA6,int,neuroendocrine,TGF-beta-bmp,dbl-1,sma-6,DBL-1/BMP signalling to the intestine (innate-immune gene regulation) via SMA-6/DAF-4,Mallo 2002 Curr Biol 12:1209
+DA7,int,neuroendocrine,TGF-beta-bmp,dbl-1,sma-6,DBL-1/BMP signalling to the intestine (innate-immune gene regulation) via SMA-6/DAF-4,Mallo 2002 Curr Biol 12:1209
+DA8,int,neuroendocrine,TGF-beta-bmp,dbl-1,sma-6,DBL-1/BMP signalling to the intestine (innate-immune gene regulation) via SMA-6/DAF-4,Mallo 2002 Curr Biol 12:1209
+DA9,int,neuroendocrine,TGF-beta-bmp,dbl-1,sma-6,DBL-1/BMP signalling to the intestine (innate-immune gene regulation) via SMA-6/DAF-4,Mallo 2002 Curr Biol 12:1209
+DB1,int,neuroendocrine,TGF-beta-bmp,dbl-1,sma-6,DBL-1/BMP signalling to the intestine (innate-immune gene regulation) via SMA-6/DAF-4,Mallo 2002 Curr Biol 12:1209
+DB2,int,neuroendocrine,TGF-beta-bmp,dbl-1,sma-6,DBL-1/BMP signalling to the intestine (innate-immune gene regulation) via SMA-6/DAF-4,Mallo 2002 Curr Biol 12:1209
+DB3,int,neuroendocrine,TGF-beta-bmp,dbl-1,sma-6,DBL-1/BMP signalling to the intestine (innate-immune gene regulation) via SMA-6/DAF-4,Mallo 2002 Curr Biol 12:1209
+DB4,int,neuroendocrine,TGF-beta-bmp,dbl-1,sma-6,DBL-1/BMP signalling to the intestine (innate-immune gene regulation) via SMA-6/DAF-4,Mallo 2002 Curr Biol 12:1209
+DB5,int,neuroendocrine,TGF-beta-bmp,dbl-1,sma-6,DBL-1/BMP signalling to the intestine (innate-immune gene regulation) via SMA-6/DAF-4,Mallo 2002 Curr Biol 12:1209
+DB6,int,neuroendocrine,TGF-beta-bmp,dbl-1,sma-6,DBL-1/BMP signalling to the intestine (innate-immune gene regulation) via SMA-6/DAF-4,Mallo 2002 Curr Biol 12:1209
+DB7,int,neuroendocrine,TGF-beta-bmp,dbl-1,sma-6,DBL-1/BMP signalling to the intestine (innate-immune gene regulation) via SMA-6/DAF-4,Mallo 2002 Curr Biol 12:1209
+VA1,int,neuroendocrine,TGF-beta-bmp,dbl-1,sma-6,DBL-1/BMP signalling to the intestine (innate-immune gene regulation) via SMA-6/DAF-4,Mallo 2002 Curr Biol 12:1209
+VA2,int,neuroendocrine,TGF-beta-bmp,dbl-1,sma-6,DBL-1/BMP signalling to the intestine (innate-immune gene regulation) via SMA-6/DAF-4,Mallo 2002 Curr Biol 12:1209
+VA3,int,neuroendocrine,TGF-beta-bmp,dbl-1,sma-6,DBL-1/BMP signalling to the intestine (innate-immune gene regulation) via SMA-6/DAF-4,Mallo 2002 Curr Biol 12:1209
+VA4,int,neuroendocrine,TGF-beta-bmp,dbl-1,sma-6,DBL-1/BMP signalling to the intestine (innate-immune gene regulation) via SMA-6/DAF-4,Mallo 2002 Curr Biol 12:1209
+VA5,int,neuroendocrine,TGF-beta-bmp,dbl-1,sma-6,DBL-1/BMP signalling to the intestine (innate-immune gene regulation) via SMA-6/DAF-4,Mallo 2002 Curr Biol 12:1209
+VA6,int,neuroendocrine,TGF-beta-bmp,dbl-1,sma-6,DBL-1/BMP signalling to the intestine (innate-immune gene regulation) via SMA-6/DAF-4,Mallo 2002 Curr Biol 12:1209
+VA7,int,neuroendocrine,TGF-beta-bmp,dbl-1,sma-6,DBL-1/BMP signalling to the intestine (innate-immune gene regulation) via SMA-6/DAF-4,Mallo 2002 Curr Biol 12:1209
+VA8,int,neuroendocrine,TGF-beta-bmp,dbl-1,sma-6,DBL-1/BMP signalling to the intestine (innate-immune gene regulation) via SMA-6/DAF-4,Mallo 2002 Curr Biol 12:1209
+VA9,int,neuroendocrine,TGF-beta-bmp,dbl-1,sma-6,DBL-1/BMP signalling to the intestine (innate-immune gene regulation) via SMA-6/DAF-4,Mallo 2002 Curr Biol 12:1209
+VA10,int,neuroendocrine,TGF-beta-bmp,dbl-1,sma-6,DBL-1/BMP signalling to the intestine (innate-immune gene regulation) via SMA-6/DAF-4,Mallo 2002 Curr Biol 12:1209
+VA11,int,neuroendocrine,TGF-beta-bmp,dbl-1,sma-6,DBL-1/BMP signalling to the intestine (innate-immune gene regulation) via SMA-6/DAF-4,Mallo 2002 Curr Biol 12:1209
+VA12,int,neuroendocrine,TGF-beta-bmp,dbl-1,sma-6,DBL-1/BMP signalling to the intestine (innate-immune gene regulation) via SMA-6/DAF-4,Mallo 2002 Curr Biol 12:1209
+VB1,int,neuroendocrine,TGF-beta-bmp,dbl-1,sma-6,DBL-1/BMP signalling to the intestine (innate-immune gene regulation) via SMA-6/DAF-4,Mallo 2002 Curr Biol 12:1209
+VB2,int,neuroendocrine,TGF-beta-bmp,dbl-1,sma-6,DBL-1/BMP signalling to the intestine (innate-immune gene regulation) via SMA-6/DAF-4,Mallo 2002 Curr Biol 12:1209
+VB3,int,neuroendocrine,TGF-beta-bmp,dbl-1,sma-6,DBL-1/BMP signalling to the intestine (innate-immune gene regulation) via SMA-6/DAF-4,Mallo 2002 Curr Biol 12:1209
+VB4,int,neuroendocrine,TGF-beta-bmp,dbl-1,sma-6,DBL-1/BMP signalling to the intestine (innate-immune gene regulation) via SMA-6/DAF-4,Mallo 2002 Curr Biol 12:1209
+VB5,int,neuroendocrine,TGF-beta-bmp,dbl-1,sma-6,DBL-1/BMP signalling to the intestine (innate-immune gene regulation) via SMA-6/DAF-4,Mallo 2002 Curr Biol 12:1209
+VB6,int,neuroendocrine,TGF-beta-bmp,dbl-1,sma-6,DBL-1/BMP signalling to the intestine (innate-immune gene regulation) via SMA-6/DAF-4,Mallo 2002 Curr Biol 12:1209
+VB7,int,neuroendocrine,TGF-beta-bmp,dbl-1,sma-6,DBL-1/BMP signalling to the intestine (innate-immune gene regulation) via SMA-6/DAF-4,Mallo 2002 Curr Biol 12:1209
+VB8,int,neuroendocrine,TGF-beta-bmp,dbl-1,sma-6,DBL-1/BMP signalling to the intestine (innate-immune gene regulation) via SMA-6/DAF-4,Mallo 2002 Curr Biol 12:1209
+VB9,int,neuroendocrine,TGF-beta-bmp,dbl-1,sma-6,DBL-1/BMP signalling to the intestine (innate-immune gene regulation) via SMA-6/DAF-4,Mallo 2002 Curr Biol 12:1209
+VB10,int,neuroendocrine,TGF-beta-bmp,dbl-1,sma-6,DBL-1/BMP signalling to the intestine (innate-immune gene regulation) via SMA-6/DAF-4,Mallo 2002 Curr Biol 12:1209
+VB11,int,neuroendocrine,TGF-beta-bmp,dbl-1,sma-6,DBL-1/BMP signalling to the intestine (innate-immune gene regulation) via SMA-6/DAF-4,Mallo 2002 Curr Biol 12:1209
+body_wall_muscle,DVA,mechanosensory,proprioception,,trp-4,Body stretch (proprioception) sensed by the DVA stretch-receptor neuron via the TRP-4 mechanotransduction channel,Li 2006 Nature 440:684

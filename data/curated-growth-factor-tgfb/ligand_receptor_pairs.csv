@@ -1,0 +1,17 @@
+pathway,ligand,receptor,receptor_kind,ligand_role,citation
+IIS,daf-28,daf-2,RTK,agonist,Li 2003 Genes Dev 17:844; Fernandes de Abreu 2014 PLoS Genet 10:e1004225
+IIS,ins-3,daf-2,RTK,agonist,Fernandes de Abreu 2014 PLoS Genet 10:e1004225
+IIS,ins-4,daf-2,RTK,agonist,Fernandes de Abreu 2014 PLoS Genet 10:e1004225
+IIS,ins-6,daf-2,RTK,agonist,Cornils 2011 Development 138:1183; Fernandes de Abreu 2014 PLoS Genet 10:e1004225
+IIS,ins-7,daf-2,RTK,agonist,Murphy 2003 Nature 424:277
+IIS,ins-9,daf-2,RTK,agonist,Fernandes de Abreu 2014 PLoS Genet 10:e1004225
+IIS,ins-19,daf-2,RTK,agonist,Fernandes de Abreu 2014 PLoS Genet 10:e1004225
+IIS,ins-32,daf-2,RTK,agonist,Fernandes de Abreu 2014 PLoS Genet 10:e1004225
+IIS,ins-1,daf-2,RTK,antagonist,Pierce 2001 Genes Dev 15:672
+IIS,ins-17,daf-2,RTK,antagonist,Fernandes de Abreu 2014 PLoS Genet 10:e1004225
+IIS,ins-37,daf-2,RTK,antagonist,Fernandes de Abreu 2014 PLoS Genet 10:e1004225
+IIS,ins-39,daf-2,RTK,antagonist,Fernandes de Abreu 2014 PLoS Genet 10:e1004225
+TGF-beta-dauer,daf-7,daf-1,type_I_receptor,ligand,Georgi 1990 Cell 61:635; Gunther 2000 PNAS 97:11974
+TGF-beta-dauer,daf-7,daf-4,type_II_receptor,ligand,Estevez 1993 Nature 365:644; Gunther 2000 PNAS 97:11974
+TGF-beta-bmp,dbl-1,sma-6,type_I_receptor,ligand,Krishna 1999 Development 126:251; Yoshida 2001 Dev Biol 240:32
+TGF-beta-bmp,dbl-1,daf-4,type_II_receptor,ligand,Krishna 1999 Development 126:251; Yoshida 2001 Dev Biol 240:32
