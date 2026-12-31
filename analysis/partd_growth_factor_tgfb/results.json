@@ -12,24 +12,30 @@
     }
   },
   "edges": {
-    "total": 91,
+    "total": 136,
     "by_connection_type": {
-      "mechanosensory": 1,
-      "neuroendocrine": 90
+      "mechanosensory": 21,
+      "neuroendocrine": 115
     },
     "by_pathway": {
-      "IIS": 4,
-      "TGF-beta-bmp": 78,
-      "TGF-beta-dauer": 8,
-      "proprioception": 1
+      "IIS": 18,
+      "TGF-beta-bmp": 81,
+      "TGF-beta-dauer": 16,
+      "proprioception": 21
     },
     "end_organ_targets": {
-      "hyp7": 39,
-      "int": 39
+      "hyp7": 41,
+      "int": 43
     },
     "sources": [
+      "AIAL",
+      "AIAR",
       "ASIL",
       "ASIR",
+      "ASJL",
+      "ASJR",
+      "AVAL",
+      "AVAR",
       "DA1",
       "DA2",
       "DA3",
@@ -46,6 +52,9 @@
       "DB5",
       "DB6",
       "DB7",
+      "M4",
+      "URXL",
+      "URXR",
       "VA1",
       "VA10",
       "VA11",

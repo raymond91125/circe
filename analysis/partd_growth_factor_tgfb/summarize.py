@@ -39,7 +39,8 @@ def main() -> None:
     by_axis: Counter = Counter()
     for c in edges:
         ev = c["evidence"][0]["value"] if c.get("evidence") else ""
-        pathway = ev.split(":", 1)[0]
+        # value is "{pathway}[: mediator] ({citation})"; drop the citation, then take the pathway
+        pathway = ev.split(" (")[0].split(":", 1)[0]
         by_axis[pathway] += 1
     out["edges"] = {
         "total": len(edges),

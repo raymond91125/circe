@@ -90,3 +90,48 @@ VB9,int,neuroendocrine,TGF-beta-bmp,dbl-1,sma-6,DBL-1/BMP signalling to the inte
 VB10,int,neuroendocrine,TGF-beta-bmp,dbl-1,sma-6,DBL-1/BMP signalling to the intestine (innate-immune gene regulation) via SMA-6/DAF-4,Mallo 2002 Curr Biol 12:1209
 VB11,int,neuroendocrine,TGF-beta-bmp,dbl-1,sma-6,DBL-1/BMP signalling to the intestine (innate-immune gene regulation) via SMA-6/DAF-4,Mallo 2002 Curr Biol 12:1209
 body_wall_muscle,DVA,mechanosensory,proprioception,,trp-4,Body stretch (proprioception) sensed by the DVA stretch-receptor neuron via the TRP-4 mechanotransduction channel,Li 2006 Nature 440:684
+URXL,RIAL,neuroendocrine,IIS,ins-7,daf-2,"INS-7 from URX antagonizes DAF-2 in RIA, gating aversive olfactory learning",Chen 2013 Neuron 77:572
+URXL,RIAR,neuroendocrine,IIS,ins-7,daf-2,"INS-7 from URX antagonizes DAF-2 in RIA, gating aversive olfactory learning",Chen 2013 Neuron 77:572
+URXR,RIAL,neuroendocrine,IIS,ins-7,daf-2,"INS-7 from URX antagonizes DAF-2 in RIA, gating aversive olfactory learning",Chen 2013 Neuron 77:572
+URXR,RIAR,neuroendocrine,IIS,ins-7,daf-2,"INS-7 from URX antagonizes DAF-2 in RIA, gating aversive olfactory learning",Chen 2013 Neuron 77:572
+ASIL,URXL,neuroendocrine,IIS,ins-6,daf-2,"ASI INS-6 represses ins-7 transcription in URX, de-repressing learning",Chen 2013 Neuron 77:572
+ASIL,URXR,neuroendocrine,IIS,ins-6,daf-2,"ASI INS-6 represses ins-7 transcription in URX, de-repressing learning",Chen 2013 Neuron 77:572
+ASIR,URXL,neuroendocrine,IIS,ins-6,daf-2,"ASI INS-6 represses ins-7 transcription in URX, de-repressing learning",Chen 2013 Neuron 77:572
+ASIR,URXR,neuroendocrine,IIS,ins-6,daf-2,"ASI INS-6 represses ins-7 transcription in URX, de-repressing learning",Chen 2013 Neuron 77:572
+AIAL,ASER,neuroendocrine,IIS,ins-1,daf-2,INS-1 from AIA acts on the axonal DAF-2c isoform in ASER to drive learned salt avoidance,Tomioka 2022 Commun Biol 5:30
+AIAR,ASER,neuroendocrine,IIS,ins-1,daf-2,INS-1 from AIA acts on the axonal DAF-2c isoform in ASER to drive learned salt avoidance,Tomioka 2022 Commun Biol 5:30
+ASIL,int,neuroendocrine,IIS,ins-4/ins-6/daf-28,daf-2,Amphid ASI insulin cohort (ins-4/ins-6/daf-28) instructs the intestinal dauer decision,Hung 2014 Development 141:1767
+ASIR,int,neuroendocrine,IIS,ins-4/ins-6/daf-28,daf-2,Amphid ASI insulin cohort (ins-4/ins-6/daf-28) instructs the intestinal dauer decision,Hung 2014 Development 141:1767
+ASJL,int,neuroendocrine,IIS,daf-28,daf-2,ASJ DAF-28 insulin contributes to the intestinal dauer decision,Hung 2014 Development 141:1767
+ASJR,int,neuroendocrine,IIS,daf-28,daf-2,ASJ DAF-28 insulin contributes to the intestinal dauer decision,Hung 2014 Development 141:1767
+ASJL,RIML,neuroendocrine,TGF-beta-dauer,daf-7,daf-1,Pathogen metabolites induce daf-7 in ASJ; DAF-7 signals via DAF-1 on RIM/RIC to drive lawn avoidance,Meisel 2014 Cell 159:267
+ASJL,RIMR,neuroendocrine,TGF-beta-dauer,daf-7,daf-1,Pathogen metabolites induce daf-7 in ASJ; DAF-7 signals via DAF-1 on RIM/RIC to drive lawn avoidance,Meisel 2014 Cell 159:267
+ASJL,RICL,neuroendocrine,TGF-beta-dauer,daf-7,daf-1,Pathogen metabolites induce daf-7 in ASJ; DAF-7 signals via DAF-1 on RIM/RIC to drive lawn avoidance,Meisel 2014 Cell 159:267
+ASJL,RICR,neuroendocrine,TGF-beta-dauer,daf-7,daf-1,Pathogen metabolites induce daf-7 in ASJ; DAF-7 signals via DAF-1 on RIM/RIC to drive lawn avoidance,Meisel 2014 Cell 159:267
+ASJR,RIML,neuroendocrine,TGF-beta-dauer,daf-7,daf-1,Pathogen metabolites induce daf-7 in ASJ; DAF-7 signals via DAF-1 on RIM/RIC to drive lawn avoidance,Meisel 2014 Cell 159:267
+ASJR,RIMR,neuroendocrine,TGF-beta-dauer,daf-7,daf-1,Pathogen metabolites induce daf-7 in ASJ; DAF-7 signals via DAF-1 on RIM/RIC to drive lawn avoidance,Meisel 2014 Cell 159:267
+ASJR,RICL,neuroendocrine,TGF-beta-dauer,daf-7,daf-1,Pathogen metabolites induce daf-7 in ASJ; DAF-7 signals via DAF-1 on RIM/RIC to drive lawn avoidance,Meisel 2014 Cell 159:267
+ASJR,RICR,neuroendocrine,TGF-beta-dauer,daf-7,daf-1,Pathogen metabolites induce daf-7 in ASJ; DAF-7 signals via DAF-1 on RIM/RIC to drive lawn avoidance,Meisel 2014 Cell 159:267
+M4,g1,neuroendocrine,TGF-beta-bmp,dbl-1,sma-6,M4 DBL-1 non-autonomously maintains pharyngeal g1 gland-cell morphology (R-Smad-independent),Ramakrishnan 2014 Dev Biol 390:149
+AVAL,hyp7,neuroendocrine,TGF-beta-bmp,dbl-1,sma-6,AVA-derived DBL-1 acts on SMA-6 in adult hypodermis to gate aversive olfactory learning,Zhang 2012 PNAS 109:17081
+AVAR,hyp7,neuroendocrine,TGF-beta-bmp,dbl-1,sma-6,AVA-derived DBL-1 acts on SMA-6 in adult hypodermis to gate aversive olfactory learning,Zhang 2012 PNAS 109:17081
+body_wall_muscle,DB1,mechanosensory,proprioception,,,Each B-type motor neuron proprioceptively senses curvature of its own body region to propagate the undulatory wave (stretch channel unidentified),Wen 2012 Neuron 76:750
+body_wall_muscle,DB2,mechanosensory,proprioception,,,Each B-type motor neuron proprioceptively senses curvature of its own body region to propagate the undulatory wave (stretch channel unidentified),Wen 2012 Neuron 76:750
+body_wall_muscle,DB3,mechanosensory,proprioception,,,Each B-type motor neuron proprioceptively senses curvature of its own body region to propagate the undulatory wave (stretch channel unidentified),Wen 2012 Neuron 76:750
+body_wall_muscle,DB4,mechanosensory,proprioception,,,Each B-type motor neuron proprioceptively senses curvature of its own body region to propagate the undulatory wave (stretch channel unidentified),Wen 2012 Neuron 76:750
+body_wall_muscle,DB5,mechanosensory,proprioception,,,Each B-type motor neuron proprioceptively senses curvature of its own body region to propagate the undulatory wave (stretch channel unidentified),Wen 2012 Neuron 76:750
+body_wall_muscle,DB6,mechanosensory,proprioception,,,Each B-type motor neuron proprioceptively senses curvature of its own body region to propagate the undulatory wave (stretch channel unidentified),Wen 2012 Neuron 76:750
+body_wall_muscle,DB7,mechanosensory,proprioception,,,Each B-type motor neuron proprioceptively senses curvature of its own body region to propagate the undulatory wave (stretch channel unidentified),Wen 2012 Neuron 76:750
+body_wall_muscle,VB1,mechanosensory,proprioception,,,Each B-type motor neuron proprioceptively senses curvature of its own body region to propagate the undulatory wave (stretch channel unidentified),Wen 2012 Neuron 76:750
+body_wall_muscle,VB2,mechanosensory,proprioception,,,Each B-type motor neuron proprioceptively senses curvature of its own body region to propagate the undulatory wave (stretch channel unidentified),Wen 2012 Neuron 76:750
+body_wall_muscle,VB3,mechanosensory,proprioception,,,Each B-type motor neuron proprioceptively senses curvature of its own body region to propagate the undulatory wave (stretch channel unidentified),Wen 2012 Neuron 76:750
+body_wall_muscle,VB4,mechanosensory,proprioception,,,Each B-type motor neuron proprioceptively senses curvature of its own body region to propagate the undulatory wave (stretch channel unidentified),Wen 2012 Neuron 76:750
+body_wall_muscle,VB5,mechanosensory,proprioception,,,Each B-type motor neuron proprioceptively senses curvature of its own body region to propagate the undulatory wave (stretch channel unidentified),Wen 2012 Neuron 76:750
+body_wall_muscle,VB6,mechanosensory,proprioception,,,Each B-type motor neuron proprioceptively senses curvature of its own body region to propagate the undulatory wave (stretch channel unidentified),Wen 2012 Neuron 76:750
+body_wall_muscle,VB7,mechanosensory,proprioception,,,Each B-type motor neuron proprioceptively senses curvature of its own body region to propagate the undulatory wave (stretch channel unidentified),Wen 2012 Neuron 76:750
+body_wall_muscle,VB8,mechanosensory,proprioception,,,Each B-type motor neuron proprioceptively senses curvature of its own body region to propagate the undulatory wave (stretch channel unidentified),Wen 2012 Neuron 76:750
+body_wall_muscle,VB9,mechanosensory,proprioception,,,Each B-type motor neuron proprioceptively senses curvature of its own body region to propagate the undulatory wave (stretch channel unidentified),Wen 2012 Neuron 76:750
+body_wall_muscle,VB10,mechanosensory,proprioception,,,Each B-type motor neuron proprioceptively senses curvature of its own body region to propagate the undulatory wave (stretch channel unidentified),Wen 2012 Neuron 76:750
+body_wall_muscle,VB11,mechanosensory,proprioception,,,Each B-type motor neuron proprioceptively senses curvature of its own body region to propagate the undulatory wave (stretch channel unidentified),Wen 2012 Neuron 76:750
+body_wall_muscle,PVDL,mechanosensory,proprioception,,mec-10,Body stretch sensed by the PVD nociceptor via the MEC-10/DEG-ENaC dendritic proprioceptive channel,Tao 2019 Dev Cell 51:617
+body_wall_muscle,PVDR,mechanosensory,proprioception,,mec-10,Body stretch sensed by the PVD nociceptor via the MEC-10/DEG-ENaC dendritic proprioceptive channel,Tao 2019 Dev Cell 51:617
