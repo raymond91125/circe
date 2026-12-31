@@ -1,0 +1,20 @@
+source,target,connection_type,pathway,ligand,receptor,mechanism,citation
+CP1,diagonal_muscle,monoaminergic,male-serotonergic,serotonin,ser-1,"Serotonergic CP motor neurons drive diagonal-muscle contraction for ventral tail-curling (turning) in mating; SER-1 excitatory, MOD-1 (5-HT-gated Cl-) opposing",Carnell 2005 J Neurosci 25:10671
+CP2,diagonal_muscle,monoaminergic,male-serotonergic,serotonin,ser-1,"Serotonergic CP motor neurons drive diagonal-muscle contraction for ventral tail-curling (turning) in mating; SER-1 excitatory, MOD-1 (5-HT-gated Cl-) opposing",Carnell 2005 J Neurosci 25:10671
+CP3,diagonal_muscle,monoaminergic,male-serotonergic,serotonin,ser-1,"Serotonergic CP motor neurons drive diagonal-muscle contraction for ventral tail-curling (turning) in mating; SER-1 excitatory, MOD-1 (5-HT-gated Cl-) opposing",Carnell 2005 J Neurosci 25:10671
+CP4,diagonal_muscle,monoaminergic,male-serotonergic,serotonin,ser-1,"Serotonergic CP motor neurons drive diagonal-muscle contraction for ventral tail-curling (turning) in mating; SER-1 excitatory, MOD-1 (5-HT-gated Cl-) opposing",Carnell 2005 J Neurosci 25:10671
+CP5,diagonal_muscle,monoaminergic,male-serotonergic,serotonin,ser-1,"Serotonergic CP motor neurons drive diagonal-muscle contraction for ventral tail-curling (turning) in mating; SER-1 excitatory, MOD-1 (5-HT-gated Cl-) opposing",Carnell 2005 J Neurosci 25:10671
+CP6,diagonal_muscle,monoaminergic,male-serotonergic,serotonin,ser-1,"Serotonergic CP motor neurons drive diagonal-muscle contraction for ventral tail-curling (turning) in mating; SER-1 excitatory, MOD-1 (5-HT-gated Cl-) opposing",Carnell 2005 J Neurosci 25:10671
+R5AL,PCBL,monoaminergic,male-dopaminergic,dopamine,dop-3,Dopaminergic A-type ray neurons brake the cholinergic spicule-protraction circuit through DOP-2/DOP-3,Correa 2012 PLoS Genet 8:e1003015
+R5AL,PCBR,monoaminergic,male-dopaminergic,dopamine,dop-3,Dopaminergic A-type ray neurons brake the cholinergic spicule-protraction circuit through DOP-2/DOP-3,Correa 2012 PLoS Genet 8:e1003015
+R5AR,PCBL,monoaminergic,male-dopaminergic,dopamine,dop-3,Dopaminergic A-type ray neurons brake the cholinergic spicule-protraction circuit through DOP-2/DOP-3,Correa 2012 PLoS Genet 8:e1003015
+R5AR,PCBR,monoaminergic,male-dopaminergic,dopamine,dop-3,Dopaminergic A-type ray neurons brake the cholinergic spicule-protraction circuit through DOP-2/DOP-3,Correa 2012 PLoS Genet 8:e1003015
+R7AL,PCBL,monoaminergic,male-dopaminergic,dopamine,dop-3,Dopaminergic A-type ray neurons brake the cholinergic spicule-protraction circuit through DOP-2/DOP-3,Correa 2012 PLoS Genet 8:e1003015
+R7AL,PCBR,monoaminergic,male-dopaminergic,dopamine,dop-3,Dopaminergic A-type ray neurons brake the cholinergic spicule-protraction circuit through DOP-2/DOP-3,Correa 2012 PLoS Genet 8:e1003015
+R7AR,PCBL,monoaminergic,male-dopaminergic,dopamine,dop-3,Dopaminergic A-type ray neurons brake the cholinergic spicule-protraction circuit through DOP-2/DOP-3,Correa 2012 PLoS Genet 8:e1003015
+R7AR,PCBR,monoaminergic,male-dopaminergic,dopamine,dop-3,Dopaminergic A-type ray neurons brake the cholinergic spicule-protraction circuit through DOP-2/DOP-3,Correa 2012 PLoS Genet 8:e1003015
+R9AL,PCBL,monoaminergic,male-dopaminergic,dopamine,dop-3,Dopaminergic A-type ray neurons brake the cholinergic spicule-protraction circuit through DOP-2/DOP-3,Correa 2012 PLoS Genet 8:e1003015
+R9AL,PCBR,monoaminergic,male-dopaminergic,dopamine,dop-3,Dopaminergic A-type ray neurons brake the cholinergic spicule-protraction circuit through DOP-2/DOP-3,Correa 2012 PLoS Genet 8:e1003015
+R9AR,PCBL,monoaminergic,male-dopaminergic,dopamine,dop-3,Dopaminergic A-type ray neurons brake the cholinergic spicule-protraction circuit through DOP-2/DOP-3,Correa 2012 PLoS Genet 8:e1003015
+R9AR,PCBR,monoaminergic,male-dopaminergic,dopamine,dop-3,Dopaminergic A-type ray neurons brake the cholinergic spicule-protraction circuit through DOP-2/DOP-3,Correa 2012 PLoS Genet 8:e1003015
+spicule_socket,gonad,monoaminergic,male-dopaminergic,dopamine,,Dopamine from the non-neuronal spicule socket support cells is required for sperm release,LeBoeuf 2014 eLife 3:e02938

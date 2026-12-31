@@ -912,6 +912,10 @@ def monoamine_cells_projection(connectome: object) -> list[dict]:
     for conn in connectome.connections:
         if str(conn.connection_type) != "monoaminergic":
             continue
+        # published neuron↔neuron network only, matching the connections/database projections —
+        # the derived end-organ and curated male monoamine layers are KG-only
+        if _strip(str(conn.dataset), DATASET_PREFIX) != _MONOAMINE_DATASET_ID:
+            continue
         endpoints.add(_strip(conn.pre, CELL_PREFIX))
         endpoints.add(_strip(conn.post, CELL_PREFIX))
     return [

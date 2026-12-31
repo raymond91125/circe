@@ -155,10 +155,12 @@ L/R-enumerated edges, and need no new genes and no new cells.
 
 - **Male non-neuronal expression layer (D2-style): DEFER** — hard-blocked on a male non-neuronal
   atlas. Keep on the watch-list; revisit if a male whole-body atlas appears.
-- **D4 — curated male copulatory monoamine layer: PROCEED (recommended).** Small (~3–8 edges),
-  fully grounded, high-value, novel (non-neuronal DA source), mirrors D3.
-- **D3+ — deepen the curated layer: PROCEED (recommended).** Tier-1 five edges above; add ~5–12
-  edges, no new genes/cells, same machinery.
+- **D4 — curated male copulatory monoamine layer: ✅ SHIPPED.** 19 monoaminergic edges
+  (`curated_male_monoamine`): CP1–6 → diagonal muscle (5-HT→SER-1), ray R5A/R7A/R9A → PCB
+  (DA→DOP-2/DOP-3), spicule socket cell → gonad (DA, sperm release). Two male end-organ cells minted
+  (diagonal_muscle WBbt:0005815, spicule_socket WBbt:0005309). `analysis/partd_male_monoamine/`.
+- **D3+ — deepen the curated layer: ✅ SHIPPED (#126).** +45 edges; see
+  `analysis/partd_growth_factor_tgfb/`.
 
 ### Citation verification status
 Verified live this session: Loer & Kenyon 1993; Wexler, Miller & Portman 2020; and (by the dive)
