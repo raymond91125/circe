@@ -1,0 +1,75 @@
+{
+  "pairs": {
+    "total": 16,
+    "by_pathway": {
+      "IIS": 12,
+      "TGF-beta-bmp": 2,
+      "TGF-beta-dauer": 2
+    },
+    "iis_roles": {
+      "agonist": 8,
+      "antagonist": 4
+    }
+  },
+  "edges": {
+    "total": 91,
+    "by_connection_type": {
+      "mechanosensory": 1,
+      "neuroendocrine": 90
+    },
+    "by_pathway": {
+      "IIS": 4,
+      "TGF-beta-bmp": 78,
+      "TGF-beta-dauer": 8,
+      "proprioception": 1
+    },
+    "end_organ_targets": {
+      "hyp7": 39,
+      "int": 39
+    },
+    "sources": [
+      "ASIL",
+      "ASIR",
+      "DA1",
+      "DA2",
+      "DA3",
+      "DA4",
+      "DA5",
+      "DA6",
+      "DA7",
+      "DA8",
+      "DA9",
+      "DB1",
+      "DB2",
+      "DB3",
+      "DB4",
+      "DB5",
+      "DB6",
+      "DB7",
+      "VA1",
+      "VA10",
+      "VA11",
+      "VA12",
+      "VA2",
+      "VA3",
+      "VA4",
+      "VA5",
+      "VA6",
+      "VA7",
+      "VA8",
+      "VA9",
+      "VB1",
+      "VB10",
+      "VB11",
+      "VB2",
+      "VB3",
+      "VB4",
+      "VB5",
+      "VB6",
+      "VB7",
+      "VB8",
+      "VB9",
+      "body_wall_muscle"
+    ]
+  }
+}

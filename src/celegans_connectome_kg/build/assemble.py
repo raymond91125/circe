@@ -54,6 +54,8 @@ _TYPE_CODE = {
     "neuropeptidergic": "5",
     "monoaminergic": "6",
     "adjacency": "7",
+    "neuroendocrine": "8",
+    "mechanosensory": "9",
 }
 
 #: Redundant neuron-graph datasets dropped at build. `randi_funconn_wildcp` is byte-identical to
@@ -260,6 +262,21 @@ _MONOAMINE_ENDORGAN_DATASETS = (
     (2.0, "circe_derived_monoamine_endorgan_p2"),
     (5.0, "circe_derived_monoamine_endorgan_p5"),
 )
+
+#: Part D D3 — curated non-GPCR growth-factor (IIS + TGF-beta) and mechanosensory edges, grounded in
+#: primary literature (data/curated-growth-factor-tgfb/). Two datasets by modality / connection_type.
+#: The end-organ cells these edges reach (hyp7 hypodermis, body-wall musculature) are minted here.
+_CURATED_GF_DATASET = "curated_rtk_tgfb"
+_CURATED_MECHANO_DATASET = "curated_mechanosensory"
+#: End-organ tissue cells minted for D3 edges: cckg name -> (WBbt term).
+_D3_TISSUE_CELLS = {
+    "hyp7": "WBbt:0005734",  # hyp7 syncytium (hypodermis) — DBL-1/BMP body-size + immunity target
+    "body_wall_muscle": "WBbt:0005813",  # body wall musculature — proprioceptive source (TRP-4/DVA)
+}
+_D3_CONNECTION_DATASET = {
+    "neuroendocrine": _CURATED_GF_DATASET,
+    "mechanosensory": _CURATED_MECHANO_DATASET,
+}
 
 #: Contactomes (membrane adjacency), ingested as `adjacency` edges. Each is reconstructed from the
 #: SAME EM volume as a synaptic connectome already in CIRCE, so synapses are a ~98-99% subset of
@@ -576,6 +593,9 @@ def assemble(
     brittin_l4_contactome_path: Path | None = None,
     brittin_adult_contactome_path: Path | None = None,
     ghaddar_atlas_path: Path | None = None,
+    growth_factor_genes_path: Path | None = None,
+    growth_factor_pairs_path: Path | None = None,
+    growth_factor_edges_path: Path | None = None,
 ) -> tuple[object, BuildStats]:
     """Assemble a Connectome data-model object plus build stats.
 
@@ -1700,6 +1720,107 @@ def assemble(
                             )
                         )
 
+    # --- Part D D3: curated non-GPCR growth-factor (IIS + TGF-beta) + mechanosensory edges ---
+    # Hand-curated, literature-grounded ligand->receptor pairs and directed edges for axes that are
+    # mechanistic rather than NPP x GPCR derivable (DAF-2 is an RTK; DAF-1/DAF-4/SMA-6 are TGF-beta
+    # ser/thr kinases; TRP-4 is a mechanochannel) — invisible to the Beets map, so curated not derived.
+    # See data/curated-growth-factor-tgfb/MANIFEST.md and analysis/partd_growth_factor_tgfb/.
+    growth_factor_receptor_pairs: list = []
+    if growth_factor_genes_path and growth_factor_pairs_path and growth_factor_edges_path:
+        from celegans_connectome_kg.ingest.growth_factor import (
+            read_growth_factor_edges,
+            read_growth_factor_genes,
+            read_growth_factor_pairs,
+        )
+
+        gf_genes = read_growth_factor_genes(growth_factor_genes_path)
+        seen_gene_ids = {g.id for g in genes}
+        for g in sorted(gf_genes.values(), key=lambda g: g.symbol):
+            if g.wbgene not in seen_gene_ids:
+                genes.append(dm.Gene(id=g.wbgene, symbol=g.symbol, category=g.category))
+                seen_gene_ids.add(g.wbgene)
+
+        existing_cell_names = {c.name for c in cells}  # mint the end-organ tissue nodes D3 reaches
+        for name, wbbt in _D3_TISSUE_CELLS.items():
+            if name not in existing_cell_names:
+                cells.append(
+                    dm.Cell(
+                        id=_cell_id(name),
+                        name=name,
+                        cell_type=_cell_kind_from_wbbt(wbbt, kind_label, kind_parents),
+                        anatomy=wbbt,
+                        cell_class=_wbbt_class(name, wbbt, kind_label, kind_parents),
+                        sexes=[_HERMAPHRODITE],
+                    )
+                )
+
+        for p in read_growth_factor_pairs(growth_factor_pairs_path):
+            growth_factor_receptor_pairs.append(
+                dm.GrowthFactorReceptorPair(
+                    id=f"cckg:gfpair/{p.pathway}.{p.ligand}.{p.receptor}",
+                    ligand=p.ligand,
+                    receptor=p.receptor,
+                    ligand_gene=gf_genes[p.ligand].wbgene if p.ligand in gf_genes else None,
+                    receptor_gene=gf_genes[p.receptor].wbgene if p.receptor in gf_genes else None,
+                    pathway=p.pathway,
+                    receptor_kind=p.receptor_kind,
+                    ligand_role=p.ligand_role,
+                    citation=p.citation,
+                )
+            )
+
+        datasets.append(
+            dm.Dataset(
+                id=_dataset_id(_CURATED_GF_DATASET),
+                name="Curated growth-factor signalling edges (IIS + TGF-beta; Part D D3)",
+                description=(
+                    "Hand-curated, literature-grounded non-GPCR growth-factor signalling edges: the "
+                    "insulin/IGF pathway (insulin-like peptides -> the DAF-2 receptor tyrosine kinase) "
+                    "and the two TGF-beta pathways — DAF-7 (dauer; -> DAF-1/DAF-4) and DBL-1 (BMP / "
+                    "Sma-Mab; -> SMA-6/DAF-4). These receptors are not GPCRs, so the axes are invisible "
+                    "to the Beets peptide-GPCR map and are curated, not derived. Each edge carries its "
+                    "mediating pathway, ligand->receptor, and a primary citation. Predicted/curated "
+                    "endocrine potential, not an observed synapse."
+                ),
+                sex=_HERMAPHRODITE,
+                life_stage="adult",
+            )
+        )
+        datasets.append(
+            dm.Dataset(
+                id=_dataset_id(_CURATED_MECHANO_DATASET),
+                name="Curated mechanosensory / proprioceptive edges (Part D D3)",
+                description=(
+                    "Hand-curated, literature-grounded mechanosensory edges in which a neuron senses "
+                    "the mechanical state of an end organ: body-wall-muscle stretch sensed by the DVA "
+                    "stretch-receptor neuron through the TRP-4 channel (Li et al. 2006). Not a synapse."
+                ),
+                sex=_HERMAPHRODITE,
+                life_stage="adult",
+            )
+        )
+
+        for e in read_growth_factor_edges(growth_factor_edges_path):
+            ds_name = _D3_CONNECTION_DATASET[e.connection_type]
+            mediator = f"{e.ligand}->{e.receptor}" if e.ligand else e.receptor
+            connections.append(
+                dm.Connection(
+                    id=_connection_id(ds_name, e.source, e.target, e.connection_type),
+                    pre=_cell_id(e.source),
+                    post=_cell_id(e.target),
+                    connection_type=e.connection_type,
+                    weight=1.0,
+                    dataset=_dataset_id(ds_name),
+                    evidence=[
+                        dm.Evidence(
+                            evidence_type="literature_curated",
+                            dataset=_dataset_id(ds_name),
+                            value=f"{e.pathway}: {mediator} ({e.citation})",
+                        )
+                    ],
+                )
+            )
+
     connectome = dm.Connectome(
         cells=cells,
         datasets=datasets,
@@ -1709,6 +1830,7 @@ def assemble(
         neurotransmitter_assignments=neurotransmitter_assignments,
         neuropeptide_receptor_pairs=neuropeptide_receptor_pairs,
         monoamine_receptor_pairs=monoamine_receptor_pairs,
+        growth_factor_receptor_pairs=growth_factor_receptor_pairs,
     )
     stats = BuildStats(
         cells=len(cells),
