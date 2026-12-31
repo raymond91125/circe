@@ -128,6 +128,10 @@ def built():
         / "data"
         / "brittin-2021-contactome"
         / "adult_contactome.csv",
+        ghaddar_atlas_path=REPO
+        / "data"
+        / "ghaddar-2023-whole-body"
+        / "npp_gpcr_celltype_expression.csv",
     )
     return connectome, stats
 
@@ -174,6 +178,9 @@ def test_neuropeptide_connectome(built) -> None:
         "ripoll_2023_neuropeptide_lr": 53558,
         # the derived male connectome shares this connection type (see its own test below)
         "morillo_2025_male_neuropeptide_lr": 20189,
+        # the derived end-organ connectome (Part D D2) shares it too (see its own test below)
+        "circe_derived_neuropeptide_endorgan_lr_p2": 1281,
+        "circe_derived_neuropeptide_endorgan_lr_p5": 557,
     }
     assert 1 <= min(c.weight for c in np) and max(c.weight for c in np) == 20
     # Ripoll range models are hermaphrodite / adult; names normalized (DA01 -> DA1)
@@ -184,6 +191,73 @@ def test_neuropeptide_connectome(built) -> None:
     assert str(ds["morillo_2025_male_neuropeptide_lr"].sex) == "male"
     cells = {strip(c.pre) for c in np} | {strip(c.post) for c in np}
     assert "DA1" in cells and {"DA01", "VD09", "VC06"}.isdisjoint(cells)  # padded names normalized
+
+
+def test_endorgan_neuropeptide_connectome(built) -> None:
+    """Part D D2: end-organ ⇄ neuron long-range neuropeptide connectome, DERIVED in-build from the
+    Ghaddar 2023 whole-body atlas tissue-group substrate x the Beets pairs, shipped as a sensitivity
+    pair at percent-cells cutoffs 2% and 5%. Only end-organ-involving edges are minted (neuron↔neuron
+    stays in the Ripoll datasets); the stricter 5% network is nested in the permissive 2% one."""
+    connectome, _ = built
+    strip = lambda s: str(s).split("/")[-1]  # noqa: E731
+    cells = {strip(c.id): c for c in connectome.cells}
+    # the 7 curated end-organ tissue nodes: int + HMC reused, 5 minted, all WBbt-grounded
+    endorgan = {
+        "int",
+        "HMC",
+        "egg_laying_apparatus",
+        "rectum",
+        "GLR",
+        "coelomocyte",
+        "somatic_gonad",
+    }
+    for name, wbbt in [
+        ("egg_laying_apparatus", "WBbt:0008587"),
+        ("rectum", "WBbt:0005773"),
+        ("GLR", "WBbt:0005176"),
+        ("coelomocyte", "WBbt:0005751"),
+        ("somatic_gonad", "WBbt:0005785"),
+        ("int", "WBbt:0005772"),
+        ("HMC", "WBbt:0004697"),
+    ]:
+        assert str(cells[name].anatomy) == wbbt
+
+    edges = {
+        "circe_derived_neuropeptide_endorgan_lr_p2": {},
+        "circe_derived_neuropeptide_endorgan_lr_p5": {},
+    }
+    for c in connectome.connections:
+        did = strip(c.dataset)
+        if did in edges:
+            assert str(c.connection_type) == "neuropeptidergic"
+            edges[did][(strip(c.pre), strip(c.post))] = c.weight
+    p2, p5 = (
+        edges["circe_derived_neuropeptide_endorgan_lr_p2"],
+        edges["circe_derived_neuropeptide_endorgan_lr_p5"],
+    )
+    assert len(p2) == 1281 and len(p5) == 557
+    # every edge touches an end organ (never a pure neuron↔neuron edge -> no Ripoll duplication)
+    assert all(pre in endorgan or post in endorgan for pre, post in p2)
+    # end-organ -> neuron is the dominant mode (humoral feedback to the nervous system)
+    e2n = sum(1 for pre, post in p2 if pre in endorgan and post not in endorgan)
+    assert e2n == 966
+    # the stricter cutoff is nested in the permissive one; an edge's weight (pair count) can only
+    # drop as the end organ expresses fewer genes, never rise
+    assert set(p5) <= set(p2) and all(p5[e] <= p2[e] for e in p5)
+
+    ds = {strip(d.id): d for d in connectome.datasets}
+    for did in (
+        "circe_derived_neuropeptide_endorgan_lr_p2",
+        "circe_derived_neuropeptide_endorgan_lr_p5",
+    ):
+        assert str(ds[did].sex) == "hermaphrodite" and str(ds[did].life_stage) == "adult"
+    # the binarised end-organ substrate is recorded as GeneExpression
+    ge = [
+        g
+        for g in connectome.gene_expressions
+        if strip(g.dataset) == "ghaddar_2023_endorgan_expression"
+    ]
+    assert len(ge) == 28 and {strip(g.cell) for g in ge} <= endorgan
 
 
 def test_neuropeptide_in_viz_kg_connections(built) -> None:

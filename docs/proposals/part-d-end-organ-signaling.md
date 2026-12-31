@@ -127,8 +127,19 @@ cells, mostly muscle).
 
 ## D2 — Neuroendocrine end-organ ⇄ neuron connectome
 
-> **Status: PROPOSED (scoped 2026-12-29).** The dominant end-organ ↔ neuron axis. Reuses the
-> **existing** neuropeptide derivation engine with a whole-body expression substrate.
+> **Status: D2a + D2b IMPLEMENTED (2026-12-30; D2c pending).** The dominant end-organ ↔ neuron axis.
+> Reuses the **existing** neuropeptide derivation engine with a whole-body expression substrate.
+>
+> **D2a + D2b — DONE.** The Ghaddar et al. 2023 whole-body atlas (`data/ghaddar-2023-whole-body/`,
+> Zenodo 7957281) is vendored as a per-cell-type NPP/GPCR expression table and aggregated in-build to
+> seven WBbt-grounded end-organ tissue groups (`ingest/ghaddar_atlas.py`). The same
+> `derive_neuropeptide_edges` engine, over CeNGEN neurons (unchanged) + the atlas substrate, yields
+> the predicted end-organ ⇄ neuron long-range NP connectome, shipped as a **sensitivity pair** of KG
+> datasets at percent-cells cutoffs 2 % (`circe_derived_neuropeptide_endorgan_lr_p2`, 1,281 edges) and
+> 5 % (`_p5`, 557 edges), plus the binarised substrate as `ghaddar_2023_endorgan_expression`. The
+> neuron↔neuron sub-block reproduces Ripoll's 53,558-edge LR network exactly (self-check in
+> `tests/test_sex_build.py`), so only end-organ-involving edges are minted. End-organ→neuron is the
+> dominant mode (966/1,281 at 2 %). Writeup + numbers: `analysis/partd_endorgan_neuropeptide/`.
 
 ### Why (biological significance)
 
@@ -217,11 +228,12 @@ wired exactly like the male-NP block.
 
 ### Suggested D2 sub-increments
 
-1. **D2a — whole-body NPP+GPCR substrate** (load the GSE226715 RDS, aggregate per cell type, binarize,
-   vendor + MANIFEST) + the internal validation that neurons reproduce Ripoll exactly. No new edges
-   shipped yet — substrate + proof.
-2. **D2b — derive & ingest `circe_derived_neuropeptide_endorgan_lr`** (end-organ ⇄ neuron NPP edges),
-   external-validate vs the Sci Adv L-R network, characterize in `analysis/`.
+1. **D2a — whole-body NPP+GPCR substrate** — **DONE.** Vendored the Ghaddar 2023 atlas per-cell-type
+   NPP/GPCR expression table (`data/ghaddar-2023-whole-body/`, from the Zenodo 7957281 `.h5ad`, not the
+   annotation-free GEO RDS) + MANIFEST + extractor; aggregated in-build to WBbt-grounded tissue groups;
+   proved the neuron sub-block reproduces Ripoll's LR network exactly.
+2. **D2b — derive & ingest `circe_derived_neuropeptide_endorgan_lr`** — **DONE.** End-organ ⇄ neuron NP
+   edges shipped as a 2 %/5 % sensitivity pair; characterized in `analysis/partd_endorgan_neuropeptide/`.
 3. **D2c — monoamine end-organ targets** (19 aminergic neurons → GPCR-expressing end organs), small.
 
 ---

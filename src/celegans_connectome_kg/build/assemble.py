@@ -240,6 +240,17 @@ _MORILLO_MALE_RECEPTOR_DATASET = "morillo_2025_male_receptors"
 #: via the Ripoll/Beets pairs (the first male neuropeptidergic connectome; no vendored male matrix).
 _MORILLO_MALE_NP_LR_DATASET = "morillo_2025_male_neuropeptide_lr"
 
+#: Part D D2 — end-organ ⇄ neuron long-range neuropeptide connectome, DERIVED in-build by running the
+#: SAME engine over CeNGEN neurons + the Ghaddar 2023 whole-body atlas end-organ tissue substrate
+#: (data/ghaddar-2023-whole-body/). The binarised atlas substrate is its own expression dataset; the
+#: two network datasets are a sensitivity pair at percent-cells cutoffs 2% (permissive) and 5%
+#: (CeNGEN-calibrated). Hermaphrodite (young-adult atlas).
+_ENDORGAN_EXPRESSION_DATASET = "ghaddar_2023_endorgan_expression"
+_ENDORGAN_NP_LR_DATASETS = (
+    (2.0, "circe_derived_neuropeptide_endorgan_lr_p2"),
+    (5.0, "circe_derived_neuropeptide_endorgan_lr_p5"),
+)
+
 #: Contactomes (membrane adjacency), ingested as `adjacency` edges. Each is reconstructed from the
 #: SAME EM volume as a synaptic connectome already in CIRCE, so synapses are a ~98-99% subset of
 #: contacts (the within-animal validation of a contactome layer). All three are hermaphrodite.
@@ -553,6 +564,7 @@ def assemble(
     yim_contactome_path: Path | None = None,
     brittin_l4_contactome_path: Path | None = None,
     brittin_adult_contactome_path: Path | None = None,
+    ghaddar_atlas_path: Path | None = None,
 ) -> tuple[object, BuildStats]:
     """Assemble a Connectome data-model object plus build stats.
 
@@ -1426,6 +1438,138 @@ def assemble(
                     ],
                 )
             )
+
+    # --- Part D D2: end-organ ⇄ neuron long-range neuropeptide connectome (DERIVED, not vendored) ---
+    # Extends the predicted neuropeptide connectome to end organs by running the SAME engine
+    # (derive_neuropeptide_edges) over CeNGEN neurons (unchanged) + the Ghaddar 2023 whole-body atlas
+    # tissue-group substrate, over the 92 Beets pairs. Two cutoffs ship as a sensitivity pair; the
+    # neuron↔neuron sub-block reproduces Ripoll's published long-range network exactly (so only the
+    # end-organ-involving edges are minted here, never duplicating Ripoll). See proposal §D2 and
+    # analysis/partd_endorgan_neuropeptide/.
+    if ghaddar_atlas_path and np_genes_map and neuropeptide_pairs_path:
+        from celegans_connectome_kg.ingest.ghaddar_atlas import (
+            END_ORGAN_TISSUES,
+            derive_endorgan_expression,
+            read_atlas_rows,
+        )
+        from celegans_connectome_kg.ingest.neuropeptide import (
+            derive_neuropeptide_edges,
+            read_neuropeptide_pairs,
+        )
+
+        atlas_rows = read_atlas_rows(ghaddar_atlas_path)
+        for t in END_ORGAN_TISSUES:  # mint the end-organ tissue cells that don't already exist
+            if not t.reuse:
+                cells.append(
+                    dm.Cell(
+                        id=_cell_id(t.cell_name),
+                        name=t.cell_name,
+                        cell_type=_cell_kind_from_wbbt(t.wbbt_id, kind_label, kind_parents),
+                        anatomy=t.wbbt_id,
+                        cell_class=_wbbt_class(t.cell_name, t.wbbt_id, kind_label, kind_parents),
+                        sexes=[_HERMAPHRODITE],
+                    )
+                )
+        endorgan_names = {t.cell_name for t in END_ORGAN_TISSUES}
+
+        np_expr_ds = _dataset_id(_NP_EXPRESSION_DATASET)
+        neuron_expr: dict[str, set[str]] = defaultdict(set)
+        for e in gene_expressions:
+            if e.dataset == np_expr_ds:
+                neuron_expr[str(e.gene).split(":")[-1]].add(str(e.cell)[len(CELL_PREFIX) :])
+        pairs_wb = [
+            (
+                np_genes_map[p.ligand].wbgene.split(":")[-1],
+                np_genes_map[p.gpcr].wbgene.split(":")[-1],
+            )
+            for p in read_neuropeptide_pairs(neuropeptide_pairs_path)
+            if p.ligand in np_genes_map and p.gpcr in np_genes_map
+        ]
+        np_gene_wbs = {g for pair in pairs_wb for g in pair}
+
+        for ci, (cutoff, ds_name) in enumerate(_ENDORGAN_NP_LR_DATASETS):
+            eo = derive_endorgan_expression(atlas_rows, cutoff)  # cell -> {(symbol, bare-wb)}
+            combined: dict[str, set[str]] = {k: set(v) for k, v in neuron_expr.items()}
+            for cell_name, pairset in eo.items():
+                for _sym, wb in pairset:
+                    combined.setdefault(wb, set()).add(cell_name)
+            edges = derive_neuropeptide_edges(combined, combined, pairs_wb)
+            eo_edges = {
+                k: w for k, w in edges.items() if k[0] in endorgan_names or k[1] in endorgan_names
+            }
+            datasets.append(
+                dm.Dataset(
+                    id=_dataset_id(ds_name),
+                    name=(
+                        "End-organ long-range neuropeptide connectome "
+                        f"(derived, Ghaddar 2023 atlas x Beets 2023; ≥{cutoff:g}% cells)"
+                    ),
+                    description=(
+                        "Predicted end-organ ⇄ neuron long-range neuropeptidergic connectome. DERIVED "
+                        "in-build: a directed edge source->target exists when the source expresses an "
+                        "NPP ligand and the target its cognate GPCR for one of the 92 Beets et al. "
+                        "2023 pairs, no anatomical gating (long-range), by the same engine that "
+                        "reproduces Ripoll's hermaphrodite network exactly. Neurons are CeNGEN "
+                        "threshold-4 (unchanged); end organs are the Ghaddar et al. 2023 whole-body "
+                        "atlas, pooled to WBbt-grounded tissue groups and binarised at "
+                        f"≥{cutoff:g}% of cells expressing (authors' count>=1 definition). Only edges "
+                        "touching an end organ are minted (neuron↔neuron stays in the Ripoll "
+                        "datasets). Shipped as a sensitivity pair (2% permissive / 5% CeNGEN-"
+                        "calibrated). Predicted, not observed; conservative lower bound."
+                    ),
+                    sex=_HERMAPHRODITE,
+                    life_stage="adult",
+                )
+            )
+            for (pre, post), weight in sorted(eo_edges.items()):
+                connections.append(
+                    dm.Connection(
+                        id=_connection_id(ds_name, pre, post, "neuropeptidergic"),
+                        pre=_cell_id(pre),
+                        post=_cell_id(post),
+                        connection_type="neuropeptidergic",
+                        weight=float(weight),
+                        dataset=_dataset_id(ds_name),
+                        evidence=[
+                            dm.Evidence(
+                                evidence_type="aggregated_weight",
+                                dataset=_dataset_id(ds_name),
+                                value=str(weight),
+                            )
+                        ],
+                    )
+                )
+            if (
+                ci == 0
+            ):  # record the end-organ substrate (permissive cutoff) once, as GeneExpression
+                datasets.append(
+                    dm.Dataset(
+                        id=_dataset_id(_ENDORGAN_EXPRESSION_DATASET),
+                        name="End-organ NPP/GPCR expression (Ghaddar 2023 atlas, tissue groups)",
+                        description=(
+                            "Binarised NPP-ligand / GPCR expression for the curated end-organ tissue "
+                            "groups, from the Ghaddar et al. 2023 whole-body adult-hermaphrodite atlas "
+                            "(data/ghaddar-2023-whole-body/): a gene is expressed in a tissue when "
+                            "≥2% of its pooled cells have count>=1 (authors' definition). The "
+                            "non-neuronal substrate for the end-organ neuropeptide connectome."
+                        ),
+                        sex=_HERMAPHRODITE,
+                        life_stage="adult",
+                    )
+                )
+                for cell_name, pairset in sorted(eo.items()):
+                    for sym, wb in sorted(pairset):
+                        if wb not in np_gene_wbs:
+                            continue
+                        gene_expressions.append(
+                            dm.GeneExpression(
+                                id=f"cckg:expr/{_ENDORGAN_EXPRESSION_DATASET}.{cell_name}.{wb}",
+                                cell=_cell_id(cell_name),
+                                gene=f"WB:{wb}",
+                                dataset=_dataset_id(_ENDORGAN_EXPRESSION_DATASET),
+                                confidence="reported",
+                            )
+                        )
 
     connectome = dm.Connectome(
         cells=cells,
