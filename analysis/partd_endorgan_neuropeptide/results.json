@@ -1,0 +1,67 @@
+{
+  "cutoffs": {
+    "2pct": {
+      "dataset": "circe_derived_neuropeptide_endorgan_lr_p2",
+      "edges": 1281,
+      "endorgan_to_neuron": 966,
+      "neuron_to_endorgan": 310,
+      "endorgan_to_endorgan": 5,
+      "end_organ_sources": {
+        "egg_laying_apparatus": 213,
+        "rectum": 169,
+        "GLR": 156,
+        "HMC": 156,
+        "coelomocyte": 156,
+        "somatic_gonad": 103,
+        "int": 18
+      },
+      "end_organ_targets": {
+        "egg_laying_apparatus": 269,
+        "coelomocyte": 37,
+        "rectum": 9
+      },
+      "weight_range": [
+        1.0,
+        13.0
+      ]
+    },
+    "5pct": {
+      "dataset": "circe_derived_neuropeptide_endorgan_lr_p5",
+      "edges": 557,
+      "endorgan_to_neuron": 524,
+      "neuron_to_endorgan": 33,
+      "endorgan_to_endorgan": 0,
+      "end_organ_sources": {
+        "GLR": 155,
+        "egg_laying_apparatus": 145,
+        "HMC": 103,
+        "coelomocyte": 103,
+        "rectum": 18
+      },
+      "end_organ_targets": {
+        "coelomocyte": 33
+      },
+      "weight_range": [
+        1.0,
+        4.0
+      ]
+    }
+  },
+  "nesting": {
+    "p5_subset_of_p2": true,
+    "p5_weights_le_p2": true,
+    "edges_lost_2pct_to_5pct": 724
+  },
+  "substrate": {
+    "gene_expression_records": 28,
+    "cells": [
+      "GLR",
+      "HMC",
+      "coelomocyte",
+      "egg_laying_apparatus",
+      "int",
+      "rectum",
+      "somatic_gonad"
+    ]
+  }
+}

@@ -32,6 +32,7 @@ DEFAULT_NEUROPEPTIDE_DIR = Path("data/ripoll-2023-neuropeptide")
 DEFAULT_NEUROPEPTIDE_PAIRS = Path("data/ripoll-2023-neuropeptide/mechanistic/npp_gpcr_pairs.csv")
 DEFAULT_NEUROPEPTIDE_GENES = Path("data/ripoll-2023-neuropeptide/mechanistic/np_genes.csv")
 DEFAULT_NEUROPEPTIDE_EXPR = Path("data/ripoll-2023-neuropeptide/mechanistic/np_gene_expression.csv")
+DEFAULT_GHADDAR_ATLAS = Path("data/ghaddar-2023-whole-body/npp_gpcr_celltype_expression.csv")
 DEFAULT_MONOAMINE_DIR = Path("data/ripoll-2023-monoamine")
 DEFAULT_MONOAMINE_NETWORK = Path("data/ripoll-2023-monoamine/monoamine_network.csv")
 DEFAULT_MONOAMINE_PAIRS = Path("data/ripoll-2023-monoamine/monoamine_pairs.csv")
@@ -343,6 +344,7 @@ def build(
         brittin_adult_contactome_path=(
             DEFAULT_BRITTIN_ADULT_CONTACTOME if DEFAULT_BRITTIN_ADULT_CONTACTOME.exists() else None
         ),
+        ghaddar_atlas_path=(DEFAULT_GHADDAR_ATLAS if DEFAULT_GHADDAR_ATLAS.exists() else None),
     )
     out_path = out_dir / "connectome.json"
     write_json(connectome, out_path)
