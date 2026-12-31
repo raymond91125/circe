@@ -81,8 +81,39 @@ published adult/whole-tissue scope.
 > **95.7 %** of NMJs (100 % of cholinergic + GABAergic edges). The only divergence is the
 > deliberately-omitted glutamate layer — the atlas detects glutamate-gated chlorides
 > (`avr-14`/`glc-2`/`glc-4`) at a permissive ≥1-CPM call, which would sign ~4 % of BWM NMJs
-> (18 glutamatergic pre-neurons) inhibitory; left `unpredicted` pending electrophysiological
-> adjudication (watch-list).
+> (18 glutamatergic pre-neurons) inhibitory; left `unpredicted` pending literature/physiological
+> adjudication (watch-list, **adjudicated below — HOLD CONFIRMED**).
+>
+> **Glutamate hold — literature adjudication (2026-12-31). CONCLUSION: stay `unpredicted`; do NOT
+> curate a BWM glutamate layer, not even the narrow IL1 subset.** The atlas GluCl signal is the only
+> evidence pointing to glutamatergic inhibition of body-wall muscle, and a targeted literature check
+> finds no independent expression or physiological support for it:
+>
+> - **The 18 glutamatergic pre-neurons onto BWM** (`cook_2019_hermaphrodite`, 41 NMJs) split into
+>   15 glutamate-only (33 NMJs: `unpredicted`→inhibitory under the atlas call) and 3 ACh+glutamate
+>   co-transmitters (DVA, PVNL, PVNR; 8 NMJs: excitatory→`complex`). The glutamate-only group is
+>   dominated by **IL1** (6 cells, 22 of 33 NMJs: IL1L/R, IL1DL/DR, IL1VL/VR); the rest are scattered
+>   singletons (AIZL, DVC, OLQDL, PVQL, PVR, RIAR, RIML/RIMR, URYDR).
+> - **No GluCl subunit has confirmed BWM expression.** Each of the three atlas-detected genes has an
+>   established home that is *not* body-wall muscle: `avr-14` (GluClα3) = extrapharyngeal **neurons**
+>   only (ring/ventral-cord motor + mechanosensory ALM/PLM/PVD); `glc-2` (GluClβ) = **pharyngeal pm4**
+>   only; `glc-4` = **broadly/ubiquitously** expressed (it entered our call through the *ubiquitous*
+>   expression sheet, not the muscle-specific one, so its detection is not muscle-specific evidence).
+>   The one subunit any review places in body-wall muscle — `glc-1` — is exactly the one the `myo-3`
+>   sort did **not** detect. So the ≥1-CPM BWM signal is best read as low-level/ubiquitous bulk
+>   transcript, not a functional muscle channel.
+> - **Physiology argues against it.** The canonical inhibitory transmitter at body-wall muscle is
+>   **GABA (`unc-49`)**, not glutamate. In the head specifically, IL1 is glutamatergic but its
+>   characterized action is on **RMD motor neurons via GLR-1** (a cation/excitatory iGluR) in the
+>   head-withdrawal reflex — not a glutamate→GluCl inhibitory synapse onto muscle — and whether IL1
+>   synapses are even excitatory or inhibitory is an explicitly open question in the literature.
+> - **What would actually unblock it:** a single-cell (not bulk `myo-3`-sorted) BWM transcriptome
+>   resolving a GluCl subunit in body-wall muscle, *plus* electrophysiology of a glutamate-evoked
+>   Cl⁻ current in body-wall muscle. Neither exists today.
+> - Refs: WormBook *Ionotropic glutamate receptors* (NBK19788); nematode ion-channel review
+>   (PMC8841521); *C. elegans II* ch. *Mechanosensory control of locomotion* (NBK20005); Royal Soc.
+>   head-somatotropy/IL1 review (Phil Trans R Soc B 373:20170367); WormAtlas RMD. (Analysis:
+>   `analysis/partd_muscle_substrate_crosscheck/`, `connectome_impact.differing_glutamatergic_pre_neurons`.)
 >
 > **Male muscle NMJ sign — DONE.** The same sex-neutral curated substrate applied to the male
 > connectome (new dataset `fenyves_derived_synapse_sign_muscle_male`): **713 excitatory / 127
@@ -293,6 +324,9 @@ Both are entered as a small, WBbt-grounded, literature-curated edge set with exp
   atlases) — the same documented vintage caveat as existing layers; a male end-organ layer would need
   a male non-neuronal atlas, which does not yet exist (watch-list).
 - **Glutamatergic over-call** (Part C's GluCl issue) carries into D1 — same low-confidence flag.
+  **Adjudicated (2026-12-31):** the BWM glutamate→GluCl layer stays `unpredicted` — no independent
+  expression or physiological support for GluCls on body-wall muscle (see the D1 status block's
+  *Glutamate hold — literature adjudication*). The atlas ≥1-CPM detection is not curated in.
 
 ## Grounding
 
