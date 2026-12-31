@@ -61,7 +61,11 @@ def main() -> None:
         "edges_lost_2pct_to_5pct": len(set(p2) - set(p5)),
     }
 
-    ge = [g for g in graph["gene_expressions"] if _strip(g["dataset"]) == "ghaddar_2023_endorgan_expression"]
+    ge = [
+        g
+        for g in graph["gene_expressions"]
+        if _strip(g["dataset"]) == "ghaddar_2023_endorgan_expression"
+    ]
     out["substrate"] = {
         "gene_expression_records": len(ge),
         "cells": sorted({_strip(g["cell"]) for g in ge}),
