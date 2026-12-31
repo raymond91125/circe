@@ -1,0 +1,48 @@
+{
+  "edges": {
+    "total": 19,
+    "by_pathway": {
+      "male-dopaminergic": 13,
+      "male-serotonergic": 6
+    },
+    "by_monoamine": {
+      "dopamine": 13,
+      "serotonin": 6
+    }
+  },
+  "sources": [
+    "CP1",
+    "CP2",
+    "CP3",
+    "CP4",
+    "CP5",
+    "CP6",
+    "R5AL",
+    "R5AR",
+    "R7AL",
+    "R7AR",
+    "R9AL",
+    "R9AR",
+    "spicule_socket"
+  ],
+  "targets": [
+    "PCBL",
+    "PCBR",
+    "diagonal_muscle",
+    "gonad"
+  ],
+  "minted_cells": {
+    "diagonal_muscle": {
+      "anatomy": "WBbt:0005815",
+      "sexes": [
+        "male"
+      ]
+    },
+    "spicule_socket": {
+      "anatomy": "WBbt:0005309",
+      "sexes": [
+        "male"
+      ]
+    }
+  }
+}

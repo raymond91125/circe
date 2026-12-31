@@ -36,6 +36,7 @@ DEFAULT_GHADDAR_ATLAS = Path("data/ghaddar-2023-whole-body/npp_gpcr_celltype_exp
 DEFAULT_GF_GENES = Path("data/curated-growth-factor-tgfb/genes.csv")
 DEFAULT_GF_PAIRS = Path("data/curated-growth-factor-tgfb/ligand_receptor_pairs.csv")
 DEFAULT_GF_EDGES = Path("data/curated-growth-factor-tgfb/edges.csv")
+DEFAULT_MALE_MONOAMINE_EDGES = Path("data/curated-male-monoamine/edges.csv")
 DEFAULT_MONOAMINE_DIR = Path("data/ripoll-2023-monoamine")
 DEFAULT_MONOAMINE_NETWORK = Path("data/ripoll-2023-monoamine/monoamine_network.csv")
 DEFAULT_MONOAMINE_PAIRS = Path("data/ripoll-2023-monoamine/monoamine_pairs.csv")
@@ -355,6 +356,9 @@ def build(
         growth_factor_genes_path=(DEFAULT_GF_GENES if DEFAULT_GF_GENES.exists() else None),
         growth_factor_pairs_path=(DEFAULT_GF_PAIRS if DEFAULT_GF_PAIRS.exists() else None),
         growth_factor_edges_path=(DEFAULT_GF_EDGES if DEFAULT_GF_EDGES.exists() else None),
+        curated_male_monoamine_edges_path=(
+            DEFAULT_MALE_MONOAMINE_EDGES if DEFAULT_MALE_MONOAMINE_EDGES.exists() else None
+        ),
     )
     out_path = out_dir / "connectome.json"
     write_json(connectome, out_path)

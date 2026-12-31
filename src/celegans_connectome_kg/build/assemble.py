@@ -277,6 +277,14 @@ _D3_CONNECTION_DATASET = {
     "neuroendocrine": _CURATED_GF_DATASET,
     "mechanosensory": _CURATED_MECHANO_DATASET,
 }
+#: Part D D4 — curated male copulatory-circuit monoamine edges (male-specific; monoamine production
+#: is neuron/support-cell-restricted, so curated from the Garcia/Loer literature, not derived).
+_CURATED_MALE_MONOAMINE_DATASET = "curated_male_monoamine"
+#: Male end-organ cells minted for D4: cckg name -> WBbt term.
+_D4_MALE_CELLS = {
+    "diagonal_muscle": "WBbt:0005815",  # diagonal muscle (male tail) — serotonergic CP turning target
+    "spicule_socket": "WBbt:0005309",  # spicule socket cell — dopaminergic sperm-release source
+}
 
 #: Contactomes (membrane adjacency), ingested as `adjacency` edges. Each is reconstructed from the
 #: SAME EM volume as a synaptic connectome already in CIRCE, so synapses are a ~98-99% subset of
@@ -596,6 +604,7 @@ def assemble(
     growth_factor_genes_path: Path | None = None,
     growth_factor_pairs_path: Path | None = None,
     growth_factor_edges_path: Path | None = None,
+    curated_male_monoamine_edges_path: Path | None = None,
 ) -> tuple[object, BuildStats]:
     """Assemble a Connectome data-model object plus build stats.
 
@@ -1817,6 +1826,66 @@ def assemble(
                             evidence_type="literature_curated",
                             dataset=_dataset_id(ds_name),
                             value=f"{e.pathway}{detail} ({e.citation})",
+                        )
+                    ],
+                )
+            )
+
+    # --- Part D D4: curated male copulatory-circuit monoamine edges (male-specific) ---
+    if curated_male_monoamine_edges_path:
+        from celegans_connectome_kg.ingest.growth_factor import read_growth_factor_edges
+
+        existing_cell_names = {
+            c.name for c in cells
+        }  # mint the two male end-organ nodes D4 reaches
+        for name, wbbt in _D4_MALE_CELLS.items():
+            if name not in existing_cell_names:
+                cells.append(
+                    dm.Cell(
+                        id=_cell_id(name),
+                        name=name,
+                        cell_type=_cell_kind_from_wbbt(wbbt, kind_label, kind_parents),
+                        anatomy=wbbt,
+                        cell_class=_wbbt_class(name, wbbt, kind_label, kind_parents),
+                        sexes=[_MALE],
+                    )
+                )
+
+        datasets.append(
+            dm.Dataset(
+                id=_dataset_id(_CURATED_MALE_MONOAMINE_DATASET),
+                name="Curated male copulatory-circuit monoamine edges (Part D D4)",
+                description=(
+                    "Hand-curated, literature-grounded monoaminergic edges of the male copulatory "
+                    "circuit — the neuromodulatory layer the male EM wiring (Cook 2019) cannot see: "
+                    "serotonergic CP motor neurons -> diagonal muscles (turning; Carnell 2005), "
+                    "dopaminergic A-type ray neurons -> the PCB spicule circuit (Correa 2012), and the "
+                    "non-neuronal dopaminergic spicule socket cells -> gonad for sperm release "
+                    "(LeBoeuf 2014). Male, adult. Curated potential, not an observed synapse."
+                ),
+                sex=_MALE,
+                life_stage="adult",
+            )
+        )
+
+        ds_id = _dataset_id(_CURATED_MALE_MONOAMINE_DATASET)
+        for e in read_growth_factor_edges(curated_male_monoamine_edges_path):
+            mediator = f"{e.ligand}->{e.receptor}" if e.receptor else e.ligand
+            connections.append(
+                dm.Connection(
+                    id=_connection_id(
+                        _CURATED_MALE_MONOAMINE_DATASET, e.source, e.target, e.connection_type
+                    ),
+                    pre=_cell_id(e.source),
+                    post=_cell_id(e.target),
+                    connection_type=e.connection_type,
+                    weight=1.0,
+                    dataset=ds_id,
+                    evidence=[
+                        dm.Evidence(
+                            evidence_type="literature_curated",
+                            dataset=ds_id,
+                            value=f"{e.pathway}: {mediator} ({e.citation})",
                         )
                     ],
                 )

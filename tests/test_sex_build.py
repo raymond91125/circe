@@ -144,6 +144,7 @@ def built():
         / "curated-growth-factor-tgfb"
         / "ligand_receptor_pairs.csv",
         growth_factor_edges_path=REPO / "data" / "curated-growth-factor-tgfb" / "edges.csv",
+        curated_male_monoamine_edges_path=REPO / "data" / "curated-male-monoamine" / "edges.csv",
     )
     return connectome, stats
 
@@ -403,6 +404,44 @@ def test_growth_factor_d3_plus_deepening(built) -> None:
     assert len(bmn) == 18  # Wen 2012
     assert ("body_wall_muscle", "PVDL") in me and ("body_wall_muscle", "PVDR") in me  # Tao 2019
     assert "mec-10" in {g.symbol for g in connectome.genes}  # DEG/ENaC channel grounded
+
+
+def test_male_monoamine_curated(built) -> None:
+    """Part D D4: curated male copulatory-circuit monoamine edges — the neuromodulatory layer the male
+    EM wiring can't see. Male-specific, curated (monoamine production is cell-restricted), KG-only."""
+    connectome, _ = built
+    strip = lambda s: str(s).split("/")[-1]  # noqa: E731
+    cells = {strip(c.id): c for c in connectome.cells}
+
+    # the two male end-organ nodes are minted + WBbt-grounded + male-sexed
+    assert str(cells["diagonal_muscle"].anatomy) == "WBbt:0005815"
+    assert str(cells["spicule_socket"].anatomy) == "WBbt:0005309"
+    for n in ("diagonal_muscle", "spicule_socket"):
+        assert [strip(s) for s in cells[n].sexes] == ["male"]
+
+    d4 = [c for c in connectome.connections if strip(c.dataset) == "curated_male_monoamine"]
+    assert len(d4) == 19
+    assert all(str(c.connection_type) == "monoaminergic" for c in d4)
+    assert all(c.evidence and str(c.evidence[0].evidence_type) == "literature_curated" for c in d4)
+    edges = {(strip(c.pre), strip(c.post)) for c in d4}
+    # serotonergic CP -> diagonal muscle (turning; Carnell 2005): all 6 CP neurons
+    assert all((f"CP{i}", "diagonal_muscle") in edges for i in range(1, 7))
+    # dopaminergic A-type ray neurons -> PCB (Correa 2012)
+    assert ("R5AL", "PCBL") in edges and ("R9AR", "PCBR") in edges
+    # non-neuronal dopaminergic spicule socket -> gonad for sperm release (LeBoeuf 2014)
+    assert ("spicule_socket", "gonad") in edges
+    cp = next(c for c in d4 if strip(c.pre) == "CP1")
+    assert "serotonin->ser-1" in cp.evidence[0].value
+
+    # the curated male layer must NOT leak into the hermaphrodite monoamine viz projections
+    from celegans_connectome_kg.export.neuron_graph_json import (
+        monoamine_cells_projection,
+        monoamine_connections_projection,
+    )
+
+    assert len(monoamine_connections_projection(connectome)) == 2881  # unchanged
+    viz_cells = {c["name"] for c in monoamine_cells_projection(connectome)}
+    assert not (viz_cells & {"diagonal_muscle", "spicule_socket", "CP1", "PCBL"})
 
 
 def test_neuropeptide_in_viz_kg_connections(built) -> None:
@@ -1130,7 +1169,8 @@ def test_build_stats_partition(built) -> None:
     # + morillo_2025_male_neuropeptide_lr (the derived male neuropeptide connectome)
     # + fenyves_derived_synapse_sign_male (the predicted male chemical-synapse sign, #110)
     # + fenyves_derived_synapse_sign_muscle_male (the male body-wall-muscle NMJ sign, #116)
-    assert stats.datasets_by_sex["male"] == 6
+    # + curated_male_monoamine (the curated male copulatory-circuit monoamine layer, Part D D4)
+    assert stats.datasets_by_sex["male"] == 7
     assert stats.datasets_by_sex["hermaphrodite"] >= 15
     # most cells are shared; a substantial male-only and herm-only tail exist
     assert stats.cells_by_sex["hermaphrodite+male"] > 400
