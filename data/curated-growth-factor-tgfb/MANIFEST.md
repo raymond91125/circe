@@ -60,6 +60,29 @@ Left/right source and target cells are enumerated individually (humoral signalli
 lateralised, so e.g. both ASIL and ASIR reach both RIML and RIMR). DBL-1 is expressed in the
 ventral-cord motor neurons (Suzuki 1999), so all 39 DA/DB/VA/VB cells are sources.
 
+### D3+ deepening (2026-12-31) — +45 edges (scoping: `../../docs/proposals/part-d-prospective-d4-male-d3-deepening.md`)
+
+Deeper cell-resolved edges beyond the conservative first cut; all endpoints were already grounded and
+the IIS/TGF-β edges reuse the existing pairs (no new pairs). One new gene: `mec-10`
+(WB:WBGene00003174, `mechanoreceptor`, DEG/ENaC).
+
+| axis | edges | source → target | citation |
+|---|---|---|---|
+| IIS (learning) | 4 | URX → RIA (INS-7 antagonist → DAF-2) | Chen 2013 Neuron 77:572 |
+| IIS (learning) | 4 | ASI → URX (INS-6, represses *ins-7*) | Chen 2013 Neuron 77:572 |
+| IIS (learning) | 2 | AIA → ASER (INS-1 → axonal DAF-2c) | Tomioka 2022 Commun Biol 5:30 |
+| IIS (dauer) | 4 | ASI/ASJ → intestine (ins-4/ins-6/daf-28 cohort → DAF-2) | Hung 2014 Development 141:1767 |
+| TGF-β dauer | 8 | **ASJ** (new source) → RIM/RIC (DAF-7 → DAF-1); pathogen avoidance | Meisel 2014 Cell 159:267 |
+| TGF-β BMP | 1 | M4 → g1 pharyngeal gland (DBL-1 → SMA-6/DAF-4) | Ramakrishnan 2014 Dev Biol 390:149 |
+| TGF-β BMP | 2 | AVA → hyp7 (DBL-1 → SMA-6); aversive learning | Zhang 2012 PNAS 109:17081 |
+| proprioception | 18 | body-wall musculature → B-type motor neurons (DB1–7, VB1–11); channel unidentified | Wen 2012 Neuron 76:750 |
+| proprioception | 2 | body-wall musculature → PVD (MEC-10/DEG-ENaC) | Tao 2019 Dev Cell 51:617 |
+
+One edge per cell-pair: the connection id is keyed on source/target/type, so the ASI→intestine dauer
+edge carries the `ins-4/ins-6/daf-28` cohort in its ligand field (one edge per L/R) rather than three
+colliding edges. Citations verified against PubMed/journal pages; Tomioka online 2021, in print
+Commun Biol 2022 5:30.
+
 ## Minted end-organ cells (WBbt-grounded)
 
 - `hyp7` → **WBbt:0005734** (hyp7 syncytium) — the DBL-1/BMP body-size + immunity target.

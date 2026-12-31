@@ -348,7 +348,8 @@ def test_growth_factor_tgfb_curated(built) -> None:
 
     ne = [c for c in connectome.connections if str(c.connection_type) == "neuroendocrine"]
     me = [c for c in connectome.connections if str(c.connection_type) == "mechanosensory"]
-    assert len(ne) == 90 and len(me) == 1
+    # D3 (90 ne + 1 me) plus the D3+ deepening set (25 ne + 20 me)
+    assert len(ne) == 115 and len(me) == 21
     assert all(strip(c.dataset) == "curated_rtk_tgfb" for c in ne)
     assert all(strip(c.dataset) == "curated_mechanosensory" for c in me)
     # every edge cites a primary reference
@@ -363,12 +364,45 @@ def test_growth_factor_tgfb_curated(built) -> None:
     vnc = {n for n in cells if re.match(r"^(DA|DB|VA|VB)\d+$", n)}
     assert len(vnc) == 39
     assert all((v, "hyp7") in edges and (v, "int") in edges for v in vnc)
-    # the single proprioceptive edge: body-wall muscle -> DVA via TRP-4 (Li 2006)
-    assert (strip(me[0].pre), strip(me[0].post)) == ("body_wall_muscle", "DVA")
+    me_edges = {(strip(c.pre), strip(c.post)) for c in me}
+    assert ("body_wall_muscle", "DVA") in me_edges  # the original proprioceptive edge (Li 2006)
 
     # the receptor/ligand genes are added as grounded Gene nodes
     syms = {g.symbol for g in connectome.genes}
     assert {"daf-2", "daf-7", "dbl-1", "sma-6", "trp-4", "ins-6"} <= syms
+
+
+def test_growth_factor_d3_plus_deepening(built) -> None:
+    """Part D D3+: deeper cell-resolved IIS / TGF-beta / proprioceptive edges beyond the conservative
+    D3 first cut (all endpoints pre-grounded; reuses the D3 pairs + machinery)."""
+    connectome, _ = built
+    strip = lambda s: str(s).split("/")[-1]  # noqa: E731
+    ne = {
+        (strip(c.pre), strip(c.post)): c.evidence[0].value
+        for c in connectome.connections
+        if str(c.connection_type) == "neuroendocrine"
+    }
+    me = {
+        (strip(c.pre), strip(c.post))
+        for c in connectome.connections
+        if str(c.connection_type) == "mechanosensory"
+    }
+
+    # IIS deepening
+    assert "ins-7" in ne[("URXL", "RIAL")]  # URX -> RIA antagonist (Chen 2013)
+    assert "ins-1" in ne[("AIAL", "ASER")]  # AIA -> ASER DAF-2c (Tomioka 2022)
+    assert ne[("ASIL", "int")].startswith(
+        "IIS: ins-4/ins-6/daf-28"
+    )  # amphid -> intestine (Hung 2014)
+    # TGF-beta deepening: ASJ is a NEW daf-7 source; M4->g1 pharyngeal; AVA->hyp7 BMP
+    assert ("ASJL", "RICR") in ne and "daf-7" in ne[("ASJL", "RICR")]  # Meisel 2014
+    assert "dbl-1" in ne[("M4", "g1")]  # Ramakrishnan 2014
+    assert "dbl-1" in ne[("AVAL", "hyp7")]  # Zhang 2012
+    # proprioceptive deepening: body-wall muscle -> all 18 B-type motor neurons + PVD
+    bmn = {(s, t) for (s, t) in me if s == "body_wall_muscle" and re.match(r"^[DV]B\d+$", t)}
+    assert len(bmn) == 18  # Wen 2012
+    assert ("body_wall_muscle", "PVDL") in me and ("body_wall_muscle", "PVDR") in me  # Tao 2019
+    assert "mec-10" in {g.symbol for g in connectome.genes}  # DEG/ENaC channel grounded
 
 
 def test_neuropeptide_in_viz_kg_connections(built) -> None:

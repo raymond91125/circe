@@ -1803,6 +1803,7 @@ def assemble(
         for e in read_growth_factor_edges(growth_factor_edges_path):
             ds_name = _D3_CONNECTION_DATASET[e.connection_type]
             mediator = f"{e.ligand}->{e.receptor}" if e.ligand else e.receptor
+            detail = f": {mediator}" if mediator else ""
             connections.append(
                 dm.Connection(
                     id=_connection_id(ds_name, e.source, e.target, e.connection_type),
@@ -1815,7 +1816,7 @@ def assemble(
                         dm.Evidence(
                             evidence_type="literature_curated",
                             dataset=_dataset_id(ds_name),
-                            value=f"{e.pathway}: {mediator} ({e.citation})",
+                            value=f"{e.pathway}{detail} ({e.citation})",
                         )
                     ],
                 )

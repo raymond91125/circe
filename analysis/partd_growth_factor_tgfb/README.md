@@ -12,9 +12,16 @@ Two KG datasets + a pair-entity table (regenerate numbers with
 
 | dataset | connection type | edges |
 |---|---|---|
-| `curated_rtk_tgfb` | `neuroendocrine` | **90** |
-| `curated_mechanosensory` | `mechanosensory` | **1** |
+| `curated_rtk_tgfb` | `neuroendocrine` | **115** (90 D3 + 25 D3+) |
+| `curated_mechanosensory` | `mechanosensory` | **21** (1 D3 + 20 D3+) |
 | `GrowthFactorReceptorPair` entities | — | **16** pairs |
+
+> **D3+ deepening (2026-12-31).** +45 cell-resolved edges beyond the conservative first cut
+> (scoping: `docs/proposals/part-d-prospective-d4-male-d3-deepening.md`): IIS learning/dauer
+> (URX↔RIA INS-7, AIA→ASER INS-1, amphid→intestine cohort), a **new DAF-7 source** (ASJ→RIM/RIC,
+> pathogen avoidance), DBL-1 pharyngeal (M4→g1) and learning (AVA→hyp7), and proprioception
+> (body-wall muscle → all 18 B-type motor neurons, Wen 2012; → PVD via MEC-10, Tao 2019). All
+> endpoints were pre-grounded; IIS/TGF-β edges reuse the existing pairs; one new gene `mec-10`.
 
 ## The pairs — biochemistry (16)
 
