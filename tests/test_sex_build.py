@@ -76,6 +76,11 @@ def built():
         / "ripoll-2023-monoamine"
         / "mechanistic"
         / "monoamine_receptor_expression.csv",
+        monoamine_edge_pairs_path=REPO
+        / "data"
+        / "ripoll-2023-monoamine"
+        / "mechanistic"
+        / "edge_pairs.csv",
         monoamine_ionotropic_genes_path=REPO
         / "data"
         / "cengen-monoamine-ionotropic"
@@ -258,6 +263,55 @@ def test_endorgan_neuropeptide_connectome(built) -> None:
         if strip(g.dataset) == "ghaddar_2023_endorgan_expression"
     ]
     assert len(ge) == 28 and {strip(g.cell) for g in ge} <= endorgan
+
+
+def test_endorgan_monoamine_targets(built) -> None:
+    """Part D D2c: monoamine end-organ targets, DERIVED from the 19 aminergic neurons × the Ghaddar
+    atlas end-organ monoamine-GPCR substrate (2%/5% sensitivity pair). Asymmetric — monoamine
+    production is neuron-restricted, so every edge is neuron→end-organ; the network is thin because
+    monoamine GPCRs are largely neuronal (a conservative atlas lower bound)."""
+    connectome, _ = built
+    strip = lambda s: str(s).split("/")[-1]  # noqa: E731
+    endorgan = {
+        "int",
+        "HMC",
+        "egg_laying_apparatus",
+        "rectum",
+        "GLR",
+        "coelomocyte",
+        "somatic_gonad",
+    }
+    cells = {strip(c.id) for c in connectome.cells}
+
+    edges = {"circe_derived_monoamine_endorgan_p2": {}, "circe_derived_monoamine_endorgan_p5": {}}
+    for c in connectome.connections:
+        did = strip(c.dataset)
+        if did in edges:
+            assert str(c.connection_type) == "monoaminergic"
+            edges[did][(strip(c.pre), strip(c.post))] = c.weight
+    p2, p5 = (
+        edges["circe_derived_monoamine_endorgan_p2"],
+        edges["circe_derived_monoamine_endorgan_p5"],
+    )
+    assert len(p2) == 10 and len(p5) == 2
+    # asymmetric: end organ is always the TARGET, the producer neuron the source (never reversed)
+    for pre, post in p2:
+        assert post in endorgan and pre not in endorgan and pre in cells
+    # targets: GLR (dop-2, dopamine) + egg-laying apparatus (ser-3, octopamine) at 2%; only the
+    # egg-laying apparatus (ser-3, 6% cells) survives 5% -> stricter cutoff nested in permissive
+    assert {post for _, post in p2} == {"GLR", "egg_laying_apparatus"}
+    assert {post for _, post in p5} == {"egg_laying_apparatus"}
+    assert set(p5) <= set(p2)
+
+    ds = {strip(d.id): d for d in connectome.datasets}
+    for did in ("circe_derived_monoamine_endorgan_p2", "circe_derived_monoamine_endorgan_p5"):
+        assert str(ds[did].sex) == "hermaphrodite" and str(ds[did].life_stage) == "adult"
+    ge = {
+        (strip(g.cell), strip(g.gene))
+        for g in connectome.gene_expressions
+        if strip(g.dataset) == "ghaddar_2023_endorgan_monoamine_expression"
+    }
+    assert ge == {("GLR", "WB:WBGene00001053"), ("egg_laying_apparatus", "WB:WBGene00004778")}
 
 
 def test_neuropeptide_in_viz_kg_connections(built) -> None:
@@ -1116,10 +1170,15 @@ def test_monoamine_connectome(built) -> None:
     count; 19 canonical aminergic source neurons."""
     connectome, _ = built
     strip = lambda s: str(s).split("/")[-1]  # noqa: E731
-    ma = [c for c in connectome.connections if str(c.connection_type) == "monoaminergic"]
+    # the published neuron↔neuron network (the derived end-organ monoamine layer is a separate
+    # dataset, tested in test_endorgan_monoamine_targets)
+    ma = [
+        c
+        for c in connectome.connections
+        if str(c.connection_type) == "monoaminergic" and strip(c.dataset) == "ripoll_2023_monoamine"
+    ]
     assert len(ma) == 2881
     assert {int(c.weight) for c in ma} == {1, 2, 3}
-    assert all(strip(c.dataset) == "ripoll_2023_monoamine" for c in ma)
     ds = {strip(d.id): d for d in connectome.datasets}["ripoll_2023_monoamine"]
     assert str(ds.sex) == "hermaphrodite"
     # the 19 sources are the canonical aminergic neurons (dopamine/serotonin/tyramine/octopamine)
@@ -1285,6 +1344,8 @@ def test_monoamine_pairs_map_matches_weight(built) -> None:
     for c in connectome.connections:
         if str(c.connection_type) != "monoaminergic":
             continue
+        if str(c.dataset).rsplit("/", 1)[-1] != "ripoll_2023_monoamine":
+            continue  # the derived end-organ monoamine layer is a separate dataset
         pre = str(c.pre).rsplit("/", 1)[-1]
         post = str(c.post).rsplit("/", 1)[-1]
         published[(pre, post)] = int(c.weight)

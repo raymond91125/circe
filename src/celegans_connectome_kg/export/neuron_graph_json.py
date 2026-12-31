@@ -935,6 +935,10 @@ def monoamine_connections_projection(connectome: object) -> list[dict]:
     for conn in connectome.connections:
         if str(conn.connection_type) != "monoaminergic":
             continue
+        # published neuron↔neuron network only; the derived end-organ monoamine layer is KG-only
+        # (its end-organ nodes aren't neurons), exactly as the neuropeptide projection is scoped
+        if _strip(str(conn.dataset), DATASET_PREFIX) != _MONOAMINE_DATASET_ID:
+            continue
         pre = _strip(conn.pre, CELL_PREFIX)
         post = _strip(conn.post, CELL_PREFIX)
         grouped[(pre, post)] += int(conn.weight)
@@ -956,6 +960,8 @@ def monoamine_database_cells(connectome: object) -> list[str]:
     names: set[str] = set()
     for conn in connectome.connections:
         if str(conn.connection_type) != "monoaminergic":
+            continue
+        if _strip(str(conn.dataset), DATASET_PREFIX) != _MONOAMINE_DATASET_ID:
             continue
         for end in (_strip(conn.pre, CELL_PREFIX), _strip(conn.post, CELL_PREFIX)):
             names.add(end.upper())

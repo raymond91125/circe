@@ -127,8 +127,15 @@ cells, mostly muscle).
 
 ## D2 — Neuroendocrine end-organ ⇄ neuron connectome
 
-> **Status: D2a + D2b IMPLEMENTED (2026-12-30; D2c pending).** The dominant end-organ ↔ neuron axis.
-> Reuses the **existing** neuropeptide derivation engine with a whole-body expression substrate.
+> **Status: D2a + D2b + D2c IMPLEMENTED (2026-12-30).** The dominant end-organ ↔ neuron axis. Reuses
+> the **existing** neuropeptide + monoamine derivation shapes with a whole-body expression substrate.
+>
+> **D2c — DONE.** The monoamine counterpart: the 19 aminergic neurons → end organs expressing a cognate
+> monoamine GPCR (asymmetric, target-only — monoamine production is neuron-restricted), reusing the 14
+> Bentley pairs + the validated producer→monoamine attribution. Shipped as a sensitivity pair
+> (`circe_derived_monoamine_endorgan_p2`, 10 edges / `_p5`, 2 edges) + substrate
+> `ghaddar_2023_endorgan_monoamine_expression`. Deliberately thin (only GLR cells `dop-2` + egg-laying
+> apparatus `ser-3` clear the cutoff) — monoamine GPCRs are overwhelmingly neuronal; a lower bound.
 >
 > **D2a + D2b — DONE.** The Ghaddar et al. 2023 whole-body atlas (`data/ghaddar-2023-whole-body/`,
 > Zenodo 7957281) is vendored as a per-cell-type NPP/GPCR expression table and aggregated in-build to
@@ -234,7 +241,8 @@ wired exactly like the male-NP block.
    proved the neuron sub-block reproduces Ripoll's LR network exactly.
 2. **D2b — derive & ingest `circe_derived_neuropeptide_endorgan_lr`** — **DONE.** End-organ ⇄ neuron NP
    edges shipped as a 2 %/5 % sensitivity pair; characterized in `analysis/partd_endorgan_neuropeptide/`.
-3. **D2c — monoamine end-organ targets** (19 aminergic neurons → GPCR-expressing end organs), small.
+3. **D2c — monoamine end-organ targets** (19 aminergic neurons → GPCR-expressing end organs) — **DONE.**
+   Thin by nature (monoamine GPCRs are largely neuronal); shipped as a 2 %/5 % sensitivity pair.
 
 ---
 

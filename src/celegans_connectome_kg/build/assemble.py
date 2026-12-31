@@ -251,6 +251,16 @@ _ENDORGAN_NP_LR_DATASETS = (
     (5.0, "circe_derived_neuropeptide_endorgan_lr_p5"),
 )
 
+#: Part D D2c — monoamine end-organ targets, DERIVED in-build. The 19 aminergic neurons (monoamine
+#: production is neuron-restricted) → end organs expressing a cognate monoamine GPCR, reusing the 14
+#: Bentley pairs + the validated producer→monoamine attribution. Asymmetric (end-organ-as-target only).
+#: Same 2%/5% atlas cutoffs and end-organ tissue nodes as the NP layer above.
+_ENDORGAN_MONOAMINE_EXPRESSION_DATASET = "ghaddar_2023_endorgan_monoamine_expression"
+_MONOAMINE_ENDORGAN_DATASETS = (
+    (2.0, "circe_derived_monoamine_endorgan_p2"),
+    (5.0, "circe_derived_monoamine_endorgan_p5"),
+)
+
 #: Contactomes (membrane adjacency), ingested as `adjacency` edges. Each is reconstructed from the
 #: SAME EM volume as a synaptic connectome already in CIRCE, so synapses are a ~98-99% subset of
 #: contacts (the within-animal validation of a contactome layer). All three are hermaphrodite.
@@ -548,6 +558,7 @@ def assemble(
     monoamine_pairs_path: Path | None = None,
     monoamine_genes_path: Path | None = None,
     monoamine_expression_path: Path | None = None,
+    monoamine_edge_pairs_path: Path | None = None,
     monoamine_ionotropic_genes_path: Path | None = None,
     monoamine_ionotropic_expression_path: Path | None = None,
     ionotropic_receptor_genes_path: Path | None = None,
@@ -1567,6 +1578,124 @@ def assemble(
                                 cell=_cell_id(cell_name),
                                 gene=f"WB:{wb}",
                                 dataset=_dataset_id(_ENDORGAN_EXPRESSION_DATASET),
+                                confidence="reported",
+                            )
+                        )
+
+    # --- Part D D2c: monoamine end-organ targets (DERIVED) ---
+    # The 19 aminergic neurons → end organs expressing a cognate monoamine GPCR. Asymmetric: monoamine
+    # PRODUCTION is neuron-restricted (the canonical aminergic neurons), so end organs are targets
+    # only. Same rule as the published monoamine network — edge source→target for monoamine m iff the
+    # source produces m and the target expresses a receptor for m, weight = # such receptors — reusing
+    # the 14 Bentley pairs and the validated producer→monoamine attribution (mechanistic/edge_pairs).
+    # The end-organ substrate is the Ghaddar atlas monoamine-receptor expression at the same 2%/5%
+    # cutoffs and tissue nodes as D2b (end-organ cells are minted by the NP block above). See proposal
+    # §D2 and analysis/partd_endorgan_neuropeptide/.
+    if ghaddar_atlas_path and monoamine_pairs_path and monoamine_edge_pairs_path:
+        from celegans_connectome_kg.ingest.ghaddar_atlas import (
+            END_ORGAN_TISSUES,
+            derive_endorgan_expression,
+            read_atlas_rows,
+        )
+        from celegans_connectome_kg.ingest.monoamine import (
+            read_monoamine_edge_pairs,
+            read_monoamine_pairs,
+        )
+
+        ma_rows = read_atlas_rows(ghaddar_atlas_path)
+        ma_pairs = read_monoamine_pairs(monoamine_pairs_path)
+        recmono = {p.receptor: p.monoamine for p in ma_pairs}  # receptor symbol -> monoamine
+        pidx_mono = {p.index: p.monoamine for p in ma_pairs}
+        # each aminergic producer -> the single monoamine it makes (validated attribution)
+        producer_monoamine: dict[str, str] = {}
+        for (src, _tgt), pidxs in read_monoamine_edge_pairs(monoamine_edge_pairs_path).items():
+            if pidxs:
+                producer_monoamine.setdefault(src, pidx_mono[pidxs[0]])
+        ma_endorgan_names = {t.cell_name for t in END_ORGAN_TISSUES}
+        existing_names = {c.name for c in cells}
+
+        for mi, (cutoff, ds_name) in enumerate(_MONOAMINE_ENDORGAN_DATASETS):
+            eo = derive_endorgan_expression(ma_rows, cutoff)  # cell -> {(symbol, bare-wb)}
+            eo_recs = {  # end organ -> {(receptor symbol, bare-wb)} it expresses, cells that exist
+                cell: {(sym, wb) for sym, wb in pairs if sym in recmono}
+                for cell, pairs in eo.items()
+                if cell in ma_endorgan_names and cell in existing_names
+            }
+            eo_recs = {c: s for c, s in eo_recs.items() if s}
+            edges: dict[tuple[str, str], int] = {}
+            for src, m in producer_monoamine.items():
+                for cell, recs in eo_recs.items():
+                    w = sum(1 for sym, _wb in recs if recmono[sym] == m)
+                    if w:
+                        edges[(src, cell)] = w
+            datasets.append(
+                dm.Dataset(
+                    id=_dataset_id(ds_name),
+                    name=(
+                        "End-organ monoamine targets "
+                        f"(derived, aminergic neurons x Ghaddar 2023 atlas; ≥{cutoff:g}% cells)"
+                    ),
+                    description=(
+                        "Predicted monoaminergic signalling from the aminergic neurons to end organs. "
+                        "DERIVED in-build: a directed edge neuron->end-organ exists when the neuron "
+                        "produces a monoamine (serotonin/dopamine/octopamine/tyramine) and the end "
+                        "organ expresses a cognate GPCR for one of the 14 Bentley et al. 2016 pairs; "
+                        "weight = number of such receptors. Asymmetric by construction — monoamine "
+                        "production is neuron-restricted, so end organs are targets only. Producer "
+                        "identities are the validated attribution behind the Ripoll-Sanchez et al. "
+                        "2023 monoamine connectome; end organs are the Ghaddar et al. 2023 whole-body "
+                        "atlas pooled to WBbt-grounded tissue groups and binarised at "
+                        f"≥{cutoff:g}% of cells expressing. Shipped as a sensitivity pair (2%/5%) "
+                        "alongside the neuropeptide end-organ layer. Predicted, not observed; the "
+                        "atlas is a conservative lower bound (monoamine GPCRs are largely neuronal)."
+                    ),
+                    sex=_HERMAPHRODITE,
+                    life_stage="adult",
+                )
+            )
+            for (pre, post), weight in sorted(edges.items()):
+                connections.append(
+                    dm.Connection(
+                        id=_connection_id(ds_name, pre, post, "monoaminergic"),
+                        pre=_cell_id(pre),
+                        post=_cell_id(post),
+                        connection_type="monoaminergic",
+                        weight=float(weight),
+                        dataset=_dataset_id(ds_name),
+                        evidence=[
+                            dm.Evidence(
+                                evidence_type="aggregated_weight",
+                                dataset=_dataset_id(ds_name),
+                                value=str(weight),
+                            )
+                        ],
+                    )
+                )
+            if (
+                mi == 0
+            ):  # record the end-organ monoamine-receptor substrate (permissive cutoff) once
+                datasets.append(
+                    dm.Dataset(
+                        id=_dataset_id(_ENDORGAN_MONOAMINE_EXPRESSION_DATASET),
+                        name="End-organ monoamine-receptor expression (Ghaddar 2023 atlas, tissue groups)",
+                        description=(
+                            "Binarised monoamine-GPCR expression for the end-organ tissue groups, from "
+                            "the Ghaddar et al. 2023 whole-body adult-hermaphrodite atlas: a receptor "
+                            "is expressed when ≥2% of a tissue's pooled cells have count>=1. The "
+                            "target substrate for the monoamine end-organ layer."
+                        ),
+                        sex=_HERMAPHRODITE,
+                        life_stage="adult",
+                    )
+                )
+                for cell, recs in sorted(eo_recs.items()):
+                    for sym, wb in sorted(recs):
+                        gene_expressions.append(
+                            dm.GeneExpression(
+                                id=f"cckg:expr/{_ENDORGAN_MONOAMINE_EXPRESSION_DATASET}.{cell}.{wb}",
+                                cell=_cell_id(cell),
+                                gene=f"WB:{wb}",
+                                dataset=_dataset_id(_ENDORGAN_MONOAMINE_EXPRESSION_DATASET),
                                 confidence="reported",
                             )
                         )

@@ -63,5 +63,24 @@
       "rectum",
       "somatic_gonad"
     ]
+  },
+  "monoamine": {
+    "2pct": {
+      "dataset": "circe_derived_monoamine_endorgan_p2",
+      "edges": 10,
+      "producer_neurons": 10,
+      "end_organ_targets": {
+        "GLR": 8,
+        "egg_laying_apparatus": 2
+      }
+    },
+    "5pct": {
+      "dataset": "circe_derived_monoamine_endorgan_p5",
+      "edges": 2,
+      "producer_neurons": 2,
+      "end_organ_targets": {
+        "egg_laying_apparatus": 2
+      }
+    }
   }
 }
