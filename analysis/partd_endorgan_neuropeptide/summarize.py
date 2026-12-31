@@ -1,9 +1,9 @@
-"""Summarise the predicted end-organ ⇄ neuron neuropeptide connectome (Part D D2).
+"""Summarise the predicted end-organ ⇄ neuron neuropeptide + monoamine connectomes (Part D D2).
 
-Reads the built graph (outputs/connectome.json) and emits results.json: per-cutoff edge tallies by
+Reads the built graph (outputs/connectome.json) and emits results.json: per-cutoff NP edge tallies by
 mode (end-organ→neuron / neuron→end-organ / end-organ↔end-organ), participating end organs, the
-nesting check (5% ⊆ 2%), and the end-organ substrate size. Deterministic — pure set logic over the
-committed build, no randomness.
+nesting check (5% ⊆ 2%), the end-organ substrate size, and the D2c monoamine end-organ-target tally.
+Deterministic — pure set logic over the committed build, no randomness.
 
     uv run python analysis/partd_endorgan_neuropeptide/summarize.py
 """
@@ -70,6 +70,25 @@ def main() -> None:
         "gene_expression_records": len(ge),
         "cells": sorted({_strip(g["cell"]) for g in ge}),
     }
+
+    # D2c — monoamine end-organ targets (asymmetric: neuron -> end organ only)
+    ma_ds = {
+        "2pct": "circe_derived_monoamine_endorgan_p2",
+        "5pct": "circe_derived_monoamine_endorgan_p5",
+    }
+    ma_by_ds: dict[str, dict[tuple[str, str], float]] = {k: {} for k in ma_ds}
+    for c in graph["connections"]:
+        for k, ds in ma_ds.items():
+            if _strip(c["dataset"]) == ds:
+                ma_by_ds[k][(_strip(c["pre"]), _strip(c["post"]))] = c["weight"]
+    out["monoamine"] = {}
+    for k, edges in ma_by_ds.items():
+        out["monoamine"][k] = {
+            "dataset": ma_ds[k],
+            "edges": len(edges),
+            "producer_neurons": len({e[0] for e in edges}),
+            "end_organ_targets": dict(sorted(Counter(e[1] for e in edges).items())),
+        }
 
     (Path(__file__).parent / "results.json").write_text(json.dumps(out, indent=2) + "\n")
     print(json.dumps(out, indent=2))

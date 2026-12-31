@@ -42,6 +42,7 @@ DEFAULT_MONOAMINE_GENES = Path(
 DEFAULT_MONOAMINE_EXPR = Path(
     "data/ripoll-2023-monoamine/mechanistic/monoamine_receptor_expression.csv"
 )
+DEFAULT_MONOAMINE_EDGE_PAIRS = Path("data/ripoll-2023-monoamine/mechanistic/edge_pairs.csv")
 DEFAULT_MONOAMINE_IONOTROPIC_GENES = Path(
     "data/cengen-monoamine-ionotropic/monoamine_ionotropic_genes.csv"
 )
@@ -275,6 +276,9 @@ def build(
         ),
         monoamine_pairs_path=(
             DEFAULT_MONOAMINE_PAIRS if DEFAULT_MONOAMINE_PAIRS.exists() else None
+        ),
+        monoamine_edge_pairs_path=(
+            DEFAULT_MONOAMINE_EDGE_PAIRS if DEFAULT_MONOAMINE_EDGE_PAIRS.exists() else None
         ),
         monoamine_genes_path=(
             DEFAULT_MONOAMINE_GENES if DEFAULT_MONOAMINE_GENES.exists() else None

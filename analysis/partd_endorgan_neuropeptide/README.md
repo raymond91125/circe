@@ -103,9 +103,39 @@ end-organ GPCR expression are cutoff-dependent and are not made here.
   gonad can fall below cutoff and vanish. The tissue-group choice buys full WBbt grounding and
   statistical robustness at the cost of sub-tissue detail — a fine-cell-type increment is left as
   future work.
-* **Long-range only, hermaphrodite only, NPP–GPCR only.** No short/mid-range anatomical gating;
-  monoamine end-organ targets (NPP/GPCR's aminergic sibling) are deferred to D2c; and insulin→DAF-2
-  is out of scope (DAF-2 is a receptor tyrosine kinase, not a GPCR — see the Part D proposal).
+* **Long-range only, hermaphrodite only, NPP–GPCR only.** No short/mid-range anatomical gating; and
+  insulin→DAF-2 is out of scope (DAF-2 is a receptor tyrosine kinase, not a GPCR — see the Part D
+  proposal). The aminergic sibling layer is D2c below.
+
+## D2c — monoamine end-organ targets
+
+The monoamine counterpart, shipped as a second sensitivity pair:
+
+| dataset | cutoff | edges |
+|---|---|---|
+| `circe_derived_monoamine_endorgan_p2` | ≥2 % cells | **10** |
+| `circe_derived_monoamine_endorgan_p5` | ≥5 % cells | **2** |
+
+Substrate: `ghaddar_2023_endorgan_monoamine_expression` (the end-organ monoamine-GPCR calls).
+
+**Asymmetric by construction.** Monoamine *production* is neuron-restricted (the 19 canonical
+aminergic neurons), so end organs are **targets only** — every edge is neuron → end organ. A directed
+edge exists when the source neuron produces a monoamine (serotonin / dopamine / octopamine / tyramine)
+and the end organ expresses a cognate GPCR for one of the 14 Bentley et al. 2016 pairs; weight = the
+number of such receptors. The producer→monoamine attribution is the *validated* decomposition behind
+CIRCE's published monoamine connectome (`data/ripoll-2023-monoamine/mechanistic/`), and the receptor
+side is the Ghaddar atlas at the same 2 %/5 % cutoffs and tissue nodes as the NP layer.
+
+**The network is deliberately thin** — and that sparsity is the finding. Only two end organs clear the
+cutoff: **GLR cells** express `dop-2` (a dopamine GPCR, 3.7 % of cells) and the **egg-laying apparatus**
+expresses `ser-3` (an octopamine GPCR, 6.0 %). So at 2 % the 8 dopaminergic neurons each reach GLR (8
+edges) and the 2 octopaminergic neurons each reach the egg-laying apparatus (2 edges); at 5 % only the
+egg-laying apparatus survives (2 edges). The octopamine→egg-laying axis is well-established biology
+(octopamine suppresses egg-laying), a reassuring positive control. The thinness is exactly what the
+proposal anticipated: monoamine GPCRs are overwhelmingly **neuronal**, so at the atlas's depth and
+tissue-group resolution very little metabotropic monoamine reception surfaces in end organs. This is a
+conservative lower bound, not a claim that end organs are weakly aminergically modulated — the
+ionotropic amine-gated channels and sub-threshold GPCRs are not captured here.
 
 ## Prior art
 
